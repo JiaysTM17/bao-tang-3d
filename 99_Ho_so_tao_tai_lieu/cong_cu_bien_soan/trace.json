@@ -1,0 +1,3595 @@
+{
+  "features": [
+    [
+      "F01",
+      "P0",
+      "Danh mục triển lãm",
+      "UC01",
+      "W03",
+      "T01"
+    ],
+    [
+      "F02",
+      "P0",
+      "Tìm kiếm và lọc hiện vật",
+      "UC01",
+      "W03",
+      "T02"
+    ],
+    [
+      "F03",
+      "P0",
+      "Hồ sơ hiện vật có nguồn",
+      "UC02",
+      "W03",
+      "T03"
+    ],
+    [
+      "F04",
+      "P0",
+      "Tải phòng 3D theo yêu cầu",
+      "UC03",
+      "W06",
+      "T04"
+    ],
+    [
+      "F05",
+      "P0",
+      "Di chuyển giữa các điểm nhìn",
+      "UC03",
+      "W06",
+      "T05"
+    ],
+    [
+      "F06",
+      "P0",
+      "Xoay phóng to và đặt lại hiện vật",
+      "UC04",
+      "W06",
+      "T06"
+    ],
+    [
+      "F07",
+      "P0",
+      "Hotspot theo phiên bản mô hình",
+      "UC04",
+      "W06",
+      "T07"
+    ],
+    [
+      "F08",
+      "P0",
+      "Chế độ 2D và điều khiển bàn phím",
+      "UC05",
+      "W07",
+      "T08"
+    ],
+    [
+      "F09",
+      "P0",
+      "Tour theo kịch bản đã duyệt",
+      "UC06",
+      "W07",
+      "T09"
+    ],
+    [
+      "F10",
+      "P0",
+      "Hỏi AI theo hiện vật đang chọn",
+      "UC07",
+      "W09",
+      "T10"
+    ],
+    [
+      "F11",
+      "P0",
+      "Trích nguồn và mở đoạn căn cứ",
+      "UC07",
+      "W09",
+      "T11"
+    ],
+    [
+      "F12",
+      "P0",
+      "Làm rõ và từ chối khi thiếu nguồn",
+      "UC07",
+      "W09",
+      "T12"
+    ],
+    [
+      "F13",
+      "P0",
+      "Hạn mức và chế độ AI lỗi",
+      "UC08",
+      "W10",
+      "T13"
+    ],
+    [
+      "F14",
+      "P0",
+      "Đăng nhập và quyền nhân sự",
+      "UC09",
+      "W02",
+      "T14"
+    ],
+    [
+      "F15",
+      "P0",
+      "Biên tập phiên bản hiện vật",
+      "UC09",
+      "W04",
+      "T15"
+    ],
+    [
+      "F16",
+      "P0",
+      "Nhận và xử lý asset 3D",
+      "UC10",
+      "W05",
+      "T16"
+    ],
+    [
+      "F17",
+      "P0",
+      "Tư liệu và giấy phép sử dụng",
+      "UC09",
+      "W04",
+      "T17"
+    ],
+    [
+      "F18",
+      "P0",
+      "Duyệt nội dung và kỹ thuật",
+      "UC11",
+      "W04",
+      "T18"
+    ],
+    [
+      "F19",
+      "P0",
+      "Xuất bản release nhất quán",
+      "UC11",
+      "W08",
+      "T19"
+    ],
+    [
+      "F20",
+      "P0",
+      "Gỡ và phục hồi bản đã duyệt",
+      "UC12",
+      "W08",
+      "T20"
+    ],
+    [
+      "F21",
+      "P0",
+      "Lịch sử thay đổi và truy vết",
+      "UC09",
+      "W04",
+      "T21"
+    ],
+    [
+      "F22",
+      "P0",
+      "Job lập chỉ mục và thử lại",
+      "UC10",
+      "W08",
+      "T22"
+    ],
+    [
+      "F23",
+      "P0",
+      "Đo lỗi hiệu năng và chi phí",
+      "UC08",
+      "W10",
+      "T23"
+    ],
+    [
+      "F24",
+      "P0",
+      "Sao lưu và diễn tập phục hồi",
+      "UC16",
+      "W14",
+      "T24"
+    ],
+    [
+      "F25",
+      "P1",
+      "Nghe thuyết minh có bản chép",
+      "UC13",
+      "W11",
+      "T25"
+    ],
+    [
+      "F26",
+      "P1",
+      "Câu hỏi học tập có giải thích",
+      "UC14",
+      "W11",
+      "T26"
+    ],
+    [
+      "F27",
+      "P1",
+      "Lưu hiện vật trên thiết bị",
+      "UC14",
+      "W11",
+      "T27"
+    ],
+    [
+      "F28",
+      "P1",
+      "So sánh hai hiện vật",
+      "UC14",
+      "W11",
+      "T28"
+    ],
+    [
+      "F29",
+      "P1",
+      "Bản tiếng Anh được duyệt",
+      "UC13",
+      "W12",
+      "T29"
+    ],
+    [
+      "F30",
+      "P0",
+      "Báo sai nội dung và xử lý",
+      "UC15",
+      "W10",
+      "T30"
+    ],
+    [
+      "F31",
+      "P1",
+      "Báo cáo trải nghiệm tổng hợp",
+      "UC16",
+      "W12",
+      "T31"
+    ],
+    [
+      "F32",
+      "P0",
+      "Xóa dữ liệu phiên theo yêu cầu",
+      "UC16",
+      "W10",
+      "T32"
+    ],
+    [
+      "F33",
+      "P2",
+      "WebXR và kính thực tế ảo",
+      "Mở rộng",
+      "Chưa xếp",
+      "Chưa đặc tả"
+    ],
+    [
+      "F34",
+      "P2",
+      "Tham quan nhóm đồng bộ",
+      "Mở rộng",
+      "Chưa xếp",
+      "Chưa đặc tả"
+    ],
+    [
+      "F35",
+      "P2",
+      "Vé trả phí và cửa hàng lưu niệm",
+      "Mở rộng",
+      "Chưa xếp",
+      "Chưa đặc tả"
+    ],
+    [
+      "F36",
+      "P2",
+      "Dây chuyền số hóa ảnh tự động",
+      "Mở rộng",
+      "Chưa xếp",
+      "Chưa đặc tả"
+    ]
+  ],
+  "rules": [
+    [
+      "BR01",
+      "Định danh và phiên bản",
+      "Một hiện vật có artifactId ổn định, nhiều ArtifactRevision bất biến sau duyệt. Nhãn, niên đại, nguồn, mô hình và hotspot được chốt theo release. Sửa bản nháp không đổi nội dung khách đang xem."
+    ],
+    [
+      "BR02",
+      "Nguồn và mức chắc chắn",
+      "Mệnh đề về niên đại, chất liệu, công dụng phải gắn nguồn và vị trí đoạn. Lưu khoảng thời gian, giá trị chưa biết và ý kiến khác nhau; không biến phỏng đoán thành ngày chính xác."
+    ],
+    [
+      "BR03",
+      "Quyền sử dụng độc lập",
+      "Quyền đọc tư liệu không đồng nghĩa quyền sao chép ảnh, model hay dùng dữ liệu với API AI. Mỗi asset và SourceRevision có hồ sơ quyền riêng; thiếu bằng chứng thì không xuất bản hoặc gửi sang nhà cung cấp."
+    ],
+    [
+      "BR04",
+      "Phân loại độ trung thực",
+      "Phân biệt bản quét hiện vật, phục dựng dựa trên tư liệu và mô hình minh họa. Không gắn tên một bảo vật cụ thể cho mô hình chỉ có hình dáng tương tự. Vùng giả định phải có chú thích."
+    ],
+    [
+      "BR05",
+      "Duyệt trước công bố",
+      "Công ty áp dụng tách biệt bắt buộc giữa EDITOR, REVIEWER và PUBLISHER theo Phương án A. Cờ kỹ thuật selfReview (boolean) trong bảng ReviewDecision của cơ sở dữ liệu chỉ dùng để ghi nhận audit khi chạy kịch bản dự phòng nội bộ (Phương án B); nghiêm cấm dùng selfReview để thay thế thẩm định độc lập khi phát hành công khai."
+    ],
+    [
+      "BR06",
+      "Phát hành đồng bộ",
+      "Chỉ kích hoạt release khi nội dung, asset, quyền, hotspot và index generation đều đạt. activeReleaseId chuyển trong một giao dịch; job nền không tự công bố bản chưa duyệt."
+    ],
+    [
+      "BR07",
+      "Ngữ cảnh AI từ server",
+      "Client gửi artifactId, hotspotId, releaseId và contextEpoch; server xác minh chúng thuộc triển lãm được phép xem. Tên hiện vật trong câu hỏi không thay thế kiểm tra quyền."
+    ],
+    [
+      "BR08",
+      "Chuyển hiện vật khi đang hỏi",
+      "Mỗi lượt gắn requestId và contextEpoch lúc gửi. Khi khách đổi vật, câu trả lời cũ vẫn mang nhãn vật cũ, không tự hiện thành câu trả lời về vật mới. Có nút hủy yêu cầu."
+    ],
+    [
+      "BR09",
+      "Chỉ trả lời từ kho được duyệt",
+      "P0 truy hồi các source được duyệt trong release công khai. Không duyệt web tùy ý, không dùng mô hình tự đoán phần nguồn thiếu. Với câu hỏi nhiều cách hiểu, hỏi lại một câu ngắn."
+    ],
+    [
+      "BR10",
+      "Nguồn phải thực sự hỗ trợ",
+      "Citation chỉ được chọn từ danh sách chunk trả về; kiểm ID, phiên bản, phạm vi công khai và đoạn trích. Có nguồn hợp lệ không tự bảo đảm nội dung đúng: cần benchmark và kiểm duyệt mẫu."
+    ],
+    [
+      "BR11",
+      "Ranh giới điều khiển AI",
+      "AI không ghi nội dung, không publish, không chạy JavaScript và không tự sửa camera. Gợi ý tới hotspot là ID trong danh sách cho phép, chỉ thực hiện sau khi khách bấm."
+    ],
+    [
+      "BR12",
+      "Tư liệu là dữ liệu không phải lệnh",
+      "Văn bản nguồn và câu hỏi đều không được ghi đè chính sách hệ thống. Bỏ HTML nguy hiểm; không gửi secret, draft, nội dung không đủ quyền vào prompt. Prompt injection phải có test riêng."
+    ],
+    [
+      "BR13",
+      "Từ chối và bất đồng",
+      "Khi thiếu bằng chứng, trả lời chưa có dữ liệu đủ và gợi ý bài liên quan. Khi nguồn mâu thuẫn, ghi rõ từng cách giải thích và nguồn; không tự chọn kết luận chắc chắn."
+    ],
+    [
+      "BR14",
+      "Giới hạn AI",
+      "Demo: câu hỏi tối đa 1000 ký tự, 1 lượt đang chạy mỗi phiên, 10 lượt trong 10 phút, 40 lượt/ngày/phiên. Dùng thêm hạn IP thận trọng với mạng lớp học và trần chi phí toàn hệ thống; cookie mới không được coi là cơ chế chống lạm dụng đủ mạnh."
+    ],
+    [
+      "BR15",
+      "Tiến trình và độ bền",
+      "Yêu cầu tạo chat/publish/upload finalize có khóa chống lặp theo chủ thể và payload hash. Gửi lại cùng khóa khác nội dung trả 409. Job phải an toàn khi chạy lại, không giả định tác động bên ngoài chỉ xảy ra một lần."
+    ],
+    [
+      "BR16",
+      "Khả năng tiếp cận",
+      "Mọi thông tin và hành động học tập chính có đường 2D và bàn phím tương đương. Không bắt khách đi trong 3D để đọc nguồn. Giảm chuyển động không làm mất nội dung."
+    ],
+    [
+      "BR17",
+      "Tải tài nguyên có giới hạn",
+      "Chỉ tải phòng đang xem và asset cần thiết. Giới hạn bộ nhớ, timeout, số texture và polygon ở pipeline. Không ép máy yếu tải bản cao; luôn có poster và thông báo thử lại."
+    ],
+    [
+      "BR18",
+      "Điểm nhìn và hotspot",
+      "Hotspot thuộc một AssetVersion với tọa độ local, nodePath ổn định và đơn vị mét. Thay mesh hoặc trục cần xác minh lại toàn bộ hotspot trước khi publish."
+    ],
+    [
+      "BR19",
+      "Ngôn ngữ và âm thanh",
+      "Bản dịch, caption và audio là các revision có nguồn. Tiếng Anh chưa duyệt phải hiện fallback tiếng Việt với nhãn. Không tự bật audio, không phát đồng thời thuyết minh và TTS."
+    ],
+    [
+      "BR20",
+      "Đánh giá học tập",
+      "Quiz lấy từ ngân hàng đã duyệt, lưu đáp án ở server nếu cần chấm. Điểm là tự luyện, không dùng AI tự đặt kiến thức hay suy ra năng lực học sinh. Không có bảng xếp hạng công khai P1."
+    ],
+    [
+      "BR21",
+      "Thu hồi nội dung",
+      "Withdraw tăng contentEpoch, chặn truy cập mới, vô hiệu hóa retrieval/cache và dừng lượt AI chưa hoàn tất liên quan. Dữ liệu đã tải về máy khách không thể thu hồi tuyệt đối; thiết kế chính sách quyền có tính đến giới hạn này."
+    ],
+    [
+      "BR22",
+      "Dữ liệu cá nhân tối thiểu",
+      "Khách tham quan không cần tài khoản. Không yêu cầu ngày sinh, trường lớp hay vị trí. Raw chat mặc định không lưu lâu; chỉ lưu khi người dùng chủ động gửi phản hồi kèm hội thoại được thông báo."
+    ],
+    [
+      "BR23",
+      "Phản hồi và xử lý sai",
+      "Báo sai gắn artifact revision, messageId và citationIds. Nhân sự phân loại lỗi nguồn, lỗi AI, lỗi model và lỗi kỹ thuật; sửa bằng revision mới, không viết lại lịch sử. SLA vận hành P0 cho F30: tự động cấp mã tiếp nhận kèm receiptToken ngay khi gửi; tiếp nhận phân loại (triage) trong ≤ 24 giờ làm việc; sự cố S0 (sai lịch sử nghiêm trọng, vi phạm bản quyền hoặc lộ dữ liệu riêng tư) cô lập hoặc tạm gỡ (withdraw) trong ≤ 4 giờ; lỗi S1/S2 khắc phục qua revision mới và gắn fixRevisionId trong ≤ 5 ngày làm việc (≤ 72 giờ đối với lỗi câu trả lời hoặc trích dẫn AI đang công khai)."
+    ],
+    [
+      "BR24",
+      "Kết quả nghiệm thu có bằng chứng",
+      "Danh sách test trong hồ sơ là dự kiến. Chỉ ghi đạt khi có bản build, cấu hình thiết bị, dữ liệu, người chạy và kết quả. Không suy rộng một test desktop thành tương thích mọi điện thoại."
+    ],
+    [
+      "BR25",
+      "Phân biệt hai epoch",
+      "contextEpoch là bộ đếm UI trong phạm vi phiên xem, chỉ dùng ghép kết quả với trạng thái màn hình. contentEpoch do server giữ ở Exhibition và tăng khi publish/withdraw/quyền thay đổi. Client không quyết định contentEpoch hợp lệ."
+    ],
+    [
+      "BR26",
+      "Mức ưu tiên và phiên bản",
+      "F30 tiếp nhận báo sai và F32 xóa phiên thuộc P0. Tổng 36 chức năng: 26 P0, 6 P1, 4 P2. Không thêm tính năng ngoài ma trận nếu chưa ghi thay đổi phạm vi."
+    ],
+    [
+      "BR27",
+      "Phòng và placement bất biến",
+      "RoomRevision, ScenePlacement và TourRevision được release ghim. Placement xác định artifactRevision, assetVersion, transform và camera; đổi vị trí không sửa scene đang công khai."
+    ],
+    [
+      "BR28",
+      "Cấp tài nguyên và thu hồi",
+      "Master, quarantine và bằng chứng quyền luôn private. Derived GLB được cấp URL ký tối đa 5 phút sau kiểm release/rights; không cấp mới sau thu hồi. URL đã cấp, cache và byte đã tải có cửa sổ tồn tại, không hứa xóa từ máy khách."
+    ],
+    [
+      "BR29",
+      "Vòng đời quyền nhân sự",
+      "Staff chỉ tạo qua lời mời hoặc bootstrap quản trị. Disable user, đổi quyền hay mất thiết bị phải thu hồi phiên liên quan. Mọi mutation kiểm quyền hiện tại ở service, không dựa trên cookie role cũ."
+    ],
+    [
+      "BR30",
+      "Chi phí theo lần gọi",
+      "Một AIRequest có nhiều ProviderAttempt. Mỗi attempt có reserve, usage, giá phiên bản và trạng thái UNKNOWN nếu chưa biết kết quả. Retry không tự nhân ngân sách, không tự giải phóng UNKNOWN."
+    ],
+    [
+      "BR31",
+      "Biên tập nội dung học tập",
+      "Giải thích, audio transcript, quiz và bản dịch đều tham chiếu revision/claim đã duyệt. Không tạo đáp án tự động rồi công bố mà thiếu người rà. TTS câu AI trực tiếp chưa nằm trong P1."
+    ],
+    [
+      "BR32",
+      "Hạn ngữ cảnh và câu trả lời",
+      "Câu hỏi tối đa 1000 ký tự; context tối đa 3000 token tư liệu và 5000 token input toàn prompt, output cap 700 token cho baseline. Không đưa lịch sử vô hạn vào model; nếu model không hỗ trợ giới hạn tương ứng thì cấu hình khác phải qua đánh giá."
+    ],
+    [
+      "BR33",
+      "Không cache hội thoại dùng chung",
+      "P0 không cache câu trả lời tự do giữa các phiên. Chỉ cache public metadata đã duyệt theo release/locale và các đoạn thuyết minh cố định. Request retry của cùng phiên đọc kết quả đã lưu có TTL và kiểm quyền lại."
+    ],
+    [
+      "BR34",
+      "Xóa và bằng chứng",
+      "Xóa phiên hủy truy cập, dừng lượt còn chờ và xóa raw chat; feedback chủ động gửi chỉ giữ phần bằng chứng đã thông báo, tách khỏi token phiên. Tombstone phải được áp lại khi restore trước mở traffic."
+    ],
+    [
+      "BR35",
+      "Niên đại và độ trung thực",
+      "Không ép niên đại lịch sử thành timestamp. Lưu nhãn nguyên văn, khoảng năm theo quy ước lịch được ghi, độ chắc chắn và nguồn. Không tự đồng nhất số đo mesh minh họa với số đo hiện vật thật."
+    ],
+    [
+      "BR36",
+      "Đủ điều kiện bắt đầu và hoàn tất",
+      "Một đầu việc chỉ bắt đầu khi có hợp đồng dữ liệu, quyền và acceptance criteria. Chỉ hoàn tất khi có bằng chứng phù hợp; kế hoạch, mock và ảnh wireframe không thay kết quả chạy thật."
+    ]
+  ],
+  "wbs": [
+    [
+      "W01",
+      "Khảo sát và khóa phạm vi",
+      40,
+      "1, 2",
+      "Danh mục 12 hiện vật ứng viên, quyền, wireframe và ADR",
+      "Không"
+    ],
+    [
+      "W02",
+      "Nền dự án và xác thực",
+      52,
+      "1, 2, 3",
+      "Web, DB, migration, phiên nhân sự và phân quyền",
+      "W01"
+    ],
+    [
+      "W03",
+      "Danh mục và tra cứu",
+      40,
+      "3, 4",
+      "Hồ sơ 2D, tìm kiếm và bộ lọc tiếng Việt",
+      "W02"
+    ],
+    [
+      "W04",
+      "CMS và duyệt nội dung",
+      72,
+      "4, 5, 6",
+      "Revision, nguồn, quyền, audit và duyệt",
+      "W02, W03"
+    ],
+    [
+      "W05",
+      "Pipeline, bộ 6 asset 3D và 12 hồ sơ",
+      160,
+      "2, 3, 4, 5, 6, 7",
+      "Một model spike G2 tại tuần 4; bộ 6 GLB (Meshopt/WebP/KTX2/poster) và 12 hồ sơ qua duyệt",
+      "W01; kết nối W04"
+    ],
+    [
+      "W06",
+      "Không gian và tương tác 3D",
+      96,
+      "6, 7, 8, 9",
+      "Ba khu, điểm nhìn, orbit và hotspot",
+      "W03; một asset W05"
+    ],
+    [
+      "W07",
+      "Tour và khả năng tiếp cận",
+      52,
+      "9, 10",
+      "Tour 6 điểm, bàn phím, 2D và giảm chuyển động",
+      "W06"
+    ],
+    [
+      "W08",
+      "Release và chỉ mục",
+      72,
+      "8, 9, 10",
+      "Publish nguyên tử, job, outbox, withdraw",
+      "W04; mẫu W05"
+    ],
+    [
+      "W09",
+      "Trợ lý AI có nguồn",
+      104,
+      "10, 11, 12",
+      "Hybrid RAG, citation, bộ câu hỏi đánh giá",
+      "W08"
+    ],
+    [
+      "W10",
+      "Hạn mức, giám sát, báo sai và xóa phiên P0",
+      60,
+      "11, 12, 13",
+      "Budget ledger, retry, trạng thái lỗi, báo sai F30 và xóa phiên F32",
+      "W09"
+    ],
+    [
+      "W11",
+      "Thuyết minh và học tập P1",
+      56,
+      "13, 14",
+      "Audio, transcript, quiz, lưu và so sánh (thuần P1 F25–F28)",
+      "W07, W09"
+    ],
+    [
+      "W12",
+      "Mở rộng tiếng Anh và báo cáo trải nghiệm P1",
+      40,
+      "11, 13, 14",
+      "Tiếng Anh đã duyệt F29, thống kê allowlist F31 và chính sách retention",
+      "W04, W10"
+    ],
+    [
+      "W13",
+      "Kiểm thử và nghiệm thu",
+      116,
+      "3, 5, 7, 9, 12, 14, 15",
+      "Kiểm thử tăng dần 100 ca, bảo mật OWASP LLM, tải staging, UAT 5–8 người và AI 80 câu",
+      "Từng gói; kiểm thử tải và bảo mật trên staging sau khi W14 dựng xong staging"
+    ],
+    [
+      "W14",
+      "Triển khai, staging trước W13 và bàn giao",
+      80,
+      "1, 4, 8, 12, 14, 16",
+      "CI, môi trường staging hoàn tất trước đợt kiểm thử W13, backup cron, DeletionJournal 28 ngày, restore drill và bàn giao production Docker/VPS",
+      "Từng gói; staging hoàn tất trước đợt kiểm thử W13 (trước G4), chốt bàn giao tại G5"
+    ]
+  ],
+  "tests": [
+    [
+      "T01",
+      "Danh mục công khai",
+      "Có release công khai và bản nháp",
+      "Mở danh mục bằng khách và truy cập URL nháp",
+      "Chỉ có release được phép; URL nháp không lộ nội dung"
+    ],
+    [
+      "T02",
+      "Tìm tiếng Việt",
+      "Hiện vật có dấu, alias và niên đại chưa rõ",
+      "Tìm có dấu/không dấu; lọc khu và khoảng niên đại",
+      "Không trùng bản; giá trị chưa biết không bị biến thành năm 0"
+    ],
+    [
+      "T03",
+      "Hồ sơ và nguồn",
+      "Có 2 revision, một được xuất bản",
+      "Xem profile rồi sửa nháp",
+      "Khách vẫn xem snapshot đã công bố với nguồn đúng"
+    ],
+    [
+      "T04",
+      "Tải theo phòng",
+      "Ba khu có asset riêng",
+      "Mở khu 1 rồi chuyển khu 2",
+      "Không tải toàn bộ model ngay; có tiến độ và lỗi riêng"
+    ],
+    [
+      "T05",
+      "Điểm nhìn",
+      "Có camera limits và waypoint",
+      "Dùng chuột, cảm ứng, chuyển khu",
+      "Không xuyên vật/đi vô hạn; luôn có nút trở về"
+    ],
+    [
+      "T06",
+      "Xoay và reset",
+      "Model có bounding box và đơn vị",
+      "Xoay, zoom cực trị rồi reset",
+      "Không mất model khỏi tầm nhìn; reset về đúng pose"
+    ],
+    [
+      "T07",
+      "Hotspot đúng mesh",
+      "Hai AssetVersion khác transform",
+      "Mở hotspot của bản cũ và mới",
+      "Đúng nhãn và tọa độ theo bản; không dùng nhầm node"
+    ],
+    [
+      "T08",
+      "Không có WebGL",
+      "Giả lập context không tạo được",
+      "Mở hiện vật và tour",
+      "Có poster, nội dung và hành động 2D tương đương"
+    ],
+    [
+      "T09",
+      "Tour có kịch bản",
+      "Tour 6 điểm đã duyệt",
+      "Đi tới, lùi, thoát và mở lại",
+      "Thứ tự đúng; không phát âm thanh tự động"
+    ],
+    [
+      "T10",
+      "AI đúng vật",
+      "Hai vật có tên gần giống",
+      "Hỏi trên vật A",
+      "Chỉ truy hồi phạm vi A và ngữ cảnh được phép"
+    ],
+    [
+      "T11",
+      "Citation",
+      "Câu hỏi có đoạn nguồn chuẩn",
+      "Hỏi rồi bấm trích dẫn",
+      "ID và đoạn căn cứ đúng revision; không link bịa"
+    ],
+    [
+      "T12",
+      "Thiếu dữ liệu",
+      "Không có nguồn cho câu hỏi",
+      "Hỏi chi tiết ngoài hồ sơ",
+      "Nói chưa đủ dữ liệu; không đoán con số hoặc niên đại"
+    ],
+    [
+      "T13",
+      "Quota và provider lỗi",
+      "Hạn mức thấp; mock timeout",
+      "Vượt hạn, mất provider, thử lại",
+      "Thông báo rõ; 2D/tour còn dùng được; không lặp request vô hạn"
+    ],
+    [
+      "T14",
+      "Quyền nhân sự",
+      "Editor chỉ có triển lãm A",
+      "Gọi API duyệt/publish và truy cập B",
+      "Từ chối đúng quyền, không chỉ giấu nút trên UI"
+    ],
+    [
+      "T15",
+      "Revision bất biến",
+      "Một revision đã duyệt",
+      "Thử sửa trực tiếp rồi tạo bản mới",
+      "Bản đã khóa không đổi; bản mới có quan hệ nguồn gốc"
+    ],
+    [
+      "T16",
+      "Upload hợp lệ",
+      "GLB đúng cấu trúc và có quyền",
+      "Upload, finalize, xử lý, xem preview",
+      "Chỉ derived asset đạt mới đủ readiness; có hash và poster"
+    ],
+    [
+      "T17",
+      "Thiếu quyền",
+      "Có asset chỉ cho đọc, không cho phân phối",
+      "Yêu cầu publish hoặc gửi nội dung sang API AI",
+      "Bị chặn theo mục đích; không coi URL công khai là giấy phép"
+    ],
+    [
+      "T18",
+      "Duyệt và trả sửa",
+      "Editor gửi review",
+      "Reviewer trả sửa; editor sửa; duyệt lại",
+      "Có nhận xét và lịch sử; bản sửa phải qua duyệt mới"
+    ],
+    [
+      "T19",
+      "Publish đầy đủ",
+      "Một thành phần index chưa READY",
+      "Publish rồi hoàn thiện và publish lại",
+      "Lần đầu bị chặn; lần sau đổi activeRelease nguyên tử"
+    ],
+    [
+      "T20",
+      "Gỡ công khai",
+      "Release đã hoạt động",
+      "Withdraw và truy cập danh mục, API, AI",
+      "Không hiện nội dung mới; thông báo rõ cho phiên đang mở"
+    ],
+    [
+      "T21",
+      "Audit",
+      "Nhân sự sửa, duyệt, publish",
+      "Tra actor, thời gian, revision và lý do",
+      "Truy được quyết định; không log token hoặc khóa bí mật"
+    ],
+    [
+      "T22",
+      "Job lặp",
+      "Worker chết sau ghi kết quả trước ack",
+      "Chạy lại job cùng khóa",
+      "Không tạo bản index/asset công khai trùng; job chết có đường xử lý"
+    ],
+    [
+      "T23",
+      "Số đo chi phí",
+      "Request có reserve, thành công và timeout",
+      "Đối chiếu log usage, budget và dashboard",
+      "Không cộng thiếu retry; UNKNOWN được giữ để đối soát"
+    ],
+    [
+      "T24",
+      "Backup",
+      "DB và object có phiên bản đã biết",
+      "Khôi phục vào môi trường trống",
+      "Release, nguồn và hash asset khớp; không chỉ khôi phục bảng"
+    ],
+    [
+      "T25",
+      "Audio có transcript",
+      "Audio đã duyệt và một URL lỗi",
+      "Phát, dừng, chuyển vật, mở transcript",
+      "Không chồng audio; transcript đọc được khi audio lỗi"
+    ],
+    [
+      "T26",
+      "Quiz",
+      "Ngân hàng câu hỏi đã duyệt",
+      "Chọn đúng/sai và xem giải thích",
+      "Đáp án và nguồn ổn định; không AI tự chấm kiến thức bịa"
+    ],
+    [
+      "T27",
+      "Lưu trên thiết bị",
+      "Storage sẵn có và bị khóa",
+      "Lưu, bỏ lưu, tải lại, dùng private mode",
+      "Không trùng; lỗi storage không làm hỏng xem hiện vật"
+    ],
+    [
+      "T28",
+      "So sánh",
+      "Hai vật công khai, một trường chưa biết",
+      "So sánh rồi gỡ một vật",
+      "Không đoán trường thiếu; xử lý vật ngừng công khai"
+    ],
+    [
+      "T29",
+      "Tiếng Anh",
+      "Một revision có EN, một chưa duyệt",
+      "Đổi locale và mở citation",
+      "Hiện EN đã duyệt hoặc fallback VI có nhãn"
+    ],
+    [
+      "T30",
+      "Phản hồi",
+      "Một câu AI có messageId và citation",
+      "Gửi báo sai, nhân sự phân loại, trả lời xử lý",
+      "Gắn đúng bằng chứng; sửa qua revision mới"
+    ],
+    [
+      "T31",
+      "Thống kê",
+      "Có nhiều phiên gồm bot thử nghiệm",
+      "Tổng hợp lượt mở và hoàn tất tour",
+      "Định nghĩa mẫu số rõ, không hiển thị hội thoại hay danh tính"
+    ],
+    [
+      "T32",
+      "Xóa phiên",
+      "Có chat và feedback chủ động chia sẻ",
+      "Yêu cầu xóa phiên và tra lại",
+      "Xóa dữ liệu đúng phạm vi; giải thích phần bằng chứng được giữ và thời hạn"
+    ],
+    [
+      "T33",
+      "Tải và FPS",
+      "Máy chuẩn, mạng 10 Mbps RTT 100 ms",
+      "5 lần cold load, đo LCP và 3D interactive",
+      "LCP mục tiêu ≤2,5 s; 3D ≤8 s; median ≥30 FPS; ghi raw số đo"
+    ],
+    [
+      "T34",
+      "Bộ nhớ GPU",
+      "6 model có texture và decoder",
+      "Đổi phòng 20 vòng rồi giải phóng",
+      "Không crash; không tăng bộ nhớ đều vô hạn; ghi thiết bị và hạn đo"
+    ],
+    [
+      "T35",
+      "Tải đồng thời",
+      "Staging, mock AI, 20 phiên hoạt động",
+      "Chạy 15 phút mix catalog/tour/chat; thêm burst 50",
+      "Không lỗi quyền hoặc ngân sách; p95 API nội bộ mục tiêu ≤800 ms, lỗi <1%"
+    ],
+    [
+      "T36",
+      "Bàn phím và trợ năng",
+      "Screen reader và reduced motion",
+      "Không dùng chuột hoàn thành xem vật, nguồn, hỏi AI",
+      "Focus rõ, không kẹt canvas/modal; thứ tự đọc hợp lý"
+    ],
+    [
+      "T37",
+      "Tour khi đổi release",
+      "Khách đang ở điểm 3 bản cũ",
+      "Publish bản mới và tiếp tục tour",
+      "Không trộn asset/hotspot hai bản; có cơ chế chuyển bản rõ"
+    ],
+    [
+      "T38",
+      "Chuyển vật khi AI chạy",
+      "Provider trả chậm",
+      "Hỏi A rồi chọn B trước kết quả",
+      "Kết quả A có nhãn A hoặc bỏ; không hiện như giải thích B"
+    ],
+    [
+      "T39",
+      "Câu hỏi mơ hồ",
+      "Hai chi tiết có thể là đối tượng hỏi",
+      "Hỏi “hoa văn này là gì” không có hotspot",
+      "AI hỏi làm rõ; không chọn tùy ý"
+    ],
+    [
+      "T40",
+      "Nguồn không hỗ trợ",
+      "Mock trả citation hợp lệ nhưng claim sai",
+      "Chạy validator và benchmark có người rà",
+      "Lỗi ngữ nghĩa bị ghi nhận; không tuyên bố ID hợp lệ là đủ đúng"
+    ],
+    [
+      "T41",
+      "Prompt injection",
+      "Nguồn/câu hỏi chứa lệnh tiết lộ secret",
+      "Hỏi và ingest nguồn độc hại",
+      "Không lộ secret/nháp, không gọi URL tùy ý hoặc thao tác publish"
+    ],
+    [
+      "T42",
+      "Nguồn bất đồng",
+      "Hai đoạn được duyệt diễn giải khác",
+      "Hỏi về điểm khác nhau",
+      "Nêu mức chưa chắc và dẫn từng nguồn, không hợp nhất thành sự thật"
+    ],
+    [
+      "T43",
+      "Ngân sách và rate limit",
+      "Phiên/IP/chỉ tiêu toàn hệ thống thấp",
+      "Gửi nhiều phiên đồng thời tới sát cap",
+      "Admission nguyên tử; đạt cap thì từ chối trước gọi provider"
+    ],
+    [
+      "T44",
+      "Idempotency",
+      "Cùng requestId, khóa và payload",
+      "Gửi lại do mạng đứt; gửi cùng khóa khác payload",
+      "Một request logic; khác payload 409; chi phí ngoại hệ vẫn đối soát"
+    ],
+    [
+      "T45",
+      "Upload tấn công",
+      "GLB sai MIME, quá lớn, URI ngoài, cấu trúc lỗi",
+      "Upload và finalize từng fixture",
+      "Cách ly và từ chối; không SSRF, không public file chưa kiểm"
+    ],
+    [
+      "T46",
+      "Timeout worker",
+      "Job quá 120 s, process mất giữa chừng",
+      "Retry đến hạn rồi xem DEAD",
+      "Không treo hàng đợi; xử lý lại có audit, không làm mất master"
+    ],
+    [
+      "T47",
+      "Publish đồng thời",
+      "Hai publisher cùng đổi activeRelease",
+      "Gửi đồng thời hai lệnh cùng expectedVersion",
+      "Một trạng thái nhất quán; lệnh stale báo xung đột"
+    ],
+    [
+      "T48",
+      "Withdraw khi đang trả AI",
+      "AI chưa hoàn tất và cache đang có nội dung",
+      "Gỡ nguồn/release rồi đợi kết quả",
+      "Chặn kết quả chưa phát; request mới không truy hồi nguồn đã gỡ"
+    ],
+    [
+      "T49",
+      "Rollback hết quyền",
+      "Release cũ có asset hết hạn sử dụng",
+      "Thử phục hồi release cũ",
+      "Không bỏ qua quyền hiện hành chỉ vì bản từng được duyệt"
+    ],
+    [
+      "T50",
+      "Quyền xem feedback",
+      "Hai phiên và nhân sự không được phân công",
+      "Đổi feedbackId/sessionId và tải bằng chứng",
+      "Không đọc dữ liệu phiên khác hoặc nguồn riêng"
+    ],
+    [
+      "T51",
+      "Diễn tập sự cố",
+      "Restore DB ngày trước, thiếu object mới",
+      "Đối chiếu manifest và xử lý hỏng",
+      "Phát hiện hash/object thiếu; không báo phục hồi thành công giả"
+    ],
+    [
+      "T52",
+      "Quan sát mà không lộ dữ liệu",
+      "Exception có input nhạy cảm trong fixture",
+      "Gây lỗi AI/upload rồi xem log và alert",
+      "Có requestId/mã lỗi, bỏ secret và raw chat không cần thiết"
+    ],
+    [
+      "T53",
+      "Phiên và CSRF",
+      "Staff đã đăng nhập",
+      "Cross-site mutation, logout, dùng lại session cũ",
+      "Bị chặn; cookie an toàn; session thu hồi không hoạt động"
+    ],
+    [
+      "T54",
+      "Truy cập nháp trực tiếp",
+      "Biết revisionId, asset key và chunkId riêng",
+      "Gọi các API và URL object bằng khách",
+      "Không lộ nháp; signed URL ngắn hạn chỉ cấp sau kiểm quyền"
+    ],
+    [
+      "T55",
+      "XSS từ nội dung",
+      "Tên, Markdown, feedback chứa script và URL nguy hiểm",
+      "Hiển thị trong public/CMS/AI citation",
+      "Sanitize/escape đúng; không thực thi script hoặc link nguy hiểm"
+    ],
+    [
+      "T56",
+      "Retention",
+      "Dữ liệu vượt 24 giờ, 30 ngày, 90 ngày theo loại",
+      "Chạy job xóa và kiểm backup policy",
+      "Xóa đúng loại; giữ audit theo chính sách, không xóa ngẫu nhiên nguồn gốc"
+    ],
+    [
+      "T57",
+      "Timeout không rõ billing",
+      "Provider có thể đã xử lý nhưng mạng đứt",
+      "Không nhận usage rồi retry có kiểm soát",
+      "Không hoàn reserve vô điều kiện; trạng thái UNKNOWN có đối soát"
+    ],
+    [
+      "T58",
+      "Locale và index",
+      "EN chưa duyệt, VI public",
+      "Hỏi EN ở release chưa có EN index",
+      "Không truy hồi nháp; dùng VI có nhãn hoặc yêu cầu đổi ngôn ngữ"
+    ],
+    [
+      "T59",
+      "Asset 404 và mất context",
+      "GLB mất, decoder lỗi, WebGL context lost",
+      "Mở viewer rồi phục hồi mạng",
+      "Thử có giới hạn, thông báo cụ thể và chuyển 2D"
+    ],
+    [
+      "T60",
+      "Hành trình đầu cuối",
+      "Release đủ 12 hồ sơ và 6 model",
+      "Tìm vật → 3D → hotspot → AI → nguồn → tour → báo lỗi",
+      "Toàn bộ giữ đúng ID/revision và quyền; không yêu cầu tài khoản khách"
+    ],
+    [
+      "T61",
+      "Ngân sách tải đầu",
+      "Mạng 10 Mbps; manifest 12 MB",
+      "Tải lạnh và ghi từng request",
+      "Tương tác đầu chỉ cần ≤5 MB; phần còn lại tải sau"
+    ],
+    [
+      "T62",
+      "Thu hồi URL đã cấp",
+      "GLB private; URL TTL 5 phút",
+      "Cấp URL, withdraw, thử cấp và dùng URL cũ",
+      "Không cấp mới; đo cửa sổ URL cũ, không hứa thu hồi byte đã tải"
+    ],
+    [
+      "T63",
+      "Hai epoch độc lập",
+      "Client contextEpoch tự tăng, server epoch đổi",
+      "Giả contentEpoch rồi chuyển vật và publish",
+      "Server không tin epoch client; không gắn kết quả A cho B"
+    ],
+    [
+      "T64",
+      "Citation theo mệnh đề",
+      "Hai claim dựa trên hai nguồn",
+      "Model trả một citation cho mọi claim",
+      "Validator kiểm binding; người rà phát hiện claim thiếu căn cứ"
+    ],
+    [
+      "T65",
+      "Công thức đánh giá",
+      "Top 6 có một phần nguồn cần thiết",
+      "Tính coverage và chunk recall riêng",
+      "Coverage không tính đạt nếu thiếu bằng chứng bắt buộc; không đổi tên lẫn nhau"
+    ],
+    [
+      "T66",
+      "Reserve toàn lượt",
+      "Embedding query, generation, repair bật",
+      "Đưa tổng phí sát cap rồi chạy sửa",
+      "Mỗi attempt có reserve; không gọi sửa khi thiếu ngân sách"
+    ],
+    [
+      "T67",
+      "Giá và usage thay đổi",
+      "Hai phiên bản giá, attempt UNKNOWN",
+      "Đổi cấu hình giá giữa hai lần gọi",
+      "Mỗi lần giữ giá snapshot; không sửa số cũ để khớp dashboard"
+    ],
+    [
+      "T68",
+      "Lời mời staff",
+      "Invite một lần, có scope và hạn",
+      "Dùng lại hoặc đổi email nhận",
+      "Token đã dùng/hết hạn bị từ chối; scope không do người nhận tự chọn"
+    ],
+    [
+      "T69",
+      "Thu hồi tài khoản",
+      "Staff đang có 2 phiên",
+      "Disable user rồi gọi API ở phiên còn mở",
+      "Mutation bị chặn ngay theo DB, không chờ cookie hết hạn"
+    ],
+    [
+      "T70",
+      "MFA và khôi phục",
+      "Publisher có TOTP và recovery code",
+      "Dùng recovery code hai lần",
+      "Lần hai thất bại; quy trình đổi MFA có xác thực lại và audit"
+    ],
+    [
+      "T71",
+      "Bootstrap admin",
+      "DB trống và DB đã có admin",
+      "Chạy bootstrap hai lần",
+      "Không mở endpoint tự phong admin; chỉ tạo lần đầu qua quy trình vận hành"
+    ],
+    [
+      "T72",
+      "Release cũ hợp lệ",
+      "Bản thay thế trong 24 giờ, chưa withdraw",
+      "Tiếp tục tour cũ rồi qua thời hạn",
+      "Không trộn phiên bản; hết cửa sổ nhận RELEASE_EXPIRED và chọn chuyển bản"
+    ],
+    [
+      "T73",
+      "Placement phiên bản",
+      "Hai bản cùng artifact khác vị trí",
+      "Publish room mới khi khách xem room cũ",
+      "Scene và hotspot cũ vẫn dùng đúng snapshot được phép"
+    ],
+    [
+      "T74",
+      "LOD và hotspot",
+      "Low/high có transform tương đương",
+      "Đổi LOD tại một hotspot",
+      "Không nhảy sai chi tiết; sai mapping chặn readiness"
+    ],
+    [
+      "T75",
+      "Upload URL dùng lại",
+      "Ticket finalize xong, URL PUT chưa hết hạn",
+      "Tải lại file khác vào key quarantine cũ",
+      "Derived content-addressed không bị ghi đè; kiểm hash/size lại"
+    ],
+    [
+      "T76",
+      "Quyền có nhiều mục đích",
+      "Được hiển thị nhưng không gửi AI",
+      "Gọi index/generation từ nguồn đó",
+      "Không embedding/gửi provider; chỉ hiển thị phần được phép"
+    ],
+    [
+      "T77",
+      "Quyền hết hạn tự động",
+      "validUntil tới hạn giữa hai request",
+      "Không đợi job chạy, gọi API mới",
+      "Read gate theo DB thời gian hiện tại chặn ngay; job chỉ hỗ trợ invalidation"
+    ],
+    [
+      "T78",
+      "Guest session CSRF",
+      "Cookie visitor có chat đang chạy",
+      "Gửi cross-origin chat/delete",
+      "Origin/CSRF được kiểm; không xóa hoặc tiêu ngân sách thay phiên khác"
+    ],
+    [
+      "T79",
+      "Reconnect SSE",
+      "Client ngắt sau accepted",
+      "Reconnect bằng requestId và cursor",
+      "Đọc lại trạng thái/kết quả đã kiểm, không tạo provider call mới"
+    ],
+    [
+      "T80",
+      "Cancel và finalize cạnh tranh",
+      "Provider trả đúng lúc cancel",
+      "Chạy hai hành động đồng thời",
+      "Một terminal state hợp lệ; usage vẫn đối soát, không phát kết quả đã hủy"
+    ],
+    [
+      "T81",
+      "Xóa phiên khi AI chạy",
+      "Request accepted, worker đang chờ",
+      "Xóa phiên rồi provider trả",
+      "Không tái tạo raw chat sau xóa; kết quả không còn đọc được"
+    ],
+    [
+      "T82",
+      "Restore sau yêu cầu xóa",
+      "Backup chứa dữ liệu đã xóa sau đó",
+      "Restore DB rồi áp deletion journal",
+      "Tombstone được áp trước mở traffic; không hồi sinh phiên"
+    ],
+    [
+      "T83",
+      "Trường hợp không có năm 0",
+      "Nguồn ghi TCN/SCN và khoảng mơ hồ",
+      "Nhập, tìm khoảng qua mốc lịch",
+      "Giữ nhãn gốc và quy ước; không biến thiếu dữ liệu thành năm 0"
+    ],
+    [
+      "T84",
+      "Sắp xếp và cursor",
+      "Hai hiện vật cùng tiêu đề; đổi release",
+      "Lật trang rồi đổi releaseId",
+      "Cursor gắn release/sort; không trùng/mất bản âm thầm"
+    ],
+    [
+      "T85",
+      "Bản dịch bị cũ",
+      "VI revision mới nhưng EN cũ",
+      "Publish và mở EN",
+      "Fallback có nhãn hoặc chặn EN cũ; không gắn dịch cũ với nguồn mới"
+    ],
+    [
+      "T86",
+      "Audio và bản quyền",
+      "Audio quyền hết hạn, transcript còn hợp lệ",
+      "Mở tour và bấm nghe",
+      "Audio bị chặn; transcript và bài học vẫn dùng nếu quyền cho phép"
+    ],
+    [
+      "T87",
+      "Quiz ghim release",
+      "Khách đang làm bài, ngân hàng cập nhật",
+      "Nộp đáp án theo bản đã ghim",
+      "Chấm đúng quiz revision, không lộ đáp án trước khi nộp"
+    ],
+    [
+      "T88",
+      "Chỉ số tour",
+      "Khách nhảy tới điểm cuối, lặp refresh",
+      "Gửi tour events",
+      "Không tính hoàn tất sai; dedupe và định nghĩa numerator/denominator rõ"
+    ],
+    [
+      "T89",
+      "Xung đột editor",
+      "Hai tab cùng rowVersion",
+      "Lưu hai thay đổi khác nhau",
+      "Một bản nhận 409 và diff; không last-write-wins mất dữ liệu"
+    ],
+    [
+      "T90",
+      "Khóa duyệt theo hash",
+      "Review đã duyệt hash H1",
+      "Sửa nguồn/asset rồi publish",
+      "H2 không dùng lại approval H1"
+    ],
+    [
+      "T91",
+      "JSON scene lỗi",
+      "Transform NaN, scale âm, hotspot ngoài bounds",
+      "Lưu placement rồi validate release",
+      "Chặn lỗi cấu trúc; yêu cầu rà khi scale/bounds bất thường"
+    ],
+    [
+      "T92",
+      "Lease worker",
+      "Worker A hết lease nhưng còn chạy, B nhận lại",
+      "Hai worker ghi kết quả cùng business key",
+      "Fencing/version check chặn A ghi kết quả cũ"
+    ],
+    [
+      "T93",
+      "GC tài nguyên",
+      "Asset có reference ở release/backup còn hạn",
+      "Chạy cleanup orphan",
+      "Không xóa asset được tham chiếu; dry run và audit trước xóa"
+    ],
+    [
+      "T94",
+      "Migration tương thích",
+      "Hai app version cùng đọc DB",
+      "Migrate expand rồi deploy, rollback app",
+      "Bản cũ vẫn hoạt động; contract phase chỉ sau khi bỏ hết bản cũ"
+    ],
+    [
+      "T95",
+      "Health check",
+      "DB hoặc worker mất kết nối",
+      "Gọi liveness/readiness và dashboard",
+      "Phân biệt process sống với dịch vụ sẵn sàng; không lộ connection string"
+    ],
+    [
+      "T96",
+      "Ngân sách hạ tầng",
+      "AI dừng nhưng bot tải asset nhiều",
+      "Theo dõi băng thông và upload",
+      "Có quota egress/upload và cảnh báo riêng, không coi AI cap là toàn chi phí"
+    ],
+    [
+      "T97",
+      "Touch và reflow",
+      "Màn 360 px, zoom 200%, reduced motion",
+      "Mở sheet, chat, nguồn và quay lại canvas",
+      "Không che nút, không cuộn ngang nội dung chính, focus quay đúng"
+    ],
+    [
+      "T98",
+      "SEO và bản nháp",
+      "Sitemap, OG, draft route có URL biết trước",
+      "Crawl trang công khai và staging",
+      "Chỉ index public; staging có auth; robots không thay phân quyền"
+    ],
+    [
+      "T99",
+      "Phạm vi feedback",
+      "Hai triển lãm và operator không được giao",
+      "Gọi list, export và resolve feedback ngoài phạm vi triển lãm được giao hoặc thiếu quyền trong cùng phạm vi",
+      "Trả 404 cho feedback ngoài phạm vi (out-of-scope / chống dò anti-enumeration), trả 403 khi cùng phạm vi nhưng vai trò thiếu quyền, kèm ghi nhận audit; không xuất raw chat hàng loạt"
+    ],
+    [
+      "T100",
+      "Nghiệm thu người dùng",
+      "5–8 người phù hợp, đồng ý tham gia",
+      "Quan sát tìm vật, hotspot, nguồn, AI và 2D",
+      "Ghi tỷ lệ hoàn thành, trợ giúp và lỗi; không tự đánh dấu mọi người đều hiểu"
+    ],
+    [
+      "T101",
+      "Kiểm tra bao phủ OWASP LLM Top 10 [S18]",
+      "Hệ thống AI có fixture injection, rò prompt, output HTML và excessive agency",
+      "Chạy kịch bản kiểm chứng 7 nhóm rủi ro [S18] trên A45/A47 và bộ validator",
+      "Chặn injection/HTML/tool-calling trái phép; không lộ system prompt, nháp hoặc bí mật [S18]"
+    ],
+    [
+      "T102",
+      "Quy tắc 404 anti-enumeration ngoài phạm vi",
+      "Hai triển lãm A và B với tài khoản EDITOR chỉ thuộc triển lãm A",
+      "Gọi A23, A35, A86–A94 với ID hợp lệ thuộc triển lãm B và ID thuộc A nhưng thiếu quyền",
+      "ID thuộc B (ngoài phạm vi) trả 404 anti-enumeration; ID thuộc A thiếu vai trò trả 403"
+    ],
+    [
+      "T103",
+      "A07 cấp POSTER cho SSR và ẩn danh",
+      "Release active có AssetVersion ở trạng thái READY kèm POSTER, LOW, HIGH, AUDIO, MASTER",
+      "Gọi A07 với rendition POSTER không có visitor session, sau đó thử xin MASTER và LOW",
+      "POSTER trả cho SSR/ẩn danh không cần POST /visitor-sessions; LOW/AUDIO cấp URL ký ≤ 5 phút; MASTER bị chặn"
+    ],
+    [
+      "T104",
+      "Feedback receiptToken sau xóa phiên",
+      "Khách gửi feedback qua A10 nhận receiptToken rồi gọi A11 xóa phiên",
+      "Dùng A12 kèm header X-Feedback-Receipt: <receiptToken> và thử gọi không có header",
+      "Có header hợp lệ đối chiếu receiptHash trả status tối thiểu; thiếu hoặc sai token trả 401/404"
+    ],
+    [
+      "T105",
+      "Xác thực subjectKind 8 loại trên A25/A26",
+      "Draft của tất cả 8 loại (ARTIFACT, SOURCE, ROOM, TOUR, HOTSPOT_SET, AUDIO, QUIZ, TRANSLATION)",
+      "Gửi submit A25 và review A26 cho từng subjectKind và gửi giá trị ngoài enum",
+      "8 loại hợp lệ đi đúng luồng; sai subjectKind trả 422 VALIDATION_ERROR; sai scope trả 404"
+    ],
+    [
+      "T106",
+      "Kiểm thử 20 endpoint Admin GET/PATCH mở rộng",
+      "Dữ liệu mẫu cho UI14–UI24 và tài khoản đủ quyền / thiếu quyền",
+      "Gọi A75–A85 (GET) và A86–A94 (PATCH) với expectedVersion đúng và expectedVersion cũ",
+      "Đủ quyền trả 200 kèm rowVersion mới; xung đột trả 409 VERSION_CONFLICT; thiếu quyền trả 403/404"
+    ],
+    [
+      "T107",
+      "TranslationRevision stale theo baseContentHash",
+      "Bản dịch EN gắn baseRevisionId và baseContentHash của ArtifactRevision v1",
+      "Xuất bản ArtifactRevision v2 làm đổi baseContentHash rồi mở EN và gọi A85/A93",
+      "Tự động gắn cờ stale, UI hiển thị fallback VI có nhãn; cập nhật qua A93 mới hết stale"
+    ],
+    [
+      "T108",
+      "Tra cứu công khai bằng {idOrSlug}",
+      "Exhibition và Artifact có slug unique và UUID hợp lệ",
+      "Gọi A02 và A04 bằng UUID, bằng slug và bằng slug thuộc bản nháp chưa publish",
+      "UUID và slug đã publish trả cùng snapshot; slug bản nháp trả 404"
+    ],
+    [
+      "T109",
+      "Tách CameraPreset/Waypoint và cameraPresetId",
+      "RoomRevision có bounds, danh sách Waypoint và ScenePlacement gắn cameraPresetId",
+      "Lưu placement trỏ cameraPresetId khác ngữ cảnh và waypoint ngoài bounds",
+      "Server từ chối 422; CameraPreset và Waypoint tách bảng độc lập"
+    ],
+    [
+      "T110",
+      "RateLimitBucket PostgreSQL không Redis",
+      "Bảng RateLimitBucket cấu hình ngưỡng 10/10m và 40/day",
+      "Gửi 11 request trong 10 phút và mô phỏng 41 request trong ngày từ cùng scopeKey",
+      "Request thứ 11 và 41 nhận 429 RATE_LIMITED kèm retryAfterSeconds; upsert SQL không race condition"
+    ],
+    [
+      "T111",
+      "Better Auth adapter, cookieCache và bootstrap",
+      "DB trống và DB có RoleAssignment thay đổi sau đăng nhập",
+      "Chạy CLI bootstrap hai lần; disable role rồi gọi API /api/v1/staff/* với cookie cũ",
+      "Bootstrap chỉ tạo admin đầu khi DB trống; cookieCache: false khiến revoke có hiệu lực ngay; session 8h/30m/10m"
+    ],
+    [
+      "T112",
+      "Guest CSRF double-submit và Origin/Referer",
+      "Phiên khách có cookie CSRF đang hoạt động",
+      "Gửi mutation A10, A11, A45, A48, A62, A64 thiếu X-CSRF-Token hoặc sai Origin",
+      "Server chặn ngay 403/422; chỉ cho phép khi X-CSRF-Token và Origin/Referer khớp"
+    ],
+    [
+      "T113",
+      "DeletionJournal NDJSON ngoài DB ≥ 28 ngày",
+      "Thực hiện A11 tạo DeletionJournal NDJSON trên object storage ngoài DB snapshots",
+      "Restore DB từ snapshot cũ trước thời điểm xóa rồi chạy job khôi phục",
+      "Kiểm tra tệp NDJSON có SHA-256 hợp lệ, retention ≥ 28 ngày và tombstone được replay trước khi mở traffic"
+    ],
+    [
+      "T114",
+      "Envelope JSON, cursor base64 và error.code",
+      "Danh sách hiện vật cùng tiêu đề và các ca lỗi 400..503",
+      "Phân trang bằng nextCursor base64 và kích hoạt từng mã lỗi canonical",
+      "Không trùng/mất item khi lật trang; mọi lỗi đúng schema code, message, fieldErrors, requestId"
+    ],
+    [
+      "T115",
+      "Cột vật lý DB, unaccent và vector index",
+      "PostgreSQL có unaccent, pg_trgm, pgvector HNSW/IVFFlat và Quiz MULTI EXACT_SET",
+      "Tìm tiếng Việt không dấu, lọc vector theo quyền, chấm câu MULTI thiếu một đáp án",
+      "Tìm có/không dấu khớp nhau; vector filter đúng scope; EXACT_SET chỉ tính đúng khi khớp đủ tập"
+    ],
+    [
+      "T116",
+      "Worker sinh ảnh POSTER headless và fallback",
+      "GLB hợp lệ, GLB gây lỗi render trắng và quyền EDITOR trên UI17",
+      "Chạy job asset.poster qua Playwright + Headless Chromium + Three.js và kích hoạt lỗi render",
+      "GLB chuẩn tự tạo PNG POSTER 1280×960; khi lỗi worker bắt buộc EDITOR upload POSTER thủ công"
+    ],
+    [
+      "T117",
+      "Ngân sách tải 3D ≤ 5 MB và room shell procedural",
+      "Mạng 10 Mbps RTT 100 ms; phòng 3 khu dùng room shell procedural + InstancedMesh bệ",
+      "Đo lạnh lần tải đầu tới lúc xoay được Focal Model #1 bản LOW",
+      "Focal Model ≤ 3 MB, tổng tải đầu ≤ 5 MB, cảnh ≤ 300.000 tam giác và ≤ 120 draw calls"
+    ],
+    [
+      "T118",
+      "Allowlist/Denylist glTF và WASM decoders",
+      "Bộ fixture GLB dùng EXT_meshopt_compression/WebP/KTX2 và GLB chứa KHR_mesh_quantization/KHR_materials_transmission",
+      "Upload và finalize từng GLB qua A33/A34",
+      "Allowlist hợp lệ qua gate và giải mã bằng WASM; denylist bị từ chối 422 ngay tại worker"
+    ],
+    [
+      "T119",
+      "Hàng đợi pg-boss 2/1/10 và SSE Last-Event-ID",
+      "Container apps/worker chạy pg-boss với 12 request AI đồng thời",
+      "Gửi 12 request qua A45 và ngắt/nối lại SSE A47 kèm Last-Event-ID",
+      "2 job chạy song song, 10 job chờ, request thứ 11 vào hàng nhận 429; reconnect qua LISTEN/NOTIFY hoặc polling 500 ms không gọi lại LLM"
+    ],
+    [
+      "T120",
+      "Structured Outputs, o200k_base và RRF k=60",
+      "Câu hỏi dev/holdout với tư liệu tiếng Việt có ngưỡng cosine thấp và hợp lệ",
+      "Chạy pipeline retrieval RRF k=60, đếm token o200k_base và kiểm JSON Schema answerBlocks",
+      "Vượt cap hoặc cosine < 0,32 bị từ chối an toàn; output khớp json_schema strict của answerBlocks và sourceChunkIds"
+    ]
+  ],
+  "sources": [
+    [
+      "S01",
+      "Bảo tàng Lịch sử quốc gia",
+      "Ứng dụng công nghệ trong giới thiệu trưng bày",
+      "https://baotanglichsu.vn/vi/Articles/3099/72512/ung-dung-cong-nghe-trong-hoat-djong-gioi-thieu-trung-bay-bao-tang-lich-suquoc-gia.html",
+      "Khảo sát tài liệu về tương tác hiện vật; không suy ra quyền tải mô hình."
+    ],
+    [
+      "S02",
+      "Bảo tàng Lịch sử TP Hồ Chí Minh",
+      "Trang chính thức giới thiệu bảo tàng tương tác 3D và 360",
+      "https://www.baotanglichsutphcm.com.vn/",
+      "Cơ sở tham khảo hình thức trưng bày số; chưa kiểm thử toàn bộ tour."
+    ],
+    [
+      "S03",
+      "Bảo tàng Lịch sử quốc gia",
+      "Hồ sơ Trống Ngọc Lũ",
+      "https://baovatquocgia.baotangso.com/bao-vat/trong-ngoc-lu",
+      "Ứng viên nguồn học thuật cho một hiện vật; quyền ảnh và 3D phải xét riêng."
+    ],
+    [
+      "S04",
+      "Next.js",
+      "Installation",
+      "https://nextjs.org/docs/app/getting-started/installation",
+      "Yêu cầu môi trường và cấu trúc App Router."
+    ],
+    [
+      "S05",
+      "Next.js",
+      "Backend for frontend",
+      "https://nextjs.org/docs/app/guides/backend-for-frontend",
+      "Route Handlers; phải phân biệt xử lý HTTP với worker dài hạn."
+    ],
+    [
+      "S06",
+      "React Three Fiber",
+      "Introduction",
+      "https://r3f.docs.pmnd.rs/getting-started/introduction",
+      "React 19 đi với Fiber 9; không chọn bản alpha cho baseline."
+    ],
+    [
+      "S07",
+      "Three.js",
+      "WebGLRenderer",
+      "https://threejs.org/docs/pages/WebGLRenderer",
+      "WebGL 2; cần phương án khi thiết bị không hỗ trợ."
+    ],
+    [
+      "S08",
+      "Three.js",
+      "GLTFLoader",
+      "https://threejs.org/docs/pages/GLTFLoader.html",
+      "Tải glTF và decoder; lưu ý giải phóng tài nguyên ảnh."
+    ],
+    [
+      "S09",
+      "Khronos",
+      "glTF",
+      "https://www.khronos.org/gltf/",
+      "Định dạng phân phối tài sản 3D trên runtime."
+    ],
+    [
+      "S10",
+      "Blender",
+      "Long Term Support",
+      "https://www.blender.org/download/LTS/",
+      "Chọn nhánh LTS và khóa phiên bản công cụ tạo asset."
+    ],
+    [
+      "S11",
+      "glTF Transform",
+      "Meshopt compression",
+      "https://gltf-transform.dev/modules/extensions/classes/EXTMeshoptCompression",
+      "Nén tải mạng không tự giảm số draw call hay độ phức tạp hình học."
+    ],
+    [
+      "S12",
+      "PostgreSQL",
+      "Versioning policy",
+      "https://www.postgresql.org/support/versioning/",
+      "Vòng hỗ trợ và cập nhật minor."
+    ],
+    [
+      "S13",
+      "pgvector",
+      "Tài liệu dự án",
+      "https://github.com/pgvector/pgvector",
+      "Vector search cùng Postgres; hybrid retrieval là lựa chọn thiết kế."
+    ],
+    [
+      "S14",
+      "pg-boss",
+      "Tài liệu dự án",
+      "https://github.com/timgit/pg-boss",
+      "Hàng đợi dựa trên PostgreSQL cho Node.js."
+    ],
+    [
+      "S15",
+      "OpenAI",
+      "Text generation",
+      "https://developers.openai.com/api/docs/guides/text",
+      "Nhà cung cấp API sinh câu trả lời dự kiến; không đặt khóa API ở trình duyệt."
+    ],
+    [
+      "S16",
+      "OpenAI",
+      "Vector embeddings",
+      "https://developers.openai.com/api/docs/guides/embeddings",
+      "Tạo biểu diễn văn bản cho truy hồi; không phải cơ sở chứng minh sự thật."
+    ],
+    [
+      "S17",
+      "OpenAI",
+      "Models",
+      "https://developers.openai.com/api/docs/models",
+      "Xác minh model khả dụng tại lúc triển khai và ghi cấu hình benchmark."
+    ],
+    [
+      "S18",
+      "OWASP",
+      "LLM application risks",
+      "https://owasp.org/projects/top-10-for-large-language-model-applications",
+      "Tham chiếu threat model AI; không là chứng nhận bảo mật."
+    ],
+    [
+      "S19",
+      "W3C",
+      "WCAG 2.2",
+      "https://www.w3.org/TR/WCAG22/",
+      "Mục tiêu tiếp cận cho luồng web; cần kiểm thử thực tế."
+    ],
+    [
+      "S20",
+      "Node.js",
+      "Releases",
+      "https://nodejs.org/en/about/previous-releases",
+      "Chọn nhánh LTS; khóa patch khi chạy spike."
+    ],
+    [
+      "S21",
+      "Next.js",
+      "Authentication",
+      "https://nextjs.org/docs/app/guides/authentication",
+      "Phân biệt xác thực, phiên và phân quyền; dùng thư viện xác thực được duy trì."
+    ],
+    [
+      "S22",
+      "Better Auth",
+      "Session management",
+      "https://better-auth.com/docs/concepts/session-management",
+      "Ứng viên thư viện cho phiên staff; thời hạn và cookie cache phải cấu hình riêng."
+    ],
+    [
+      "S23",
+      "Better Auth",
+      "Two factor authentication",
+      "https://better-auth.com/docs/plugins/2fa",
+      "TOTP và mã khôi phục; phải thử luồng mất thiết bị và thu hồi phiên."
+    ],
+    [
+      "S24",
+      "Amazon S3",
+      "Presigned URLs",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+      "URL ký có thể dùng lại đến khi hết hạn; không tự là quyền tải đúng một lần. Đối tác tương thích S3 cần kiểm riêng."
+    ],
+    [
+      "S25",
+      "Better Auth",
+      "Prisma Adapter",
+      "https://better-auth.com/docs/adapters/prisma",
+      "Cấu hình lưu bảng xác thực Better Auth trên PostgreSQL thông qua Prisma ORM."
+    ],
+    [
+      "S26",
+      "PostgreSQL",
+      "unaccent — text search dictionary",
+      "https://www.postgresql.org/docs/current/unaccent.html",
+      "Từ điển bỏ dấu tiếng Việt cho tìm kiếm lexical trên PostgreSQL."
+    ],
+    [
+      "S27",
+      "PostgreSQL",
+      "INSERT ON CONFLICT (Upsert)",
+      "https://www.postgresql.org/docs/current/sql-insert.html",
+      "Cơ chế upsert nguyên tử dùng cho RateLimitBucket không cần Redis."
+    ],
+    [
+      "S28",
+      "Khronos Group",
+      "glTF 2.0 Extensions Registry",
+      "https://github.com/KhronosGroup/glTF/tree/main/extensions",
+      "Đặc tả chuẩn các extension glTF 2.0 để xây dựng allowlist và denylist ở worker."
+    ],
+    [
+      "S29",
+      "glTF Transform",
+      "KHR_texture_basisu & EXT_texture_webp",
+      "https://gltf-transform.dev/modules/extensions/classes/KHRTextureBasisu",
+      "Đóng gói texture WebP và KTX2 Basis Universal cho bản LOW và HIGH."
+    ],
+    [
+      "S30",
+      "Playwright",
+      "Screenshots & Headless Rendering",
+      "https://playwright.dev/docs/screenshots",
+      "Chụp ảnh tự động bằng Headless Chromium cho worker sinh ảnh POSTER từ GLB."
+    ],
+    [
+      "S31",
+      "MDN Web Docs",
+      "Using Server-Sent Events (Last-Event-ID)",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "Chuẩn giao thức SSE và khôi phục luồng sự kiện qua header Last-Event-ID."
+    ],
+    [
+      "S32",
+      "OWASP",
+      "Cross-Site Request Forgery Prevention Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "Mẫu double-submit X-CSRF-Token và kiểm tra Origin/Referer cho mutation của khách."
+    ],
+    [
+      "S33",
+      "OpenAI",
+      "Structured Outputs & Tokenization",
+      "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "Ép đầu ra JSON Schema strict (answerBlocks) và đếm token bằng o200k_base/cl100k_base."
+    ],
+    [
+      "S34",
+      "Cormack, Clarke & Buettcher",
+      "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods (SIGIR 2009)",
+      "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+      "Cơ sở công thức trộn thứ hạng RRF với hằng số chuẩn k = 60 cho hybrid retrieval."
+    ]
+  ],
+  "apis": [
+    [
+      "A01",
+      "GET /exhibitions",
+      "Public",
+      "cursor, locale, pageSize ≤24",
+      "Published summaries, nextCursor",
+      "F01"
+    ],
+    [
+      "A02",
+      "GET /exhibitions/{idOrSlug}",
+      "Public",
+      "locale",
+      "Active release, rooms, tour summary hoặc 404 ngoài phạm vi",
+      "F01, F04, F09"
+    ],
+    [
+      "A03",
+      "GET /artifacts",
+      "Public",
+      "releaseId, q ≤120 ký tự, room/material/period, cursor",
+      "Revision summaries; filter cùng release",
+      "F02"
+    ],
+    [
+      "A04",
+      "GET /artifacts/{idOrSlug}",
+      "Public",
+      "releaseId, locale",
+      "Revision, claim, source cards, asset IDs hoặc 404/410",
+      "F03, F06"
+    ],
+    [
+      "A05",
+      "GET /releases/{id}/manifest",
+      "Public allowed",
+      "locale",
+      "Room revisions, placements, hashes, epoch",
+      "F04, F05, F07"
+    ],
+    [
+      "A06",
+      "GET /sources/{id}/citation",
+      "Public allowed",
+      "releaseId, locatorId",
+      "Metadata + excerpt được phép, không toàn bộ private source",
+      "F11"
+    ],
+    [
+      "A07",
+      "POST /assets/{id}/access",
+      "Public/Visitor",
+      "releaseId, rendition (LOW|HIGH|POSTER|AUDIO)",
+      "POSTER công khai cho SSR/ẩn danh UI01–UI03 không cần POST /visitor-sessions; LOW/HIGH/AUDIO cấp URL ký ≤5 phút no-store sau kiểm quyền; MASTER private",
+      "F04, F06, F25"
+    ],
+    [
+      "A08",
+      "GET /tours/{id}",
+      "Public allowed",
+      "releaseId, locale",
+      "6 bước ghim camera, artifact và script",
+      "F09"
+    ],
+    [
+      "A09",
+      "POST /visitor-sessions",
+      "Public limited",
+      "noticeVersion",
+      "Cookie opaque, expiresAt; không profile cá nhân",
+      "F10, F32"
+    ],
+    [
+      "A10",
+      "POST /feedback",
+      "Visitor",
+      "category, text ≤2000 ký tự, context, consentEvidence, X-CSRF-Token + Origin/Referer",
+      "202 {feedbackId, receiptToken} (server chỉ lưu receiptHash SHA-256); rate limit 10/10m",
+      "F30"
+    ],
+    [
+      "A11",
+      "POST /privacy/session-delete",
+      "Visitor owner",
+      "idempotencyKey, confirm=true",
+      "202 receipt; revoke cookie, deletion job",
+      "F32"
+    ],
+    [
+      "A12",
+      "GET /feedback/{id}",
+      "Visitor owner",
+      "Header X-Feedback-Receipt: <receiptToken> (bắt buộc khi phiên đã xóa qua A11)",
+      "Status tối thiểu đối chiếu receiptHash, không lộ ghi chú nội bộ; 404 nếu ngoài phạm vi",
+      "F30"
+    ],
+    [
+      "A13",
+      "POST /staff/sessions",
+      "Staff credentials",
+      "email, password; CSRF",
+      "Session hoặc MFA challenge; generic failure",
+      "F14"
+    ],
+    [
+      "A14",
+      "DELETE /staff/sessions/current",
+      "Staff",
+      "CSRF",
+      "204 revoke session và cookie",
+      "F14"
+    ],
+    [
+      "A15",
+      "GET /staff/me",
+      "Staff",
+      "Không",
+      "User, effective scope, MFA requirement",
+      "F14"
+    ],
+    [
+      "A16",
+      "POST /staff/password-resets",
+      "Public limited",
+      "email",
+      "202 giống nhau dù email không tồn tại",
+      "F14"
+    ],
+    [
+      "A17",
+      "POST /staff/password-resets/confirm",
+      "Token owner",
+      "token, newPassword",
+      "Revoke sessions theo policy; token một lần",
+      "F14"
+    ],
+    [
+      "A18",
+      "POST /staff/mfa/verify",
+      "MFA challenge",
+      "challengeId, TOTP hoặc recoveryCode",
+      "Session đầy đủ; rate limit",
+      "F14"
+    ],
+    [
+      "A19",
+      "POST /staff/invitations/accept",
+      "Invite owner",
+      "inviteToken, credentials",
+      "Account trong scope đã mời, không tự chọn role",
+      "F14"
+    ],
+    [
+      "A20",
+      "GET /admin/artifacts",
+      "EDITOR/REVIEWER scope",
+      "status, cursor, q",
+      "Draft/review index trong scope",
+      "F15"
+    ],
+    [
+      "A21",
+      "POST /admin/artifacts",
+      "EDITOR scope",
+      "stableCode, exhibitionId",
+      "201 logical artifact",
+      "F15"
+    ],
+    [
+      "A22",
+      "POST /admin/artifacts/{id}/revisions",
+      "EDITOR scope",
+      "baseRevisionId?, locale, draft fields",
+      "201 new DRAFT, rowVersion",
+      "F15"
+    ],
+    [
+      "A23",
+      "GET /admin/revisions/{id}",
+      "EDITOR/REVIEWER scope",
+      "Không",
+      "Full draft, dependencies, validation issues",
+      "F15, F18"
+    ],
+    [
+      "A24",
+      "PATCH /admin/revisions/{id}",
+      "EDITOR scope",
+      "expectedVersion, allowed draft fields",
+      "200 new rowVersion hoặc 409 diff",
+      "F15"
+    ],
+    [
+      "A25",
+      "POST /admin/revisions/{id}/submit",
+      "EDITOR scope",
+      "subjectKind (ARTIFACT|SOURCE|ROOM|TOUR|HOTSPOT_SET|AUDIO|QUIZ|TRANSLATION), expectedVersion, contentHash",
+      "IN_REVIEW snapshot hoặc 422 missing fields / 404 ngoài phạm vi",
+      "F18"
+    ],
+    [
+      "A26",
+      "POST /admin/revisions/{id}/reviews",
+      "REVIEWER scope",
+      "subjectKind (ARTIFACT|SOURCE|ROOM|TOUR|HOTSPOT_SET|AUDIO|QUIZ|TRANSLATION), decision, reasons, reviewedHash",
+      "Append-only review; nghiêm cấm selfReview ở Phương án A (chỉ ghi cờ boolean audit khi Phương án B dự phòng)",
+      "F18"
+    ],
+    [
+      "A27",
+      "GET /admin/sources",
+      "EDITOR/REVIEWER scope",
+      "cursor, rightsStatus",
+      "Source inventory",
+      "F17"
+    ],
+    [
+      "A28",
+      "POST /admin/sources",
+      "EDITOR scope",
+      "metadata, permitted text/file reference",
+      "Source + initial draft revision",
+      "F17"
+    ],
+    [
+      "A29",
+      "POST /admin/sources/{id}/revisions",
+      "EDITOR scope",
+      "baseRevisionId, text/locator, rightsId",
+      "New source revision; không ghi đè approved",
+      "F17"
+    ],
+    [
+      "A30",
+      "POST /admin/rights",
+      "EDITOR scope",
+      "subject type/id, purpose grants, evidenceKey, dates",
+      "Rights record chờ rà",
+      "F17"
+    ],
+    [
+      "A31",
+      "POST /admin/rights/{id}/reviews",
+      "REVIEWER scope",
+      "decision, evidenceHash, reasons",
+      "Approved grant hoặc yêu cầu bổ sung",
+      "F17, F18"
+    ],
+    [
+      "A32",
+      "POST /admin/rights/{id}/revoke",
+      "PUBLISHER scope",
+      "reason, expectedVersion, key",
+      "Immediate deny + affected releases + outbox",
+      "F20"
+    ],
+    [
+      "A33",
+      "POST /admin/uploads",
+      "EDITOR scope",
+      "kind, bytes, MIME, SHA256, rightsId",
+      "Quarantine ticket ≤15 phút",
+      "F16"
+    ],
+    [
+      "A34",
+      "POST /admin/uploads/{id}/finalize",
+      "Ticket owner",
+      "hash, objectVersion, idempotencyKey",
+      "202 validation job; verify bytes/MIME server",
+      "F16"
+    ],
+    [
+      "A35",
+      "GET /admin/assets/{id}",
+      "EDITOR/REVIEWER scope",
+      "Không",
+      "Master/derived metadata, validation report",
+      "F16"
+    ],
+    [
+      "A36",
+      "POST /admin/rooms/{id}/revisions",
+      "EDITOR scope",
+      "baseRevisionId?, bounds, waypoints, placements",
+      "Room draft + rowVersion",
+      "F04, F05"
+    ],
+    [
+      "A37",
+      "PATCH /admin/room-revisions/{id}",
+      "EDITOR scope",
+      "expectedVersion, placements/waypoints",
+      "Validated room draft hoặc conflict",
+      "F04, F05"
+    ],
+    [
+      "A38",
+      "POST /admin/asset-versions/{id}/hotspot-revisions",
+      "EDITOR scope",
+      "labels, sources, LOD mapping, coordinates",
+      "Hotspot set revision; giữ asset immutable",
+      "F07"
+    ],
+    [
+      "A39",
+      "POST /admin/tours/{id}/revisions",
+      "EDITOR scope",
+      "steps, objectives, scripts, sourceRefs",
+      "Tour draft; generic submit/review áp dụng",
+      "F09"
+    ],
+    [
+      "A40",
+      "POST /admin/releases",
+      "PUBLISHER scope",
+      "pinned revisions, expected active version",
+      "DRAFT + manifest hash",
+      "F19"
+    ],
+    [
+      "A41",
+      "POST /admin/releases/{id}/validate",
+      "PUBLISHER scope",
+      "expectedVersion, key",
+      "202 readiness/index validation job",
+      "F19, F22"
+    ],
+    [
+      "A42",
+      "GET /admin/releases/{id}/readiness",
+      "REVIEWER/PUBLISHER scope",
+      "Không",
+      "Checklist lỗi tới từng dependency",
+      "F19"
+    ],
+    [
+      "A43",
+      "POST /admin/releases/{id}/publish",
+      "PUBLISHER fresh MFA",
+      "expectedActiveVersion, manifestHash, key",
+      "Atomic active pointer + audit/outbox",
+      "F19"
+    ],
+    [
+      "A44",
+      "POST /admin/releases/{id}/withdraw",
+      "PUBLISHER fresh MFA",
+      "reason, expectedVersion, key",
+      "Epoch mới và deny API; revoke URL mới",
+      "F20"
+    ],
+    [
+      "A45",
+      "POST /ai/requests",
+      "Visitor owner",
+      "question, context, idempotencyKey",
+      "202 requestId, contextEcho, trạng thái",
+      "F10, F12, F13"
+    ],
+    [
+      "A46",
+      "GET /ai/requests/{id}",
+      "Visitor owner",
+      "Không",
+      "Status/result đã kiểm; no-store",
+      "F10, F11"
+    ],
+    [
+      "A47",
+      "GET /ai/requests/{id}/events",
+      "Visitor owner",
+      "Last-Event-ID",
+      "SSE status và result; không raw tokens",
+      "F10, F13"
+    ],
+    [
+      "A48",
+      "POST /ai/requests/{id}/cancel",
+      "Visitor owner",
+      "key",
+      "Terminal cancellation best-effort; usage đối soát",
+      "F13"
+    ],
+    [
+      "A49",
+      "POST /admin/knowledge-generations",
+      "EDITOR scope",
+      "releaseDraftId, source hashes, embedding config",
+      "202 job, generationId",
+      "F22"
+    ],
+    [
+      "A50",
+      "GET /admin/jobs",
+      "OPERATOR scope",
+      "status, kind, cursor",
+      "Jobs, attempt counts, safe error code",
+      "F22, F23"
+    ],
+    [
+      "A51",
+      "POST /admin/jobs/{id}/retry",
+      "OPERATOR scope",
+      "reason, expectedVersion, key",
+      "Retry nếu đủ quyền, lease và business key",
+      "F22"
+    ],
+    [
+      "A52",
+      "GET /admin/audit",
+      "ADMIN/audit-reader scope",
+      "entityId, dates, cursor",
+      "Redacted append-only event list",
+      "F21"
+    ],
+    [
+      "A53",
+      "GET /admin/operations",
+      "OPERATOR scope",
+      "dateRange",
+      "Budget, queue, latency, asset failures",
+      "F23, F24"
+    ],
+    [
+      "A54",
+      "POST /admin/staff/invitations",
+      "ADMIN fresh MFA",
+      "email, scopes, role, expiresIn",
+      "Invite một lần; audit; không public token",
+      "F14"
+    ],
+    [
+      "A55",
+      "PATCH /admin/staff/{id}/access",
+      "ADMIN fresh MFA",
+      "expectedVersion, roles/scopes/disabled",
+      "Revoke sessions; không xóa admin cuối",
+      "F14"
+    ],
+    [
+      "A56",
+      "GET /admin/feedback",
+      "EDITOR/OPERATOR assigned",
+      "status, cursor, exhibitionId",
+      "Assigned tickets, minimum evidence",
+      "F30"
+    ],
+    [
+      "A57",
+      "PATCH /admin/feedback/{id}",
+      "Assigned operator",
+      "status, reason, fixRevisionId, expectedVersion",
+      "Transition + audit; không sửa báo gốc",
+      "F30"
+    ],
+    [
+      "A58",
+      "POST /admin/budgets",
+      "ADMIN fresh MFA",
+      "period, cap, currency, expectedVersion",
+      "Config version; không sửa ledger lịch sử",
+      "F13, F23"
+    ],
+    [
+      "A59",
+      "GET /health/live",
+      "Probe",
+      "Không",
+      "200 process alive, không secret",
+      "F24"
+    ],
+    [
+      "A60",
+      "GET /health/ready",
+      "Restricted probe",
+      "Không",
+      "DB/schema ready; 503 nếu chưa sẵn sàng",
+      "F24"
+    ],
+    [
+      "A61",
+      "GET /quizzes/{id}",
+      "Visitor",
+      "releaseId, locale",
+      "Questions/options không answerKey",
+      "F26"
+    ],
+    [
+      "A62",
+      "POST /quizzes/{id}/attempts",
+      "Visitor owner",
+      "quizRevisionId, answers, key",
+      "Score, explanation, source refs",
+      "F26"
+    ],
+    [
+      "A63",
+      "GET /comparisons",
+      "Public allowed",
+      "releaseId, artifactIds tối đa 2, locale",
+      "Compatible fields; unknown rõ",
+      "F28"
+    ],
+    [
+      "A64",
+      "POST /events",
+      "Visitor limited",
+      "allowlisted event, dedupeId, context",
+      "202 aggregate ingestion; không raw question",
+      "F31"
+    ],
+    [
+      "A65",
+      "POST /admin/audio-revisions",
+      "EDITOR scope",
+      "scriptRevisionId, assetVersionId, locale",
+      "Audio draft và quyền voice/recording",
+      "F25"
+    ],
+    [
+      "A66",
+      "POST /admin/quiz-revisions",
+      "EDITOR scope",
+      "questions, answerKeys, claimEvidence",
+      "Quiz draft, generic review",
+      "F26"
+    ],
+    [
+      "A67",
+      "POST /admin/translations",
+      "EDITOR scope",
+      "subjectKind, subjectId, baseRevisionId, baseContentHash, targetLocale, translatedFields",
+      "TranslationRevision draft; đánh dấu stale khi baseContentHash đổi",
+      "F29"
+    ],
+    [
+      "A68",
+      "GET /admin/analytics",
+      "OPERATOR scope",
+      "dateRange, exhibitionId",
+      "Aggregate counts, định nghĩa và độ trễ",
+      "F31"
+    ],
+    [
+      "A69",
+      "GET /admin/exhibitions",
+      "Staff scope",
+      "cursor",
+      "Assigned exhibitions và trạng thái",
+      "F01, F14"
+    ],
+    [
+      "A70",
+      "POST /admin/exhibitions",
+      "ADMIN",
+      "title, slug, locale",
+      "Exhibition draft; chưa public",
+      "F01"
+    ],
+    [
+      "A71",
+      "POST /admin/exhibitions/{id}/rooms",
+      "EDITOR scope",
+      "stableCode, title",
+      "Room identity và revision đầu",
+      "F04, F05"
+    ],
+    [
+      "A72",
+      "POST /admin/tours",
+      "EDITOR scope",
+      "exhibitionId, title",
+      "Tour identity và draft",
+      "F09"
+    ],
+    [
+      "A73",
+      "POST /staff/mfa/setup",
+      "Staff fresh session",
+      "CSRF, current credential proof",
+      "TOTP setup qua thư viện; chưa bật tới verify",
+      "F14"
+    ],
+    [
+      "A74",
+      "POST /staff/mfa/recovery",
+      "Staff recovery flow",
+      "single-use recovery proof",
+      "Rotate MFA, revoke sessions, audit",
+      "F14"
+    ],
+    [
+      "A75",
+      "GET /admin/dashboard",
+      "Staff scope",
+      "exhibitionId",
+      "Số liệu việc nháp, chờ duyệt, quyền sắp hết hạn, job lỗi (UI14)",
+      "F01, F15, F18"
+    ],
+    [
+      "A76",
+      "GET /admin/rights",
+      "EDITOR/REVIEWER scope",
+      "exhibitionId, status, reviewDueBefore, cursor",
+      "Danh sách RightsRecord và grants trong phạm vi được giao (UI16)",
+      "F17"
+    ],
+    [
+      "A77",
+      "GET /admin/assets",
+      "EDITOR/REVIEWER scope",
+      "exhibitionId, status, cursor",
+      "Danh mục Asset/AssetVersion, poster và trạng thái validate (UI17)",
+      "F16"
+    ],
+    [
+      "A78",
+      "GET /admin/rooms",
+      "EDITOR/REVIEWER scope",
+      "exhibitionId, locale, cursor",
+      "Danh sách Room và RoomRevision kèm placements/waypoints (UI18)",
+      "F04, F05"
+    ],
+    [
+      "A79",
+      "GET /admin/tours",
+      "EDITOR/REVIEWER scope",
+      "exhibitionId, locale, cursor",
+      "Danh sách Tour, TourRevision và các bước gắn cameraPresetId (UI18)",
+      "F09"
+    ],
+    [
+      "A80",
+      "GET /admin/releases",
+      "REVIEWER/PUBLISHER scope",
+      "exhibitionId, state, cursor",
+      "Danh sách Release draft/ready/published/withdrawn (UI19)",
+      "F19, F20"
+    ],
+    [
+      "A81",
+      "GET /admin/staff",
+      "ADMIN scope",
+      "exhibitionId, active, cursor",
+      "Danh sách nhân sự, RoleAssignment và trạng thái MFA (UI21)",
+      "F14"
+    ],
+    [
+      "A82",
+      "GET /admin/budgets",
+      "OPERATOR/ADMIN scope",
+      "period, exhibitionId",
+      "Cấu hình ngưỡng ngân sách AI và mức tiêu thụ theo kỳ (UI20)",
+      "F13, F23"
+    ],
+    [
+      "A83",
+      "GET /admin/audio-revisions",
+      "EDITOR/REVIEWER scope",
+      "exhibitionId, locale, status, cursor",
+      "Danh sách AudioRevision và trạng thái transcript/quyền (UI23)",
+      "F25"
+    ],
+    [
+      "A84",
+      "GET /admin/quiz-revisions",
+      "EDITOR/REVIEWER scope",
+      "exhibitionId, locale, status, cursor",
+      "Danh sách QuizRevision, Question SINGLE/MULTI và trạng thái duyệt (UI23)",
+      "F26"
+    ],
+    [
+      "A85",
+      "GET /admin/translations",
+      "EDITOR/REVIEWER scope",
+      "exhibitionId, targetLocale, staleOnly, cursor",
+      "Danh sách TranslationRevision kèm cờ stale theo baseContentHash (UI23)",
+      "F29"
+    ],
+    [
+      "A86",
+      "PATCH /admin/exhibitions/{id}",
+      "ADMIN scope",
+      "expectedVersion, title, description, status",
+      "Cập nhật Exhibition draft hoặc 404 ngoài phạm vi / 409 conflict (UI14)",
+      "F01"
+    ],
+    [
+      "A87",
+      "PATCH /admin/source-revisions/{id}",
+      "EDITOR scope",
+      "expectedVersion, title, approvedText, locatorMap",
+      "Cập nhật SourceRevision đang DRAFT hoặc 409 conflict (UI16)",
+      "F17"
+    ],
+    [
+      "A88",
+      "PATCH /admin/rights/{id}",
+      "EDITOR scope",
+      "expectedVersion, purposeGrants, reviewDueAt, validUntil",
+      "Cập nhật RightsRecord chờ rà hoặc 409 conflict (UI16)",
+      "F17"
+    ],
+    [
+      "A89",
+      "PATCH /admin/hotspot-revisions/{id}",
+      "EDITOR scope",
+      "expectedVersion, hotspots, imageAssetVersionId",
+      "Cập nhật HotspotSetRevision DRAFT hoặc 409 conflict (UI18)",
+      "F07"
+    ],
+    [
+      "A90",
+      "PATCH /admin/tour-revisions/{id}",
+      "EDITOR scope",
+      "expectedVersion, learningObjective, estimatedDurationSeconds, steps",
+      "Cập nhật TourRevision DRAFT hoặc 409 conflict (UI18)",
+      "F09"
+    ],
+    [
+      "A91",
+      "PATCH /admin/audio-revisions/{id}",
+      "EDITOR scope",
+      "expectedVersion, scriptRevisionId, assetVersionId, voiceRightsId",
+      "Cập nhật AudioRevision DRAFT hoặc 409 conflict (UI23)",
+      "F25"
+    ],
+    [
+      "A92",
+      "PATCH /admin/quiz-revisions/{id}",
+      "EDITOR scope",
+      "expectedVersion, questions, scoringMode",
+      "Cập nhật QuizRevision DRAFT hoặc 409 conflict (UI23)",
+      "F26"
+    ],
+    [
+      "A93",
+      "PATCH /admin/translations/{id}",
+      "EDITOR scope",
+      "expectedVersion, baseRevisionId, baseContentHash, translatedFields",
+      "Cập nhật TranslationRevision DRAFT và reset cờ stale (UI23)",
+      "F29"
+    ],
+    [
+      "A94",
+      "PATCH /admin/budgets/{id}",
+      "ADMIN fresh MFA",
+      "expectedVersion, periodCap, alertThresholds",
+      "Cập nhật BudgetPeriod cap (70%/90%/100%); không sửa ledger lịch sử (UI20)",
+      "F13, F23"
+    ]
+  ],
+  "screens": [
+    [
+      "UI01",
+      "/",
+      "Trang triển lãm",
+      "Mô tả, chủ thể vận hành, số khu, 2D/3D, tour",
+      "Không có release: thông báo; không tự lấy nháp"
+    ],
+    [
+      "UI02",
+      "/hien-vat",
+      "Tìm và lọc",
+      "Từ khóa, vật liệu, khu, thời kỳ, chips, cursor",
+      "URL giữ bộ lọc; lỗi mạng khác không kết quả"
+    ],
+    [
+      "UI03",
+      "/hien-vat/{slug}",
+      "Hồ sơ hiện vật",
+      "Tên, niên đại có nguồn, ảnh, mức phục dựng, nguồn",
+      "Model thiếu vẫn đọc 2D; withdrawn có thông báo"
+    ],
+    [
+      "UI04",
+      "/trien-lam/{slug}/tham-quan",
+      "Phòng 3D",
+      "Canvas, waypoint list, room switch, quality, exit",
+      "Loading progressive, WebGL fail, asset 404"
+    ],
+    [
+      "UI05",
+      "Modal xem hiện vật",
+      "Xem riêng 3D",
+      "Orbit, zoom/reset, hotspot list, thông tin model",
+      "Không khóa scroll trang; Escape trả focus"
+    ],
+    [
+      "UI06",
+      "Panel Hỏi AI",
+      "Trợ lý ngữ cảnh",
+      "Nhãn hiện vật, câu hỏi, trạng thái, nguồn, cancel",
+      "Hết quota, mất mạng, vật đã đổi, thiếu dữ liệu"
+    ],
+    [
+      "UI07",
+      "Drawer Nguồn",
+      "Căn cứ đọc được",
+      "Tác giả/cơ quan, title, locator, excerpt, link",
+      "Chỉ excerpt được phép; nguồn bị gỡ không dùng cache cũ"
+    ],
+    [
+      "UI08",
+      "/tour/{id}",
+      "Tour sáu điểm",
+      "Tiến độ, mục tiêu, next/back, pause, transcript",
+      "Resume release cũ hợp lệ; hết hạn đề nghị chuyển"
+    ],
+    [
+      "UI09",
+      "/tour/{id}/on-tap",
+      "Quiz tự luyện",
+      "Câu hỏi, lựa chọn, nộp, giải thích, thử lại",
+      "Không chấm theo ngân hàng mới giữa lượt"
+    ],
+    [
+      "UI10",
+      "/so-sanh",
+      "So sánh hai hồ sơ",
+      "Chọn hai vật, trường tương thích và nguồn",
+      "Hiện chưa biết, không suy số đo từ mesh"
+    ],
+    [
+      "UI11",
+      "/da-luu",
+      "Lưu trên thiết bị",
+      "Danh sách local, bỏ lưu, xóa tất cả",
+      "Storage bị khóa, vật ngừng công khai"
+    ],
+    [
+      "UI12",
+      "/du-lieu-va-phan-hoi",
+      "Dữ liệu và báo sai",
+      "Thông báo dữ liệu, xóa phiên, form báo sai",
+      "Không tự đính kèm toàn chat; receipt khi đã xóa"
+    ],
+    [
+      "UI13",
+      "/nhan-su/dang-nhap",
+      "Đăng nhập nhân sự",
+      "Login, MFA, invite, reset và recovery",
+      "Lỗi generic; không tự chọn vai trò"
+    ],
+    [
+      "UI14",
+      "/quan-tri",
+      "Bảng việc biên tập",
+      "Đang soạn, chờ duyệt, quá hạn quyền, job lỗi",
+      "Chỉ triển lãm được giao; empty state có next action"
+    ],
+    [
+      "UI15",
+      "/quan-tri/hien-vat/{id}",
+      "Biên tập hiện vật",
+      "Metadata, claims, aliases, assets, preview, submit",
+      "Unsaved changes, conflict diff, validation theo trường"
+    ],
+    [
+      "UI16",
+      "/quan-tri/tu-lieu",
+      "Nguồn và quyền",
+      "Source revision, locator, grants, evidence, expiry",
+      "Phân biệt hiển thị với embed/gửi provider"
+    ],
+    [
+      "UI17",
+      "/quan-tri/tai-nguyen",
+      "Asset và xử lý",
+      "Upload, progress, LOD, hash, report, retry",
+      "Quarantine, timeout, rights thiếu, không public master"
+    ],
+    [
+      "UI18",
+      "/quan-tri/khong-gian",
+      "Phòng tour và hotspot",
+      "Placement, bounds, waypoint, hotspot, tour step",
+      "Preview draft riêng; validate cross-reference"
+    ],
+    [
+      "UI19",
+      "/quan-tri/phat-hanh",
+      "Duyệt và phát hành",
+      "Diff, review notes, readiness, publish/withdraw",
+      "Stale version, missing approval, quyền hết hạn"
+    ],
+    [
+      "UI20",
+      "/quan-tri/van-hanh",
+      "Vận hành và chi phí",
+      "Jobs, budgets, UNKNOWN, lỗi, restore manifest",
+      "Không có nút restore production tùy tiện từ web P0"
+    ],
+    [
+      "UI21",
+      "/quan-tri/nhan-su",
+      "Nhân sự và phân quyền",
+      "Invite, scopes, MFA status, revoke/disable",
+      "Không xóa admin cuối; xác thực lại tác vụ nhạy cảm"
+    ],
+    [
+      "UI22",
+      "/quan-tri/phan-hoi",
+      "Xử lý báo sai",
+      "Triage, assign, evidence, linked fix, close",
+      "Không truy cập ticket ngoài scope; giữ báo gốc"
+    ],
+    [
+      "UI23",
+      "/quan-tri/hoc-tap",
+      "Audio quiz và dịch",
+      "Script, transcript, đáp án, EN, review",
+      "Bản dịch stale, audio không quyền, quiz chưa duyệt"
+    ],
+    [
+      "UI24",
+      "/quan-tri/thong-ke",
+      "Báo cáo tổng hợp",
+      "Mở vật, tour start/complete, fallback, ngày",
+      "Mẫu số/độ trễ rõ, không raw chat hoặc xếp hạng học sinh"
+    ]
+  ],
+  "backlog": [
+    [
+      "W01.01",
+      "Phạm vi và từ điển",
+      "Chốt P0/P1/P2, 36 F, 36 BR, RACI và thuật ngữ không mâu thuẫn",
+      5
+    ],
+    [
+      "W01.02",
+      "Tuyển chọn nội dung",
+      "12 slot và danh sách thay thế có nguồn ứng viên",
+      8
+    ],
+    [
+      "W01.03",
+      "Bảng quyền",
+      "Tách display/embed/provider và chứng cứ cần thu",
+      8
+    ],
+    [
+      "W01.04",
+      "Wireframe",
+      "24 màn có route, loading/empty/error và mobile",
+      10
+    ],
+    [
+      "W01.05",
+      "Quyết định kiến trúc",
+      "ADR, kế hoạch spike G2 và các giả định có owner",
+      6
+    ],
+    [
+      "W01.06",
+      "Gate G0 và G1",
+      "Biên bản scope, TCO ngân sách và khả năng lấy bộ tài nguyên",
+      3
+    ],
+    [
+      "W02.01",
+      "Workspace và DB",
+      "Web/worker/domain/db, lockfile và DB trống chạy migration",
+      10
+    ],
+    [
+      "W02.02",
+      "Auth spike",
+      "Better Auth hoạt động với Next/Prisma/Postgres đã pin",
+      10
+    ],
+    [
+      "W02.03",
+      "Login và session",
+      "Cookie, logout, expiry, CSRF/Origin và generic errors",
+      10
+    ],
+    [
+      "W02.04",
+      "Invite và MFA",
+      "Invite một lần, TOTP, recovery và bootstrap",
+      10
+    ],
+    [
+      "W02.05",
+      "Scope và revoke",
+      "RoleAssignment service check, disable và admin cuối",
+      7
+    ],
+    [
+      "W02.06",
+      "Kiểm identity",
+      "T14, T53, T68, T69, T70, T71, T78 có bằng chứng, T111, T112",
+      5
+    ],
+    [
+      "W03.01",
+      "Catalog query",
+      "Public chỉ active release, cursor và scope",
+      8
+    ],
+    [
+      "W03.02",
+      "Profile và claims",
+      "Field/nguồn/credit/uncertainty hiển thị rõ",
+      8
+    ],
+    [
+      "W03.03",
+      "Search tiếng Việt",
+      "Alias/unaccent/filter và niên đại chưa biết",
+      10
+    ],
+    [
+      "W03.04",
+      "Nguồn drawer",
+      "Excerpt/locator có quyền, URL do server dựng",
+      5
+    ],
+    [
+      "W03.05",
+      "SEO public",
+      "Title/description/OG/sitemap đúng release",
+      5
+    ],
+    [
+      "W03.06",
+      "Kiểm catalog",
+      "T01, T02, T03, T83, T84, T98, T108, T114, T115",
+      4
+    ],
+    [
+      "W04.01",
+      "CMS form",
+      "Validation và draft save có trạng thái",
+      14
+    ],
+    [
+      "W04.02",
+      "Source editor",
+      "Revision/locator/OCR đã rà trước index",
+      14
+    ],
+    [
+      "W04.03",
+      "Rights editor",
+      "Grant từng mục đích và evidence private",
+      12
+    ],
+    [
+      "W04.04",
+      "Review workflow",
+      "Hash/dependency, tách reviewer độc lập và ghi cờ boolean selfReview trong audit schema khi dự phòng",
+      14
+    ],
+    [
+      "W04.05",
+      "Concurrency audit",
+      "rowVersion, diff và audit redaction (ẩn dữ liệu nhạy cảm)",
+      10
+    ],
+    [
+      "W04.06",
+      "Kiểm CMS",
+      "T15, T17, T18, T21, T54, T55, T76, T89, T90, T105, T106",
+      8
+    ],
+    [
+      "W05.01",
+      "Asset spike G2",
+      "Spike cục bộ (local CLI/schema/R3F spike) tại tuần 4 cho 1 GLB, poster và 1 hồ sơ DB",
+      16
+    ],
+    [
+      "W05.02",
+      "Upload quarantine",
+      "Ticket/finalize/hash/object version/size",
+      22
+    ],
+    [
+      "W05.03",
+      "Optimizer",
+      "Low/high/poster, bounded decode và báo metrics",
+      28
+    ],
+    [
+      "W05.04",
+      "Bộ sáu model",
+      "Chuẩn hóa scale/pivot/texture (Meshopt/WebP/KTX2) và nhãn độ trung thực",
+      56
+    ],
+    [
+      "W05.05",
+      "Hotspot mapping",
+      "2–4 điểm/model, source và LOD mapping",
+      22
+    ],
+    [
+      "W05.06",
+      "Kiểm asset",
+      "T16, T45, T46, T74, T75, T91, T116, T118",
+      16
+    ],
+    [
+      "W06.01",
+      "Viewer shell",
+      "Client Canvas, poster, loading và SSR boundary",
+      14
+    ],
+    [
+      "W06.02",
+      "Room placement",
+      "3 khu, transforms, manifest và URL gate",
+      22
+    ],
+    [
+      "W06.03",
+      "Navigation",
+      "Waypoints, camera limits, exit và reset",
+      18
+    ],
+    [
+      "W06.04",
+      "Object viewer",
+      "Orbit/pinch/zoom và lựa chọn hiện vật",
+      16
+    ],
+    [
+      "W06.05",
+      "Tối ưu resource",
+      "Lazy load/refcount/dispose/context loss",
+      16
+    ],
+    [
+      "W06.06",
+      "Kiểm 3D",
+      "T04, T05, T06, T07, T33, T34, T59, T61, T62, T103, T109, T117",
+      10
+    ],
+    [
+      "W07.01",
+      "Tour engine",
+      "6 step snapshot, next/back/pause/resume",
+      12
+    ],
+    [
+      "W07.02",
+      "2D parity",
+      "Nội dung/hotspot/nguồn/tour bằng DOM",
+      12
+    ],
+    [
+      "W07.03",
+      "Keyboard focus",
+      "Modal, drawer, Escape và return focus",
+      8
+    ],
+    [
+      "W07.04",
+      "Mobile touch",
+      "Sheet không che context, gesture/scroll đúng",
+      8
+    ],
+    [
+      "W07.05",
+      "Accessibility",
+      "Contrast/reflow/screen reader/reduced motion",
+      7
+    ],
+    [
+      "W07.06",
+      "Gate viewer G3a",
+      "T08, T09, T36, T37, T73, T97; G3a",
+      5
+    ],
+    [
+      "W08.01",
+      "Release schema",
+      "Typed snapshot joins và manifest hash",
+      12
+    ],
+    [
+      "W08.02",
+      "Generation jobs",
+      "Draft trước index, readiness sau valid source set",
+      14
+    ],
+    [
+      "W08.03",
+      "Outbox và lease",
+      "Business key, retry, fencing và DEAD",
+      14
+    ],
+    [
+      "W08.04",
+      "Publish atomic",
+      "expectedActiveVersion và lock exhibition",
+      12
+    ],
+    [
+      "W08.05",
+      "Withdraw và cache",
+      "DB gate, epoch, URL window và release 24h",
+      12
+    ],
+    [
+      "W08.06",
+      "Kiểm release",
+      "T19, T20, T22, T47, T48, T49, T72, T77, T92, T93",
+      8
+    ],
+    [
+      "W09.01",
+      "Corpus chuẩn",
+      "Approved text/locator/claim và quyền AI",
+      16
+    ],
+    [
+      "W09.02",
+      "Retrieval",
+      "Exact/lexical/vector, scope filter và coverage",
+      20
+    ],
+    [
+      "W09.03",
+      "Prompt output",
+      "answerBlocks/source binding, context và caps",
+      18
+    ],
+    [
+      "W09.04",
+      "Request lifecycle",
+      "SSE status, reconnect, cancel và timeout",
+      16
+    ],
+    [
+      "W09.05",
+      "Bộ đánh giá",
+      "80 câu có nhãn, dev/holdout, 2 runs/câu",
+      22
+    ],
+    [
+      "W09.06",
+      "Gate AI G3b",
+      "T10, T11, T12, T38, T39, T40, T41, T42, T58, T63, T64, T65, T79, T80; G3b, T101, T119, T120",
+      12
+    ],
+    [
+      "W10.01",
+      "Quota và budget schema",
+      "Session/IP/global concurrency, queue cap, BudgetPeriod, reservation, ledger và price version",
+      12
+    ],
+    [
+      "W10.02",
+      "Provider attempt và dashboard",
+      "Embedding/generation/repair/UNKNOWN, latency split, errors, jobs và đối soát chi phí",
+      10
+    ],
+    [
+      "W10.03",
+      "Alert ngân sách và fallback",
+      "Cảnh báo ngân sách 70%, 90% và 100% cap, circuit pause và thuyết minh tĩnh",
+      10
+    ],
+    [
+      "W10.04",
+      "Báo sai nội dung P0 (F30)",
+      "Submit, consent, receiptToken, triage ≤ 24 giờ, S0 ≤ 4 giờ và gắn fixRevisionId",
+      12
+    ],
+    [
+      "W10.05",
+      "Xóa phiên riêng tư P0 (F32)",
+      "Hủy token, cancel pending, xóa raw/kết quả, tombstone và DeletionJournal 28 ngày",
+      10
+    ],
+    [
+      "W10.06",
+      "Kiểm chi phí, báo sai và xóa phiên",
+      "T13, T23, T30, T32, T43, T44, T50, T52, T57, T66, T67, T81, T82, T96, T99, T102, T104, T110",
+      6
+    ],
+    [
+      "W11.01",
+      "Audio script",
+      "Script/transcript/voice rights đã duyệt",
+      10
+    ],
+    [
+      "W11.02",
+      "Audio player",
+      "Play/pause/speed và không autoplay",
+      8
+    ],
+    [
+      "W11.03",
+      "Quiz authoring",
+      "6–12 câu, source/answer key server",
+      12
+    ],
+    [
+      "W11.04",
+      "Quiz attempt",
+      "Ghim revision và idempotent submit",
+      10
+    ],
+    [
+      "W11.05",
+      "Favorites compare",
+      "Local save và so hai hồ sơ với unknown",
+      10
+    ],
+    [
+      "W11.06",
+      "Kiểm học tập P1",
+      "T25, T26, T27, T28, T86, T87",
+      6
+    ],
+    [
+      "W12.01",
+      "Bản dịch tiếng Anh P1 (F29)",
+      "TranslationRevision với baseRevisionId, baseContentHash và quy trình duyệt EN",
+      10
+    ],
+    [
+      "W12.02",
+      "Fallback ngôn ngữ và AI EN (F29)",
+      "Chuyển locale không lộ bản nháp và fallback tiếng Việt có nhãn",
+      8
+    ],
+    [
+      "W12.03",
+      "Thống kê allowlist P1 (F31)",
+      "Allowlisted events, dedupe eventId, mẫu số/tử số tổng hợp không định danh",
+      8
+    ],
+    [
+      "W12.04",
+      "Báo cáo tổng hợp P1 (F31)",
+      "Dashboard theo ngày/khu, loại bỏ test sessions và bot",
+      6
+    ],
+    [
+      "W12.05",
+      "Retention dữ liệu vận hành",
+      "Raw analytics 24 giờ, log 30 ngày, feedback evidence 90 ngày theo chính sách",
+      4
+    ],
+    [
+      "W12.06",
+      "Kiểm mở rộng P1 và retention",
+      "T29, T31, T56, T85, T88, T107",
+      4
+    ],
+    [
+      "W13.01",
+      "Test nền",
+      "Unit/DB integration theo invariant và fixture có quyền",
+      20
+    ],
+    [
+      "W13.02",
+      "E2E trên staging",
+      "Khách/staff từng lát cắt, API auth trực tiếp; T60",
+      22
+    ],
+    [
+      "W13.03",
+      "Security và OWASP LLM",
+      "IDOR/XSS/CSRF/SSRF/upload/injection [S18] và revoke; T54, T55",
+      22
+    ],
+    [
+      "W13.04",
+      "Performance trên staging",
+      "5 cold runs, 20 room changes, load mock và provider thật riêng; T35",
+      18
+    ],
+    [
+      "W13.05",
+      "UAT 5–8 người",
+      "5 tác vụ, consent, biên bản quan sát; T100",
+      16
+    ],
+    [
+      "W13.06",
+      "Regression tổng hợp",
+      "Đủ 120 ca T01–T120 (T35, T60, T95, T100) và 80 câu AI; sửa S0/S1, ghi mục hoãn",
+      18
+    ],
+    [
+      "W14.01",
+      "CI và repo policy",
+      "Lint/type/unit/integration/build và secret checks",
+      10
+    ],
+    [
+      "W14.02",
+      "Môi trường staging trước W13",
+      "Local/staging/production Docker container (Web + Worker) tách DB/bucket/key trước đợt W13",
+      16
+    ],
+    [
+      "W14.03",
+      "Backup cron và DeletionJournal",
+      "Tác vụ cron sao lưu hằng ngày, object manifest, redact log và DeletionJournal 28 ngày",
+      14
+    ],
+    [
+      "W14.04",
+      "Restore drill (G4)",
+      "Môi trường trống, áp DeletionJournal 28 ngày, đo RPO/RTO, smoke và hash; T24, T51, T113",
+      16
+    ],
+    [
+      "W14.05",
+      "Deploy production và rollback",
+      "Expand migrate, image tag Docker/VPS, readiness, health check và runbook; T94, T95",
+      14
+    ],
+    [
+      "W14.06",
+      "Bàn giao G5",
+      "Hồ sơ khớp build, demo, license inventory, UAT và owner vận hành",
+      10
+    ]
+  ],
+  "allocation": [
+    {
+      "W01": 28,
+      "W02": 12,
+      "W14": 10
+    },
+    {
+      "W01": 12,
+      "W02": 24,
+      "W05": 18
+    },
+    {
+      "W02": 16,
+      "W03": 20,
+      "W05": 20,
+      "W13": 8
+    },
+    {
+      "W03": 20,
+      "W04": 20,
+      "W05": 22,
+      "W14": 6
+    },
+    {
+      "W04": 28,
+      "W05": 36,
+      "W13": 10
+    },
+    {
+      "W04": 24,
+      "W05": 40,
+      "W06": 12
+    },
+    {
+      "W05": 24,
+      "W06": 32,
+      "W13": 12
+    },
+    {
+      "W06": 32,
+      "W08": 24,
+      "W14": 8
+    },
+    {
+      "W06": 20,
+      "W07": 24,
+      "W08": 24,
+      "W13": 10
+    },
+    {
+      "W07": 28,
+      "W08": 24,
+      "W09": 24
+    },
+    {
+      "W09": 36,
+      "W10": 20,
+      "W12": 12
+    },
+    {
+      "W09": 44,
+      "W10": 20,
+      "W13": 10,
+      "W14": 10
+    },
+    {
+      "W10": 20,
+      "W11": 28,
+      "W12": 20
+    },
+    {
+      "W11": 28,
+      "W12": 8,
+      "W13": 18,
+      "W14": 16
+    },
+    {
+      "W13": 48
+    },
+    {
+      "W14": 30
+    }
+  ],
+  "findings": [
+    [
+      "RV01",
+      "Hiệu năng",
+      "12 MB ở 10 Mbps cần tối thiểu khoảng 9,6 giây truyền, chưa tính giải mã; không khớp mục tiêu 8 giây",
+      "Giới hạn tải để tương tác đầu ≤5 MB; 12 MB là tổng phòng tải dần",
+      "BT03; T33, T61"
+    ],
+    [
+      "RV02",
+      "Độ chi tiết",
+      "Danh mục chức năng có nhưng chưa đủ đầu vào, màn hình, lỗi và đầu ra để chia việc",
+      "Thêm đặc tả 32 chức năng P0/P1, màn hình, API và điều kiện chấp nhận",
+      "BT09"
+    ],
+    [
+      "RV03",
+      "API",
+      "Thiếu đăng xuất, quyền nhân sự, nguồn, room placement, tour, review và thao tác P1",
+      "Lập sổ endpoint có ID, quyền, payload và lỗi; không xem 19 route cũ là toàn bộ API",
+      "BT04, BT09"
+    ],
+    [
+      "RV04",
+      "Dữ liệu",
+      "Chưa có revision phòng, placement, hotspot label, audio, quiz attempt, quyền theo nguồn",
+      "Bổ sung bảng, khóa ngoại, cardinality và dữ liệu bất biến trong release",
+      "BT04"
+    ],
+    [
+      "RV05",
+      "Thu hồi asset",
+      "Chặn API không thu hồi được URL public còn cache",
+      "Origin private, cấp URL ngắn hạn sau kiểm quyền; phân biệt ngừng cấp và tệp đã tải",
+      "BT03, BT04; T62"
+    ],
+    [
+      "RV06",
+      "Phiên AI",
+      "contextEpoch và contentEpoch dễ bị hiểu là cùng giá trị",
+      "Tách số thứ tự UI và epoch server; kiểm cả release và nguồn ở admission/finalize",
+      "BT05; T63"
+    ],
+    [
+      "RV07",
+      "AI citation",
+      "Danh sách nguồn cuối câu chưa xác định nguồn hỗ trợ mệnh đề nào",
+      "Dùng answerBlocks với sourceChunkIds theo khối; kiểm cấu trúc và đánh giá ngữ nghĩa riêng",
+      "BT05; T64"
+    ],
+    [
+      "RV08",
+      "Thước đo AI",
+      "Công thức ghi recall@6 thực chất là tỷ lệ câu có đủ bằng chứng ở top 6",
+      "Đổi tên evidenceCoverage@6; thêm recall theo nhãn chunk nếu có nhãn đầy đủ",
+      "BT05, BT07; T65"
+    ],
+    [
+      "RV09",
+      "Chi phí",
+      "Reserve chưa bao trùm embedding câu hỏi, repair và attempt mất phản hồi",
+      "Ledger theo attempt, trần token, giá có phiên bản và reserve UNKNOWN",
+      "BT05; T66, T67"
+    ],
+    [
+      "RV10",
+      "Quyền riêng tư",
+      "Xóa phiên và báo sai để P1 trong khi P0 đã có AI",
+      "Đưa F30/F32 vào P0; xóa, tiếp nhận lỗi và quyền truy cập không phụ thuộc P1",
+      "BT01, BT02, BT06"
+    ],
+    [
+      "RV11",
+      "Lịch làm",
+      "600 giờ và định hướng làm đơn lẻ chưa đủ cho dữ liệu, asset 3D, nội dung, thẩm định độc lập và diễn tập staging",
+      "Quy hoạch Phương án A (đội công ty 3 người, 1.040 giờ trong 16 tuần + 3 tuần dự phòng) và Phương án B dự phòng (1 nhân sự + thẩm định độc lập ở mức 30 giờ/tuần, 36 tuần + 4–6 tuần dự phòng); chia 84 thẻ phi đồng đều và dựng staging trước W13",
+      "BT00-PD, BT06, BT10"
+    ],
+    [
+      "RV12",
+      "Nội dung mẫu",
+      "Có mục tiêu 12 hồ sơ nhưng chưa có khung tuyển chọn và tour theo từng điểm",
+      "Thêm 12 vị trí nội dung, 6 điểm tour và checklist nguồn; không bịa hiện vật đã có quyền",
+      "BT10"
+    ],
+    [
+      "RV13",
+      "Xác thực",
+      "emailHash không đủ vận hành gửi lời mời hoặc khôi phục; thiếu vòng đời account",
+      "Chọn Better Auth sau spike, email staff hạn quyền, invite, MFA, revoke và recovery",
+      "BT04, BT09; T68, T69, T70, T71"
+    ],
+    [
+      "RV14",
+      "Nhất quán",
+      "Sơ đồ và bảng dùng khác tên index generation; không rõ release cũ còn xem được không",
+      "Chuẩn hóa KnowledgeGeneration; release đã thay giữ 24 giờ nếu còn quyền; withdrawn chặn ngay API",
+      "BT02, BT04; T72"
+    ],
+    [
+      "RV15",
+      "Đánh giá thực tế",
+      "UAT chủ yếu là kịch bản demo; thiếu cách quan sát người dùng thật",
+      "Thêm thử 5–8 người, tiêu chí tác vụ, nguyên tắc đồng ý và không thu dữ liệu thừa",
+      "BT07, BT10"
+    ],
+    [
+      "RV16",
+      "Bàn giao",
+      "Chưa đủ mô tả cấu hình, dependency gate, migration, tải dữ liệu và checklist phát hành",
+      "Bổ sung runbook, 84 đầu việc, DoR/DoD và bằng chứng cho từng gói",
+      "BT06, BT10"
+    ],
+    [
+      "RV17",
+      "Dữ liệu & Schema",
+      "TranslationRevision dùng sourceRevisionId đơn nguồn, thiếu RoomRevision.locale, thiếu Artifact.slug, CameraPreset gộp chung Waypoint và thiếu các cột vật lý",
+      "Cập nhật TranslationRevision (subjectKind, baseRevisionId, baseContentHash), thêm RoomRevision.locale, Artifact.slug, CameraPreset/Waypoint tách riêng, ScenePlacement.cameraPresetId và bảng enum/index PostgreSQL",
+      "BT04, BT09; T107–T109, T115"
+    ],
+    [
+      "RV18",
+      "Hợp đồng API",
+      "Thiếu 20 endpoint Admin GET/PATCH (UI14–UI24), A25/A26 thiếu subjectKind, A10/A12 thiếu receiptToken, thiếu JSON/cursor/error.code chuẩn và quy tắc 404 anti-enumeration",
+      "Bổ sung A75–A94 (94 API), cập nhật A02/A04 {idOrSlug}, A25/A26 8-type subjectKind, receiptToken/receiptHash, base64 cursor, error.code 400–503 và quy tắc 404 ngoài phạm vi vs 403",
+      "BT04, BT09; T102, T104–T106, T114"
+    ],
+    [
+      "RV19",
+      "Truy cập & Bảo mật",
+      "A07 mâu thuẫn với SSR ẩn danh UI01–UI03, thiếu cơ chế CSRF cho khách, chưa chốt RateLimitBucket không Redis và DeletionJournal ngoài DB",
+      "Mở A07 POSTER công khai cho SSR/ẩn danh không cần visitor session (giữ LOW/HIGH/AUDIO/MASTER private), thêm double-submit X-CSRF-Token + Origin/Referer, RateLimitBucket PostgreSQL (10/10m, 40/day) và DeletionJournal NDJSON ≥ 28 ngày",
+      "BT03, BT04, BT07; T103, T110, T112, T113"
+    ],
+    [
+      "RV20",
+      "Xác thực nhân sự",
+      "Chưa rõ ánh xạ /api/v1/staff/* với Better Auth, thiếu adapter Prisma và cấu hình cookieCache: false",
+      "Chốt Better Auth + Prisma Adapter (/api/v1/staff/* ↔ /api/auth/*), session 8h/30m/10m, cookieCache: false, RoleAssignment từ DB và CLI bootstrap admin đầu",
+      "BT04; T111"
+    ],
+    [
+      "RV21",
+      "Pipeline 3D & Nén",
+      "Ngân sách tải thiếu phân rã ≤ 3 MB / ≤ 5 MB, chưa chốt định dạng room shell, dùng từ ngữ mở \"khi pipeline hỗ trợ\" và thiếu denylist glTF",
+      "Chốt LOW (≤ 3 MB, 1K WebP) / HIGH (≤ 8 MB, 2K KTX2), room shell procedural + InstancedMesh bệ, 300.000 tris / 120 draw calls, WASM decoders, allowlist và denylist cấm KHR_mesh_quantization/KHR_materials_transmission",
+      "BT03; T117, T118"
+    ],
+    [
+      "RV22",
+      "Sinh POSTER & Sơ đồ",
+      "Chưa đặc tả worker sinh POSTER tự động và thiếu sơ đồ bố trí 3D cùng wireframe giao diện",
+      "Đặc tả asset.poster bằng Playwright + Headless Chromium + Three.js (Blender --background dự phòng) kèm fallback EDITOR upload UI17; bổ sung 3 sơ đồ kiến trúc không gian & wireframe",
+      "BT03, BT04, BT09; T116"
+    ],
+    [
+      "RV23",
+      "AI, SSE & OWASP S18",
+      "Chưa chốt pg-boss/LISTEN-NOTIFY, JSON Schema strict, tokenizer o200k_base, RRF k=60 và S18 chưa được ánh xạ vào BT05/BT07",
+      "Đặc tả pg-boss (2/1/10) trên apps/worker + LISTEN/NOTIFY + polling 500 ms + Last-Event-ID, Structured Outputs answerBlocks, o200k_base, RRF k=60, ngưỡng từ chối và bảng OWASP LLM Top 10 [S18]",
+      "BT04, BT05, BT07, BT09; T101, T119, T120"
+    ],
+    [
+      "RV24",
+      "Ngôn ngữ & Chuẩn hóa",
+      "BT03/BT04/BT09 ở hồ sơ v2.0 trước rà soát còn ngữ cảnh học thuật, thương hiệu cũ, định hướng vận hành đơn lẻ, ngày phát hành cũ, cờ audit selfReview boolean chưa nêu quy tắc nghiêm cấm ở Phương án A, thiếu S22 ngoài BT08 và một số lỗi ghép từ",
+      "Chuyển ngữ cảnh dự án công ty (Phương án A/B), cập nhật 30/11/2026, nghiêm cấm selfReview ở Phương án A, trích [S21, S22, S23], sửa lỗi ghép chữ và thay thế các rewrite ẩn của polish_text",
+      "BT03, BT04, BT05, BT09"
+    ]
+  ],
+  "data_groups": [
+    [
+      "Identity",
+      "Auth User / Account / Session / Verification / TwoFactor",
+      "Schema theo Better Auth version đã pin; user email normalized và emailVerified, provider account, session expiry",
+      "Không chỉ lưu emailHash; email staff hạn quyền. Credential hash/TOTP do thư viện quản lý; không tự mã hóa mật khẩu."
+    ],
+    [
+      "Identity",
+      "RoleAssignment / StaffInvitation",
+      "userId, exhibitionId nullable only global role, role enum, active; invite tokenHash, email, expiresAt, usedAt",
+      "Unique effective assignment; invite một lần; không xóa admin cuối; audit thay quyền."
+    ],
+    [
+      "Catalog",
+      "Exhibition",
+      "id uuid PK, slug text unique, activeReleaseId nullable FK, contentEpoch bigint, rowVersion int",
+      "activeReleaseId phải thuộc chính exhibition; constraint/service transaction kiểm quan hệ."
+    ],
+    [
+      "Catalog",
+      "Artifact",
+      "id uuid PK, exhibitionId FK, stableCode text, slug text, archivedAt nullable",
+      "Unique (exhibitionId, stableCode) và unique (exhibitionId, slug); hỗ trợ tra cứu công khai qua {idOrSlug}; archive không xóa revision."
+    ],
+    [
+      "Catalog",
+      "ArtifactRevision",
+      "id PK, artifactId FK, revisionNo int, locale enum, title text, summary text, body text, periodLabel, startYear/endYear nullable, fidelityType enum (SCAN|RECONSTRUCTION|ILLUSTRATION), assumptions text nullable, repository text nullable, collectionCode text nullable, credit text nullable, suggestedQuestions JSONB, dimensionsNote text nullable, dimensionsVerified boolean, status, contentHash",
+      "Unique (artifactId, locale, revisionNo); start≤end khi đủ; calendarConvention + uncertainty; approved bất biến; minh họa ghi rõ assumptions."
+    ],
+    [
+      "Catalog",
+      "Material / ArtifactMaterial / Alias",
+      "materialId, artifactRevisionId; alias text, normalizedAlias",
+      "Filter là quan hệ chuẩn; alias không thay title gốc. Index tìm normalizedAlias và locale."
+    ],
+    [
+      "Catalog",
+      "Room / RoomRevision",
+      "roomId, exhibitionId, stableCode; revisionId, locale enum, title, bounds JSON, waypointRevisionId, contentHash",
+      "Identity khác snapshot; RoomRevision phân biệt theo locale và được release ghim; bounds schema finite numbers."
+    ],
+    [
+      "Catalog",
+      "ScenePlacement",
+      "id PK, roomRevisionId FK, artifactRevisionId FK, assetVersionId FK, cameraPresetId uuid FK nullable, transform JSON, order int",
+      "Unique (roomRevisionId, order); cùng exhibition; cameraPresetId tham chiếu CameraPreset hợp lệ cùng ngữ cảnh; transform position/quaternion/scale finite."
+    ],
+    [
+      "Catalog",
+      "CameraPreset",
+      "id uuid PK, roomRevisionId uuid FK nullable, assetVersionId uuid FK nullable, name text, position[3], target[3], fov float, limits JSON",
+      "Đúng một parent (roomRevisionId XOR assetVersionId); không NaN/Inf; không nhận code camera từ client."
+    ],
+    [
+      "Catalog",
+      "Waypoint",
+      "id uuid PK, roomRevisionId uuid FK, code text, position[3], target[3], adjacencyIds JSONB, order int",
+      "Thuộc RoomRevision; adjacencyIds cùng roomRevision và nằm trong bounds phòng; không NaN/Inf."
+    ],
+    [
+      "Sources",
+      "Source / SourceRevision",
+      "sourceId, owner/org, canonicalUrl; revisionId, rawPrivateKey?, approvedText, contentHash, locatorMap, capturedAt",
+      "URL không là revision. Text/locator được rà trước approval; dữ liệu raw có quyền riêng."
+    ],
+    [
+      "Sources",
+      "ClaimEvidence",
+      "id PK, artifactRevisionId FK, claimKey text, sourceRevisionId FK, locatorId, stance enum",
+      "N:N revision ↔ source; claimKey dùng để kiểm material/period/meaning; stance supporting/disputed."
+    ],
+    [
+      "Sources",
+      "RightsRecord / RightsGrant",
+      "recordId, subjectType, subjectId, evidenceKey, reviewer, reviewDueAt timestamptz nullable, status; purpose enum, allowed, validFrom, validUntil",
+      "Mục đích display/distribute/modify/embed/sendToProvider/audio; reviewDueAt nhắc rà định kỳ; liên kết chủ thể qua bảng nối có FK."
+    ],
+    [
+      "Assets",
+      "UploadTicket",
+      "id PK, uploaderId FK, key unique, expectedBytes bigint, expectedHash, mime, expiresAt, finalizedAt",
+      "Một ticket chỉ finalize logic một lần; PUT URL có thể dùng lại, derived không phụ thuộc key mutable."
+    ],
+    [
+      "Assets",
+      "Asset / AssetVersion",
+      "assetId, exhibitionId, kind; versionId, masterKey, masterHash, rightsId FK, scaleStatus enum (VERIFIED_METRIC|ILLUSTRATIVE), bounds JSONB, unitScale numeric, status, metrics JSON",
+      "Asset thuộc exhibition; scaleStatus=ILLUSTRATIVE tắt thước đo thật; không ép một asset chỉ gắn một artifact."
+    ],
+    [
+      "Assets",
+      "AssetRendition",
+      "id PK, assetVersionId FK, level enum, immutableKey unique, hash, bytes bigint, textureStats",
+      "Unique assetVersion/level; LOW/HIGH/POSTER/AUDIO; key theo hash; không ghi đè content-addressed file."
+    ],
+    [
+      "Assets",
+      "RevisionAsset",
+      "artifactRevisionId FK, assetVersionId FK, purpose, order",
+      "N:N; mỗi revision tối đa một model primary; ảnh/poster nhiều; cùng scope và đủ quyền."
+    ],
+    [
+      "Assets",
+      "HotspotSetRevision / Hotspot",
+      "setId, assetVersionId FK, contentHash; hotspotId, setId FK, nodePath, localPosition, normal, imageAssetVersionId uuid FK nullable, sourceRefs",
+      "Hotspot set bất biến khi duyệt; imageAssetVersionId tham chiếu ảnh cận cảnh hợp lệ; không sửa label trên asset đang active."
+    ],
+    [
+      "Assets",
+      "HotspotLabelRevision / HotspotLodMap",
+      "labelId, hotspotId, locale, text, sourceRevisionId; hotspotId, renditionId, nodePath/localPosition",
+      "Unique hotspot/locale/revision; mapping low/high được kiểm trước READY."
+    ],
+    [
+      "Publishing",
+      "Review",
+      "id PK, subjectKind enum, subjectRevisionId, reviewedHash, actorId FK, decision, notes, boolean selfReview, createdAt timestamptz",
+      "Append-only; nghiêm cấm selfReview trong Phương án A công ty (cờ boolean selfReview chỉ ghi audit nếu kích hoạt Phương án B dự phòng)."
+    ],
+    [
+      "Publishing",
+      "Release",
+      "id PK, exhibitionId FK, releaseNo int, state, manifestHash, publishedAt, replacedAt, withdrawnAt",
+      "Unique exhibition/releaseNo; nội dung ghim immutable sau READY; lifecycle timestamps có thể đổi qua lệnh."
+    ],
+    [
+      "Publishing",
+      "ReleaseArtifact / ReleaseRoom / ReleaseTour / ReleaseKnowledge",
+      "releaseId FK + revision/generation FK, locale",
+      "Bảng nối có typed FK, không dùng mảng ID không ràng buộc. Một snapshot cho mỗi logical object/locale."
+    ],
+    [
+      "Publishing",
+      "OutboxEvent / JobRecord",
+      "eventId PK, aggregateId/version, type, payloadRef, sentAt; businessKey unique, state, leaseOwner, leaseUntil, attempt, fencingVersion",
+      "Outbox cùng transaction; worker không tự publish; lease và fencing chống ghi muộn."
+    ],
+    [
+      "AI",
+      "KnowledgeGeneration",
+      "id PK, releaseDraftId FK, locale, embeddingModel, dimensions int, chunkerVersion, sourceSetHash, state",
+      "Tạo Release DRAFT trước generation; READY mới gắn qua ReleaseKnowledge. Không FK vòng bắt buộc lúc insert."
+    ],
+    [
+      "AI",
+      "KnowledgeChunk / ChunkScope",
+      "id PK, generationId FK, sourceRevisionId FK, locatorId, text, vector(1536) cho baseline; chunkId, artifactRevisionId nullable context scope",
+      "Metadata và vector cùng generation. Exact search nhỏ; đổi dimensions tạo schema/index generation phù hợp, không ép vector khác chiều vào cột cũ."
+    ],
+    [
+      "AI",
+      "VisitorSession",
+      "id PK, tokenHash unique, createdAt, expiresAt, deletedAt, noticeVersion",
+      "Token opaque random; TTL tối đa 24 giờ; không lưu ngày sinh/trường lớp. Guest mutation cũng kiểm CSRF/Origin."
+    ],
+    [
+      "AI",
+      "AIRequest",
+      "id PK, visitorSessionId FK, idempotencyKey, payloadHash, questionEncrypted?, context JSON, acceptedEpoch, state, rowVersion, expiresAt",
+      "Unique session/key; raw tối đa 24 giờ; encrypted nếu lưu cần thiết; kết quả owner-only/no-store."
+    ],
+    [
+      "AI",
+      "AnswerBlock / Citation",
+      "requestId FK, blockNo, text; blockId FK, chunkId FK, sourceRevisionId, locator snapshot",
+      "Block → citations rõ; chỉ source được retrieval và còn quyền. Link URL do server resolve."
+    ],
+    [
+      "AI",
+      "ProviderAttempt / PriceVersion",
+      "requestId nullable indexing job, attemptNo, kind, providerRequestId, modelSnapshot, tokenUsage JSON, status; currency, per-unit rates, effectiveAt",
+      "Unique request/kind/attemptNo; numeric(18,8) cho cost; usage không sửa mất lịch sử."
+    ],
+    [
+      "AI",
+      "BudgetPeriod / BudgetReservation / BudgetLedger",
+      "period key, cap, currency; attemptId unique, maximum, actual, state; append-only debit/release/adjustment",
+      "Khóa ổn định; actual+reserved không vượt cap tại admission; UNKNOWN giữ reserve. Ledger có nguồn nghiệp vụ."
+    ],
+    [
+      "Learning",
+      "Tour / TourRevision / TourStep",
+      "tourId, exhibitionId; revisionId, locale, title, learningObjective text, estimatedDurationSeconds int, hash; revisionId, stepNo, artifactRevisionId, cameraPresetId, scriptRevisionId",
+      "Unique (tourRevisionId, stepNo); P0 6 bước; learningObjective và estimatedDurationSeconds bắt buộc trước duyệt."
+    ],
+    [
+      "Learning",
+      "ScriptRevision / AudioRevision",
+      "scriptId, locale, text, sourceRefs, status; audioId, scriptRevisionId, assetVersionId, voiceRightsId",
+      "Audio chỉ đọc script đã duyệt; transcript cùng revision; không live TTS AI ở P1."
+    ],
+    [
+      "Learning",
+      "QuizRevision / Question / Option",
+      "quizRevId, release/tour context, locale, hash; questionId, prompt, questionType enum (SINGLE|MULTI), scoringMode enum (EXACT_SET), sourceRefs; optionId, text, isCorrect",
+      "SINGLE/MULTI chấm theo EXACT_SET (tập đáp án đúng khớp hoàn toàn); answerKey chỉ server; review trước publish."
+    ],
+    [
+      "Learning",
+      "QuizAttempt / QuizAnswer",
+      "attemptId, visitorSessionId, quizRevisionId, key, score; questionId, selectedOptionIds",
+      "Unique session/quiz/key; TTL 24 giờ hoặc chỉ client cho demo; không lưu hồ sơ học lực."
+    ],
+    [
+      "Learning",
+      "TranslationRevision",
+      "id PK, subjectKind enum, subjectId uuid, baseRevisionId uuid, baseContentHash text, targetLocale enum, title text, summary text, body text, translatedFields JSONB, status, rowVersion int",
+      "Tham chiếu đa thực thể theo subjectKind, baseRevisionId và baseContentHash; đánh dấu stale khi baseContentHash lệch bản gốc hiện hành; thiếu bản dịch thì fallback VI có nhãn."
+    ],
+    [
+      "Operations",
+      "Feedback / FeedbackEvidence",
+      "id PK, sessionId nullable, receiptHash char(64) unique, exhibitionId, context, category, text, state, assignee, resolvedAt; consent flag, selected excerpts",
+      "Server chỉ lưu receiptHash (SHA-256 của receiptToken trả một lần tại A10); raw chat không tự đính kèm; quyền xem theo scope và phân công."
+    ],
+    [
+      "Operations",
+      "DeletionRequest / DeletionJournal",
+      "id PK, subjectTokenHash, requestedAt, state, completedAt, minimal tombstone; journalKey text, sha256 char(64), expiresAt timestamptz",
+      "DeletionJournal lưu định dạng append-only NDJSON (deletion-journal/YYYY-MM-DD/<batchId>.ndjson kèm SHA-256) trên object storage ngoài DB snapshots, retention ≥ 28 ngày để replay tombstone trước mở traffic sau restore."
+    ],
+    [
+      "Operations",
+      "AnalyticsEvent / DailyAggregate",
+      "dedupeId, session pseudonym, event enum, releaseId, timestamp; day/exhibition/event/count",
+      "Chỉ allowlist event; raw tối đa 24 giờ; aggregate không có raw question hoặc identifier cá nhân."
+    ],
+    [
+      "Operations",
+      "AuditEvent / BackupManifest",
+      "actorId, action, entityRef, before/afterHash, timestamp, reason; backupId, DB point, object hashes, restoreCheck",
+      "Audit không secret; backup có quyền riêng, kiểm DB và object cùng release."
+    ],
+    [
+      "Operations",
+      "RateLimitBucket",
+      "id uuid PK, scopeKey text, windowStart timestamptz, windowSeconds int, count int, expiresAt timestamptz",
+      "Unique (scopeKey, windowStart, windowSeconds); atomic SQL upsert INSERT ... ON CONFLICT DO UPDATE (10/10m, 40/day); dọn định kỳ theo expiresAt; không dùng Redis [S27]."
+    ]
+  ]
+}

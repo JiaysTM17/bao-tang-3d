@@ -1,0 +1,822 @@
+{
+  "version": "3.0",
+  "completed_at_utc": "2026-12-04T00:33:47.326732+00:00",
+  "scope": "Pre-implementation A-Z documentation suite, executive approval package, engineering deepening and workspace restructuring only (R4 compliant)",
+  "requirements": [
+    {
+      "requirement": "Review the entire existing museum plan",
+      "evidence": "BT00-PD + BT00–BT10 updated to v3.0; 24 findings (RV01–RV24) resolved in BT08",
+      "status": "verified"
+    },
+    {
+      "requirement": "Executive approval & company governance",
+      "evidence": "BT00-PD added with KPI/ROI targets, Option A (3-person, 16w) vs Option B (solo fallback, 36w), VND/USD TCO + 20% contingency, RACI and Go/No-Go gates",
+      "status": "verified"
+    },
+    {
+      "requirement": "Specify what will be implemented",
+      "evidence": "BT02: 36 features, 36 business rules, 20 use cases; BT09: all 32 P0/P1 features with flows, constraints, UI/API references and acceptance criteria",
+      "status": "verified"
+    },
+    {
+      "requirement": "Vietnamese history and culture theme",
+      "evidence": "BT01 and BT10: 3 thematic zones, 12 content slots (HV01–HV12), >= 6 models and 6-stop tour; rights remain explicit selection gates",
+      "status": "verified"
+    },
+    {
+      "requirement": "Architecture, data and interfaces",
+      "evidence": "BT04: module architecture, 40 data groups, 94 API contracts, Better Auth adapter, anti-enumeration 404/403, CSRF, RateLimitBucket, DeletionJournal; BT09: 24 UI surfaces",
+      "status": "verified"
+    },
+    {
+      "requirement": "3D and AI implementation planning",
+      "evidence": "BT03: Meshopt/WebP/KTX2, allowlist/denylist, headless POSTER worker, 3D spatial & UI wireframe diagrams; BT05: pg-boss/SSE, Structured Outputs, RRF k=60, o200k_base, S18 OWASP LLM",
+      "status": "verified"
+    },
+    {
+      "requirement": "Execution schedule and actionable work",
+      "evidence": "BT06 and BT10: 14 WBS packages, 84 non-uniform cards, 1040 hours over 16 weeks (Option A) + Option B fallback, staging before W13, dependencies and gates",
+      "status": "verified"
+    },
+    {
+      "requirement": "Testing, operation and handoff",
+      "evidence": "BT07: 120 planned cases (T01–T120), 80-question AI benchmark plan, UAT, restore drill, DeletionJournal 28d, monitoring and release gates; 0 runtime tests executed",
+      "status": "verified"
+    },
+    {
+      "requirement": "No software implementation in this task",
+      "evidence": "Zero app source code or deployment configs in workspace; 06_Ma_nguon absent; strictly pre-implementation documentation",
+      "status": "verified"
+    },
+    {
+      "requirement": "Organized files and preserved backups",
+      "evidence": "Sequential 00_To_trinh, 01_Huong_dan, 01..05 folders, clean 99_Ho_so_tao_tai_lieu/ (README.md, luu_tru/, so_do/, cong_cu_bien_soan/); v1.0 & v2.0 backup zips verified",
+      "status": "verified"
+    },
+    {
+      "requirement": "Deliverable quality",
+      "evidence": "12 DOCX hashes, TOC links, polish_text Rules A–E and trace checks passed; 135 rendered pages verified",
+      "status": "verified"
+    }
+  ],
+  "document_manifest": [
+    {
+      "id": "BT00-PD",
+      "path": "00_To_trinh_phe_duyet_du_an.docx",
+      "sections": 6,
+      "sha256": "551d57bfa42292fc773c4f23d7f2eb469729b373fe01ecf7c8215913b0c90815"
+    },
+    {
+      "id": "BT00",
+      "path": "01_Huong_dan_va_danh_muc_ho_so.docx",
+      "sections": 6,
+      "sha256": "f7b619d2e8491c489c7258ee2564ec12aed02c585a26922b0155c41203d9b514"
+    },
+    {
+      "id": "BT01",
+      "path": "01_Phan_tich/01_Dinh_huong_va_khao_sat.docx",
+      "sections": 5,
+      "sha256": "2a312d9b1d780f126784e2bc0363969d2e0ebe6077b48ad3918c353112438afc"
+    },
+    {
+      "id": "BT02",
+      "path": "01_Phan_tich/02_Nghiep_vu_va_luong_su_dung.docx",
+      "sections": 7,
+      "sha256": "d4dc6a126705b3cd68f93f33c39bac6705583edc0b257dd104480ffeeb6e3451"
+    },
+    {
+      "id": "BT03",
+      "path": "02_Thiet_ke/01_Trai_nghiem_va_quy_trinh_3D.docx",
+      "sections": 9,
+      "sha256": "3f97a37014a61a9514e34632fbaff5e0d170da81a555b77cf67f9caf474680e3"
+    },
+    {
+      "id": "BT04",
+      "path": "02_Thiet_ke/02_Cong_nghe_kien_truc_du_lieu_API.docx",
+      "sections": 9,
+      "sha256": "bde7f8c3fd486741f62d29894391a0b1c0ff3686308a38ff88db9257f7f4899c"
+    },
+    {
+      "id": "BT05",
+      "path": "02_Thiet_ke/03_Tro_ly_AI_va_kho_tri_thuc.docx",
+      "sections": 11,
+      "sha256": "a715e3486f0af10f359f7149de4e4200be8986ca5d448af12e1ac7ac33c2fb12"
+    },
+    {
+      "id": "BT09",
+      "path": "02_Thiet_ke/04_Dac_ta_trien_khai_tung_chuc_nang.docx",
+      "sections": 5,
+      "sha256": "d7355a6ae6d52e46e98741f4fd5b54a3d888de6d0c8d400e89d23755ee41c819"
+    },
+    {
+      "id": "BT06",
+      "path": "03_Ke_hoach/01_Lo_trinh_cong_cu_va_trien_khai.docx",
+      "sections": 11,
+      "sha256": "6508f5b54630559e6dce501f5965210712d15930453b6875d5f9c9a96063a23c"
+    },
+    {
+      "id": "BT10",
+      "path": "03_Ke_hoach/02_Backlog_noi_dung_va_ke_hoach_thuc_hien.docx",
+      "sections": 9,
+      "sha256": "73a7ed32bfe066c0c40625868bf70208818811469a5f4d210229855162c16622"
+    },
+    {
+      "id": "BT07",
+      "path": "04_Nghiem_thu/01_Kiem_thu_van_hanh_va_ban_giao.docx",
+      "sections": 10,
+      "sha256": "77e6f5a6786f1f9a9b50830cbc8f5acd39175e302317f08e91432509e2c1a401"
+    },
+    {
+      "id": "BT08",
+      "path": "05_Phu_luc/01_Truy_vet_nguon_va_bieu_mau.docx",
+      "sections": 9,
+      "sha256": "e4f085c962309f02289ff7ee5351cdfdf7003e4153676c99d8920bcaeedc323e"
+    }
+  ],
+  "rendered_pages": 135,
+  "visual_review": [
+    {
+      "page": "rendered/BT00-PD/page-1.png",
+      "sha256": "6545db08ea2fd43970749acbdaf2f4af029118e37a25e0dc6d21cbb0aad55581",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT00-PD/page-2.png",
+      "sha256": "faa235048d5bf3f99d2aae12c45626fcde086bc9fe91a5ebb6a27f31c6fbeff7",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT00-PD/page-3.png",
+      "sha256": "67a5a6cb4059ccd869d4fa28564f61c9920e2e21c032910bed7533b7a798b313",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT00-PD/page-4.png",
+      "sha256": "ed9c74ab9222b064f0e3da591e830ff1979192b34fc74d38bb2ee598d638116a",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT00-PD/page-5.png",
+      "sha256": "3ee510d213d4e692773ce8be1a1db99051fb6911102ce6aeb2f4f8bcf49f01cd",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT00-PD/page-6.png",
+      "sha256": "2898227a5383a9db779c2ddb8451f7b923dddd0f060357b43df63f890c408413",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT00/page-1.png",
+      "sha256": "4adc84e56ed66c0906b408a50b566212279d03868b276cef5e9867e443c1264a",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT00/page-2.png",
+      "sha256": "ea68ada503b9d4dff2fc84043150e2ff5cfb033a5c001f6a678e005130ce4a34",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT00/page-3.png",
+      "sha256": "235d042acca4a338f9ece965d3a6c62a754307f4115da7d6fd6483e290c32b22",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT00/page-4.png",
+      "sha256": "382af93e150de8430081a97205d40e3d2afe12b590eba3dca0ac1ba989328fb8",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT01/page-1.png",
+      "sha256": "81b6aa1b81ee27eecee728d6d49cb78f3c4d1b06921fa3b2c2e6617e244a375b",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT01/page-2.png",
+      "sha256": "aa678514128b8f81ed37987b07ca9a899e11acf79efb3755c7773254eb3260bd",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT01/page-3.png",
+      "sha256": "e1761bdf088c4865a0a30d9f1f24f6b1acbe55952323ff238968218ab93effb2",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT01/page-4.png",
+      "sha256": "0128df7cef395cce80af6edd6fdd6f6b6c61176832dc3a14859aa33f6031a315",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT02/page-1.png",
+      "sha256": "7d8204fb782ae678c58168cb785652bcc70d9554b79a879439dd8e5436bc793e",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT02/page-2.png",
+      "sha256": "be0e935089d245f9292aac996546eeb7e0659c659b9b0b41dec2e85e2557ec44",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT02/page-3.png",
+      "sha256": "b5df54928478f424e8d2f80f09877d116bca5e453f60d96f653f208b4921783a",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT02/page-4.png",
+      "sha256": "bb4fc71fe43a1b4c2ce29cfd297f6cc9eb2e78e7082333a979098a59059eda45",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT02/page-5.png",
+      "sha256": "4336892c261724b47102cc5c86ed21b55c883af8b112f907b11e7786dd16648f",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT02/page-6.png",
+      "sha256": "d0fdff1a4401e629ab3d61361681393a42f9bbcece62f5bc868c0b7c3a5de44b",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT02/page-7.png",
+      "sha256": "1f13ca7886469a9f518518efb70f97efa21b763367e5d49e7d560c147f3b27d2",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT02/page-8.png",
+      "sha256": "0aebdcb28a61ac1145e1253fb0b9848ffa8b4ef3eb1e351ab809d021bdf189ac",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT02/page-9.png",
+      "sha256": "c7c2855bb4798d2b6eb209026da7d818e950f31e7d285e49ef3ff4d7666e3e4a",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT02/page-10.png",
+      "sha256": "93026c27396e9fe6520f467e5831635f3b12d3c225ac96243f53549345df15bf",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT02/page-11.png",
+      "sha256": "383db80e5ecb3456612705615333e002f2d996590f5129a51c3b0e8b995a1ac1",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT03/page-1.png",
+      "sha256": "ecb5172ca935e440aafe8711e84e1cf491286cb8af11380134074f4d21f84a89",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT03/page-2.png",
+      "sha256": "fd7e896eb74751f395154bca384f15be8090e164c9ddf0194ffd1fbe4c821a65",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT03/page-3.png",
+      "sha256": "97377e34b9962c98cca643cf56ad55e3adf57ad7990d260a1df76d08cb986a8b",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT03/page-4.png",
+      "sha256": "4eee987daa9044b0a12252c857662c2976d4bb4de08ddef1c3f9cc41635f9750",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT03/page-5.png",
+      "sha256": "13d0f1879a0bc1ea37bce1fce7a4958834265d12d135d7832e2a15e8d1a8a24e",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT03/page-6.png",
+      "sha256": "cbdc732bdb0b51981d5662e78fc5ca4b155b2b10535ffb87615d58e3172c53a5",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT03/page-7.png",
+      "sha256": "1b7016b311be619c7394f94512ee7e65287d77c97736cc770c747873d60208c0",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT03/page-8.png",
+      "sha256": "402c261a2797e9dce5b3bf458cb5475e97e484758b47fa2883e233b4e6932da7",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT03/page-9.png",
+      "sha256": "16c3b8f915aea24507fa0e2bde1aa2f9565d302ee660f7cef228e7a10a094c04",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-1.png",
+      "sha256": "3c1387b39bb0e4d80dbdb714fc0194326d1fdbd70d03b73059411defb6baec84",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-2.png",
+      "sha256": "afe7ebbf2834b20beaa9b7bb853d685ca7ae96811ca98ef3f116afe68aac27de",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-3.png",
+      "sha256": "0c6a82557d02022252a5787576b3e271ac3bb1f5dec62e4e403300e0bf4c4a2c",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-4.png",
+      "sha256": "ba67e3620df5d4e5d591cc900cf036c4d00549fb56eaf952f8e87aab498b0107",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-5.png",
+      "sha256": "4294f4c02a6f35a0c5458f407d81c625195a78c06f62e5167deadacc32128535",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-6.png",
+      "sha256": "2c7026622e0c9e5b76a7134c3ce5732d297205ebe2bc27b124bb84f11ca4fb6a",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-7.png",
+      "sha256": "65bf993f899902b5c41e2514f07515d3def6fa7c90e00979c26276f8ab089f01",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-8.png",
+      "sha256": "17b0cb77b61b851f51ad872c6d5598bfa3cbbea4bebeb20e51ddcc974cf7f5f1",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-9.png",
+      "sha256": "c300475a5244e0a28cf0808d9bd88dac1a89b329f3fb59ee2cc2a0d83a0455c7",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-10.png",
+      "sha256": "3e37044de12b60189bd527f3eec2b3d0dae3243c02c9791dd5c6c1a22ec22d63",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-11.png",
+      "sha256": "d9cd1bac9a91dbac1e9a5bad33ed1f05f11457e0cb954a4a05364b59d5430310",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-12.png",
+      "sha256": "8f1c130db0343031cd5fc5653d63dc59e8090e90c7a70ed24fcf77bccb4b41eb",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-13.png",
+      "sha256": "3463ff8fe4e2655e98bbb52b8855eb3c533e56ff1e9a7cbd2048a50c26475632",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-14.png",
+      "sha256": "cf63a5a2cc0df4e85786b2dbc9023cc7a60ff2a7f82b0398700d020cf2f47899",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-15.png",
+      "sha256": "5cade2b1b19716529cf6d2baf8202b117094eb85852fe8c9db1b89bf38f0f274",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-16.png",
+      "sha256": "24169615b9cc92892e4d00d79b33b1b1bcbca5ba07cb8f31bfad80ab8a4fee5b",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-17.png",
+      "sha256": "9c7d02ab5cbb014dc044ae1a7e9362dd844e3a36972c250055c1f25e1bd08eda",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-18.png",
+      "sha256": "acfc4cea65b89647c3d524b576d4df3341d02a460d2ecc11632c813f08648083",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-19.png",
+      "sha256": "eea4c22b2266e7546a38b1efa2816099b412bbfb8c95c8b8cf35573f73769edd",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-20.png",
+      "sha256": "7a004b0c9d9cbc3fc0cad6c6d7b40446e21c7fc995b88eaea913f8cf9515eb8f",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-21.png",
+      "sha256": "25deab3fc18328feb8d1f82fd3c959b6706595fef22e94f1b6c4f3558c4ecd27",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT04/page-22.png",
+      "sha256": "55768b48eaf9b8352ee4f02527344f5abdcd7b70004ea35345f79c06cdb45b24",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT05/page-1.png",
+      "sha256": "155e8b6b7d6e711996a48db3aafdaaec2d2e32e710579535b9b44d1ed164ec3a",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT05/page-2.png",
+      "sha256": "c7a91f1662875fa558acaff099f1f07e14786fbb1022360ab5868fe09801d65b",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT05/page-3.png",
+      "sha256": "71bd0ef31cd9d78a04f5a9fc330521c1f687df695d26030983c81a33d1dda1ee",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT05/page-4.png",
+      "sha256": "9608ed57ef5b18070cb2ba9f202c193b3ed984bd6c8a3f325705cb1231cfa2f1",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT05/page-5.png",
+      "sha256": "50fd899cddd353ecd89a35331958d7a37adf0795a5e857e8ad80f44d292be0da",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT05/page-6.png",
+      "sha256": "fb8e6838e1dece3afe925ce611aaf39d652473b5122644e972516480f0de14c7",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT05/page-7.png",
+      "sha256": "11de8cef760d6da689d5a5e33a241f0a434bc2f0102ff175f230580ce27a768d",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT05/page-8.png",
+      "sha256": "05c10d4245851bb9f2f9e534588e186e18ee1ca49ae2425af2ffbb258e1f953f",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT09/page-1.png",
+      "sha256": "8bdfdf650fcd9e443f7f20f7c1cab5abbc0623a8aedd7149a81951d7c8466c4a",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT09/page-2.png",
+      "sha256": "fd76d3351edbe769b2482a09e16c7ca1dc5607adf96d4aad1e0c9b60c58a722b",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT09/page-3.png",
+      "sha256": "e999137cf0c23a38480a19b6c8e758d481f709f52874015b769f8fa23ca838f1",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT09/page-4.png",
+      "sha256": "c300ba5d6b4837f295c1cf9141b2bffa720744f6492663f224c207a9eb2a9b7a",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT09/page-5.png",
+      "sha256": "710a42a6f81d292cbe600941eb1b6d1acf6f3735f9fb3dd635abda7187558c10",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT09/page-6.png",
+      "sha256": "103f9685512b8a35784e027285e8ca68c864e63c1c289c4cfe387a10afcea82e",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT09/page-7.png",
+      "sha256": "aeb6d12cd8985e00280059d81e789ff4822bd705abed191da2717b149cd70c01",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT09/page-8.png",
+      "sha256": "b61e75f0a0ff951529620cc831872a70227365bd64a3c48e1767b8fb05d2fdc5",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT09/page-9.png",
+      "sha256": "bab7385d6a4240dc528a5b454f5c61d39c7494b3b4ec749196742dafbbfd6e36",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT09/page-10.png",
+      "sha256": "35bdec3c7d03fc498af5a011d432955705bcedd95ee0258a73fa2f84c4992e5b",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT09/page-11.png",
+      "sha256": "bc98d23104a5a64d886bccbc3d4f1a640781eb1d0416ef9a22cbd7cf2bf71cf2",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT09/page-12.png",
+      "sha256": "50686800d34dfd8b02f4c54ac3358000d5fe805f326a623cd47e765bd8778303",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT09/page-13.png",
+      "sha256": "4a57416aef95adaf02b651d380cebb1e7c8a7588699e9ccf727b27ac24b20ebd",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT06/page-1.png",
+      "sha256": "77f73a3b881a8f021e2a6c2e9cc1deb0ba9542a7deaace9af4af5c7920600da5",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT06/page-2.png",
+      "sha256": "2f9524e5ebfc43f8fccacc4276cb6ba4b52ae2f8912d96757bfb5711411bbe58",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT06/page-3.png",
+      "sha256": "7a7e61eef6b679810981003c19e8132aa35465b9ad5df7964906473680f94bc0",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT06/page-4.png",
+      "sha256": "ccefcb3a8d64f575ca9396de81a5548f1d670676d17954dc9b98da786ad878a3",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT06/page-5.png",
+      "sha256": "fa1872a4c4386e3faa97e2a69a892a1246afdad5696b3889607e9b079929a661",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT06/page-6.png",
+      "sha256": "6f74d424141da258326fc65fedc2ca44e649f559d65f3495406481c4176ab6e0",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT06/page-7.png",
+      "sha256": "7db906b71ec39a972557c5016a467c28cce241b6c709904526f4490846cb8096",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT06/page-8.png",
+      "sha256": "c599ebb0dd00d1aaf90d51ac4dfc317246b094d9d5c790c031fcb033726837f8",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT06/page-9.png",
+      "sha256": "3dd2e5f9b9eedbf7e7881da508e35f732d8b24aa74c8459464d6eb406dde1a72",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT10/page-1.png",
+      "sha256": "681f88fda43a0d1cdeb26c5f1c251f86d6deff93afed1880392b8eb415a348c2",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT10/page-2.png",
+      "sha256": "5201cc04e05c0ae63e268fe87070e1711a978faed58b7bef7ff0e0b2283f4083",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT10/page-3.png",
+      "sha256": "743186f92f5c50e9f657288ac0c446dcf22265378469b1dc7507618cbedf0317",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT10/page-4.png",
+      "sha256": "0817b952685fa9494e8b88ab8eff9f58ec40a02d7e867f35da8e27522c491995",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT10/page-5.png",
+      "sha256": "d70580b7d2fa736aab51e99c341c870a66aa4fa49e0fe2a61d026fc1e70bd8e2",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT10/page-6.png",
+      "sha256": "b509e6918cc76140b89e5a40b124f763893186bb6632f96a86dd943b0c6965fa",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT10/page-7.png",
+      "sha256": "01c1fb139b3824749219322976fd8829bd078a86a781acb3b1a8017f7db581cc",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT10/page-8.png",
+      "sha256": "37f3f8441e2be583dd6bd57e5e017a1b3673aeb0ff40dc646aa7e2962ccdb749",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT10/page-9.png",
+      "sha256": "c109d6b0760747a699c0d897febfe26fe82d9f11a6b3eac07c625a7ee2c2acca",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT10/page-10.png",
+      "sha256": "29e460e6eddb48fa369fbba0987b3656b1cdf0f13d9a0f02fdef161f1b8d325b",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT10/page-11.png",
+      "sha256": "c18a2e0ef1f9b6c44f7453964c150ae105ecb805a57146d07eb78c04ca439361",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-1.png",
+      "sha256": "aa768d9a075b97cfb55f3b387b2a856cd327c424a79ee6477348b90d458f1f8a",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-2.png",
+      "sha256": "3abe24ab17d8f99c21f97769bb2552b91bcca1564dbd3e0af61ac1946a98c9eb",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-3.png",
+      "sha256": "0324f4e5ff5da6c82751555790c147de0b14a12da7e83ac986c2ae4f0d1d4066",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-4.png",
+      "sha256": "3fbc9b942f59c19bf88d06c97db9bae4e2729059ec313e6c5feb8e73187a87e3",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-5.png",
+      "sha256": "e053ba570f422c8a3c3329efdc2dd304ffe6335b288dfc80902a37dff5117002",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-6.png",
+      "sha256": "469b67285876afd5ca61699f172178fa2aa167d3b348900ccfdd60479a5c6061",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-7.png",
+      "sha256": "419fd075f656b10d8ae3f155031d524f5b8f9aab797b6197a0309ba40c35b90f",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-8.png",
+      "sha256": "3ecfb51cf2b4a137ec1696f0c899a6a58d2aa720d63d9aff8ccdcf0e09d7ad51",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-9.png",
+      "sha256": "3c6e43d024d8f1d8c0c85ba8eccf113fdaf28687d71b8fa10dab7ea750aba036",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-10.png",
+      "sha256": "ee9c658a5c52e8f96fbd426b59c37816ffe355e7035bd779458647f218201b31",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-11.png",
+      "sha256": "b578084803e8387d3a9a88e1b2564de685052f581007ac4135578cb8e9cbcf76",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-12.png",
+      "sha256": "3cb85bce9b55c5475e3786a5cbcb2dddd76f7fbb696dfc6e1df7817f8b18793d",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-13.png",
+      "sha256": "eb7f73677ebda39e11e9021bb2e4aeee4a6c4cf7e97416adadf7c067323ba734",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-14.png",
+      "sha256": "92da183b60c935befc8c3fe3756ce200a6b8219e57b1a291742b6aab6a60ee8c",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-15.png",
+      "sha256": "9c4976bb9b8e0cce09586274968bd1898847d2dee0a9a59de922ecd1fbcf8647",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-16.png",
+      "sha256": "a84b37179e973716f8793181086c351a4c843bc752d8eec4b45b0839087e124d",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-17.png",
+      "sha256": "379ae307ae1a24a5b7d95cdb60bda450ddf3d663a2db0dc3443f157d4b6a842a",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-18.png",
+      "sha256": "5d3c55f63adab32911ce48e4a87556bef17e76e2218ba9b069d676aa081662cd",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-19.png",
+      "sha256": "ffcde920a1e85cde2789544d56ab9836133790565f53cc1cfbfe75ac26f0c126",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-20.png",
+      "sha256": "04c5e0199b32cebf72bc66e314c4d27feedbbfdbea231bb2b63076333fa09f6c",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-21.png",
+      "sha256": "5f751d8648735c02cd28c2fd5aad3e2e3b50d966976b1e07584abb3728f7811b",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-22.png",
+      "sha256": "ae01248274fd9dc8638f812ceaf68017ee9e6aff0064a74aaff0f2dfc965188f",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT07/page-23.png",
+      "sha256": "dbebd83525b93c002b64e6ad9737efd93fcf75d3bb4d4e90e1dc4817fb89d60b",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-1.png",
+      "sha256": "2476d79f0c5d5be47d4e219071b65e3b2ea9718f718b76c2229ea6910e6faa99",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-2.png",
+      "sha256": "9c56199c50e067c2f9b920d28abef29043d5ed8d1fb13076a76c4297fdbc6d63",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-3.png",
+      "sha256": "abb564fffdb8ecc3758220ec56890145537abd61201e9b0a011bb21cfd4e5a18",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-4.png",
+      "sha256": "0fdec81ce14aa516179222f5e62bf17ea9514be66fcda2478c3b6893af7abee9",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-5.png",
+      "sha256": "87164514b61988a6ebd54cc69a9cd2d5e1ac57e9b71a00bebc3217c82a7bdeeb",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-6.png",
+      "sha256": "04ae0060a5d52b0768820e9950d8f823b207697aca538ef7e12b975ecd9b107f",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-7.png",
+      "sha256": "748d5a0042d9bc33f807517a6f437e5e8780bbbef489b51ae6c7d2b50cc08369",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-8.png",
+      "sha256": "3d6808b9fd2016db907f4bb93e230b0c1cfbc02e054fb8ea58fa5cb9f55bb36b",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-9.png",
+      "sha256": "9870395377880065a974395d1fdca4053062fb0634c10baa6228c67c131d6498",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-10.png",
+      "sha256": "9200b49146c67946914f40fefe220bcd143532fee9a55ba6044ae118547c705d",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-11.png",
+      "sha256": "d5a9c881f7cee4ec793267ba1396e00539f2685681c8ae4709e8d21b76c4faaa",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-12.png",
+      "sha256": "1abed72968aeab8b5af3efe16efb12d69a2f5d0789001a907bf07cd50030c975",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-13.png",
+      "sha256": "43a14fc131c8128a75e3e2432f4efcc10a76d7ddb9ade4ca281d7b9adb014b81",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-14.png",
+      "sha256": "71dab1b4be3606c98f757cc510b4969971ca86cd1eabb77d40a05334376403f1",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    },
+    {
+      "page": "rendered/BT08/page-15.png",
+      "sha256": "aa94b6534bc48ebf35c8561122915f73b54382f31d02bf9799954210c5ebfb7b",
+      "review": "visually inspected during M4 QA render pass prior to final rendered/ cleanup"
+    }
+  ],
+  "future_implementation_gates": [
+    "Approve Option A or Option B budget & RACI in BT00-PD (Gate G0)",
+    "Obtain specific source/model permissions (Gate G1)",
+    "Run local CLI/schema/R3F spike and pin library versions (Gate G2)",
+    "Benchmark 3D payload <= 5 MB and AI 80-question holdout + OWASP LLM (Gates G3a/G3b)",
+    "Execute staging E2E, 120 planned tests, restore drill + DeletionJournal 28d and UAT (Gates G4/G5)"
+  ],
+  "remaining_work_for_current_document_task": []
+}

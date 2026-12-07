@@ -1,0 +1,91 @@
+{
+  "version": "3.0",
+  "document_count": 12,
+  "features": 36,
+  "rules": 36,
+  "tests_planned": 120,
+  "tests_runtime_executed": 0,
+  "sources": 34,
+  "apis": 94,
+  "screens": 24,
+  "backlog_tasks": 84,
+  "wbs_hours": 1040,
+  "weeks": 16,
+  "checks": [
+    {
+      "id": "BT00-PD",
+      "toc_links": 6,
+      "tables": 7,
+      "bytes": 44227
+    },
+    {
+      "id": "BT00",
+      "toc_links": 6,
+      "tables": 2,
+      "bytes": 41273
+    },
+    {
+      "id": "BT01",
+      "toc_links": 5,
+      "tables": 4,
+      "bytes": 40888
+    },
+    {
+      "id": "BT02",
+      "toc_links": 7,
+      "tables": 4,
+      "bytes": 48109
+    },
+    {
+      "id": "BT03",
+      "toc_links": 9,
+      "tables": 6,
+      "bytes": 487927
+    },
+    {
+      "id": "BT04",
+      "toc_links": 9,
+      "tables": 19,
+      "bytes": 283306
+    },
+    {
+      "id": "BT05",
+      "toc_links": 11,
+      "tables": 5,
+      "bytes": 112826
+    },
+    {
+      "id": "BT09",
+      "toc_links": 5,
+      "tables": 2,
+      "bytes": 354193
+    },
+    {
+      "id": "BT06",
+      "toc_links": 11,
+      "tables": 9,
+      "bytes": 47999
+    },
+    {
+      "id": "BT10",
+      "toc_links": 9,
+      "tables": 19,
+      "bytes": 49706
+    },
+    {
+      "id": "BT07",
+      "toc_links": 10,
+      "tables": 4,
+      "bytes": 55444
+    },
+    {
+      "id": "BT08",
+      "toc_links": 9,
+      "tables": 5,
+      "bytes": 53020
+    }
+  ],
+  "changed_page_images": [],
+  "removed_page_images": [],
+  "qa_note": "Structural checks passed; QA render hashes recorded prior to cleaning rendered/ for final delivery. No museum application tests executed."
+}

@@ -1,0 +1,28 @@
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Temporary QA render outputs (heavy PDF/PNG artifacts regenerated on demand)
+99_Ho_so_tao_tai_lieu/rendered/
+99_Ho_so_tao_tai_lieu/render_attempt/
+
+# Microsoft Word & OS temporary lock/metadata files
+~$*.docx
+~$*.doc
+*.tmp
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# IDE & temporary probe outputs
+.vscode/
+.idea/
+*.log

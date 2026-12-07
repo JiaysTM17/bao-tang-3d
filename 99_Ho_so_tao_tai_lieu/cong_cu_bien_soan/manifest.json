@@ -1,0 +1,74 @@
+[
+  {
+    "id": "BT00-PD",
+    "path": "00_To_trinh_phe_duyet_du_an.docx",
+    "sections": 6,
+    "sha256": "551d57bfa42292fc773c4f23d7f2eb469729b373fe01ecf7c8215913b0c90815"
+  },
+  {
+    "id": "BT00",
+    "path": "01_Huong_dan_va_danh_muc_ho_so.docx",
+    "sections": 6,
+    "sha256": "f7b619d2e8491c489c7258ee2564ec12aed02c585a26922b0155c41203d9b514"
+  },
+  {
+    "id": "BT01",
+    "path": "01_Phan_tich/01_Dinh_huong_va_khao_sat.docx",
+    "sections": 5,
+    "sha256": "2a312d9b1d780f126784e2bc0363969d2e0ebe6077b48ad3918c353112438afc"
+  },
+  {
+    "id": "BT02",
+    "path": "01_Phan_tich/02_Nghiep_vu_va_luong_su_dung.docx",
+    "sections": 7,
+    "sha256": "d4dc6a126705b3cd68f93f33c39bac6705583edc0b257dd104480ffeeb6e3451"
+  },
+  {
+    "id": "BT03",
+    "path": "02_Thiet_ke/01_Trai_nghiem_va_quy_trinh_3D.docx",
+    "sections": 9,
+    "sha256": "3f97a37014a61a9514e34632fbaff5e0d170da81a555b77cf67f9caf474680e3"
+  },
+  {
+    "id": "BT04",
+    "path": "02_Thiet_ke/02_Cong_nghe_kien_truc_du_lieu_API.docx",
+    "sections": 9,
+    "sha256": "bde7f8c3fd486741f62d29894391a0b1c0ff3686308a38ff88db9257f7f4899c"
+  },
+  {
+    "id": "BT05",
+    "path": "02_Thiet_ke/03_Tro_ly_AI_va_kho_tri_thuc.docx",
+    "sections": 11,
+    "sha256": "a715e3486f0af10f359f7149de4e4200be8986ca5d448af12e1ac7ac33c2fb12"
+  },
+  {
+    "id": "BT09",
+    "path": "02_Thiet_ke/04_Dac_ta_trien_khai_tung_chuc_nang.docx",
+    "sections": 5,
+    "sha256": "d7355a6ae6d52e46e98741f4fd5b54a3d888de6d0c8d400e89d23755ee41c819"
+  },
+  {
+    "id": "BT06",
+    "path": "03_Ke_hoach/01_Lo_trinh_cong_cu_va_trien_khai.docx",
+    "sections": 11,
+    "sha256": "6508f5b54630559e6dce501f5965210712d15930453b6875d5f9c9a96063a23c"
+  },
+  {
+    "id": "BT10",
+    "path": "03_Ke_hoach/02_Backlog_noi_dung_va_ke_hoach_thuc_hien.docx",
+    "sections": 9,
+    "sha256": "73a7ed32bfe066c0c40625868bf70208818811469a5f4d210229855162c16622"
+  },
+  {
+    "id": "BT07",
+    "path": "04_Nghiem_thu/01_Kiem_thu_van_hanh_va_ban_giao.docx",
+    "sections": 10,
+    "sha256": "77e6f5a6786f1f9a9b50830cbc8f5acd39175e302317f08e91432509e2c1a401"
+  },
+  {
+    "id": "BT08",
+    "path": "05_Phu_luc/01_Truy_vet_nguon_va_bieu_mau.docx",
+    "sections": 9,
+    "sha256": "e4f085c962309f02289ff7ee5351cdfdf7003e4153676c99d8920bcaeedc323e"
+  }
+]
