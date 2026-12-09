@@ -1,5 +1,6 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { getRateLimitWindowStart } from "@bt3d/domain";
 import { createSeedMuseumData } from "./seed-data.js";
 import type { KnowledgeChunkRecord, MuseumStoreData } from "./types.js";
@@ -18,20 +19,36 @@ export interface HybridRetrievalHit {
   rrfScore: number;
 }
 
+export const DEFAULT_LOCAL_DB_PATH = fileURLToPath(
+  new URL("../../../.local-data/museum-store.json", import.meta.url),
+);
+
+export function resolveLocalDbPath(): string {
+  return process.env.BT3D_LOCAL_DB_PATH
+    ? path.resolve(process.env.BT3D_LOCAL_DB_PATH)
+    : DEFAULT_LOCAL_DB_PATH;
+}
+
 export class MuseumStore {
   private data: MuseumStoreData;
   private persistPath: string | null;
+  private lastLoadedMtimeMs = 0;
   private writeQueue: Promise<void> = Promise.resolve();
 
-  constructor(initial?: MuseumStoreData, persistPath: string | null = null) {
+  constructor(
+    initial?: MuseumStoreData,
+    persistPath: string | null = null,
+    lastLoadedMtimeMs = 0,
+  ) {
     this.data = initial ?? createSeedMuseumData();
     this.persistPath = persistPath;
+    this.lastLoadedMtimeMs = lastLoadedMtimeMs;
   }
 
-  static async openLocal(filePath: string): Promise<MuseumStore> {
+  static async openLocal(filePath: string = resolveLocalDbPath()): Promise<MuseumStore> {
     try {
-      const raw = await readFile(filePath, "utf8");
-      return new MuseumStore(JSON.parse(raw) as MuseumStoreData, filePath);
+      const [raw, info] = await Promise.all([readFile(filePath, "utf8"), stat(filePath)]);
+      return new MuseumStore(JSON.parse(raw) as MuseumStoreData, filePath, info.mtimeMs);
     } catch {
       const store = new MuseumStore(createSeedMuseumData(), filePath);
       await store.persist();
@@ -43,7 +60,30 @@ export class MuseumStore {
     return this.data;
   }
 
+  get filePath(): string | null {
+    return this.persistPath;
+  }
+
+  /**
+   * Synchronizes in-memory state when another process (web/worker/CLI) updated the JSON file.
+   */
+  async reloadIfChanged(): Promise<boolean> {
+    if (!this.persistPath) return false;
+    try {
+      await this.writeQueue;
+      const info = await stat(this.persistPath);
+      if (info.mtimeMs <= this.lastLoadedMtimeMs) return false;
+      const raw = await readFile(this.persistPath, "utf8");
+      this.data = JSON.parse(raw) as MuseumStoreData;
+      this.lastLoadedMtimeMs = info.mtimeMs;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   async mutate<T>(fn: (draft: MuseumStoreData) => T | Promise<T>): Promise<T> {
+    await this.reloadIfChanged();
     const result = await fn(this.data);
     await this.persist();
     return result;
@@ -54,7 +94,16 @@ export class MuseumStore {
     const target = this.persistPath;
     this.writeQueue = this.writeQueue.then(async () => {
       await mkdir(path.dirname(target), { recursive: true });
-      await writeFile(target, JSON.stringify(this.data, null, 2), "utf8");
+      const tmpPath = `${target}.${process.pid}.${Date.now()}.tmp`;
+      const payload = JSON.stringify(this.data, null, 2);
+      await writeFile(tmpPath, payload, "utf8");
+      try {
+        await rename(tmpPath, target);
+      } catch {
+        await writeFile(target, payload, "utf8");
+      }
+      const info = await stat(target);
+      this.lastLoadedMtimeMs = info.mtimeMs;
     });
     await this.writeQueue;
   }
@@ -183,17 +232,21 @@ export class MuseumStore {
 }
 
 let globalStorePromise: Promise<MuseumStore> | null = null;
+let globalStoreIsTestOverride = false;
 
-export function getMuseumStore(): Promise<MuseumStore> {
+export async function getMuseumStore(): Promise<MuseumStore> {
   if (!globalStorePromise) {
-    const dbPath =
-      process.env.BT3D_LOCAL_DB_PATH ??
-      path.resolve(process.cwd(), ".local-data", "museum-store.json");
+    const dbPath = resolveLocalDbPath();
     globalStorePromise = MuseumStore.openLocal(dbPath);
   }
-  return globalStorePromise;
+  const store = await globalStorePromise;
+  if (!globalStoreIsTestOverride) {
+    await store.reloadIfChanged();
+  }
+  return store;
 }
 
 export function resetMuseumStoreForTest(store?: MuseumStore): void {
+  globalStoreIsTestOverride = Boolean(store);
   globalStorePromise = store ? Promise.resolve(store) : null;
 }

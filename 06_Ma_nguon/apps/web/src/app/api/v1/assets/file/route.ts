@@ -4,7 +4,7 @@ import {
   renderExhibitPosterSvg,
   verifyAssetAccessToken,
 } from "@bt3d/asset-tools";
-import { getMuseumStore } from "@bt3d/db";
+import { getMuseumStore, readLocalAssetBuffer } from "@bt3d/db";
 import { jsonErr, newRequestId } from "@/server/http";
 
 const SIGNING_SECRET = process.env.ASSET_SIGNING_SECRET ?? "bt3d-dev-signing-secret";
@@ -37,14 +37,21 @@ export async function GET(req: Request) {
   const art = artRev ? store.state.artifacts.find((a) => a.id === artRev.artifactId) : undefined;
   const stableCode = art?.stableCode ?? "HV01";
 
+  const matchedRendition = av.renditions.find((r) => r.level === verified.rendition);
+
   if (verified.rendition === "POSTER") {
-    const svg = renderExhibitPosterSvg({
-      stableCode,
-      title: artRev?.title ?? stableCode,
-      periodLabel: artRev?.periodLabel ?? "Bảo Tàng 3D",
-      fidelityType: artRev?.fidelityType ?? "ILLUSTRATION",
-      zoneCode: art?.zoneCode ?? "K1",
-    });
+    const storedPoster = matchedRendition
+      ? await readLocalAssetBuffer(matchedRendition.immutableKey)
+      : null;
+    const svg = storedPoster
+      ? storedPoster.toString("utf8")
+      : renderExhibitPosterSvg({
+          stableCode,
+          title: artRev?.title ?? stableCode,
+          periodLabel: artRev?.periodLabel ?? "Bảo Tàng 3D",
+          fidelityType: artRev?.fidelityType ?? "ILLUSTRATION",
+          zoneCode: art?.zoneCode ?? "K1",
+        });
     return new NextResponse(svg, {
       status: 200,
       headers: {
@@ -55,7 +62,11 @@ export async function GET(req: Request) {
   }
 
   if (verified.rendition === "LOW" || verified.rendition === "HIGH") {
-    const glb = generateExhibitGlb(stableCode);
+    const fallbackLow = av.renditions.find((r) => r.level === "LOW");
+    const storedGlb =
+      (matchedRendition ? await readLocalAssetBuffer(matchedRendition.immutableKey) : null) ??
+      (fallbackLow ? await readLocalAssetBuffer(fallbackLow.immutableKey) : null);
+    const glb = storedGlb ?? generateExhibitGlb(stableCode);
     return new NextResponse(new Uint8Array(glb), {
       status: 200,
       headers: {

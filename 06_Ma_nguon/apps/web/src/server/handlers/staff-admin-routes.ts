@@ -8,7 +8,9 @@ import {
   StaffMfaVerifySchema,
   UploadTicketCreateSchema,
 } from "@bt3d/contracts";
-import type { MuseumStore } from "@bt3d/db";
+import type { FidelityType, RenditionLevel } from "@bt3d/contracts";
+import { validateGlbBuffer } from "@bt3d/asset-tools";
+import { saveLocalAssetBuffer, type MuseumStore } from "@bt3d/db";
 import {
   computeCanonicalHash,
   evaluateMakerCheckerReview,
@@ -330,7 +332,14 @@ export async function handleStaffAndAdminRoutes(
         title?: string;
         summary?: string;
         body?: string;
-        assumptions?: string;
+        assumptions?: string | null;
+        periodLabel?: string;
+        fidelityType?: FidelityType;
+        materialCodes?: string[];
+        dimensionsNote?: string | null;
+        dimensionsVerified?: boolean;
+        suggestedQuestions?: string[];
+        aliases?: string[];
       } | null;
       if (typeof raw?.expectedVersion !== "number" || raw.expectedVersion !== rev.rowVersion) {
         return jsonErr("VERSION_CONFLICT", "Xung đột phiên bản expectedVersion", requestId);
@@ -345,6 +354,17 @@ export async function handleStaffAndAdminRoutes(
         if (raw.summary !== undefined) target.summary = raw.summary;
         if (raw.body !== undefined) target.body = raw.body;
         if (raw.assumptions !== undefined) target.assumptions = raw.assumptions;
+        if (raw.periodLabel !== undefined) target.periodLabel = raw.periodLabel;
+        if (raw.fidelityType !== undefined) target.fidelityType = raw.fidelityType;
+        if (Array.isArray(raw.materialCodes)) target.materialCodes = raw.materialCodes;
+        if (raw.dimensionsNote !== undefined) target.dimensionsNote = raw.dimensionsNote;
+        if (typeof raw.dimensionsVerified === "boolean") {
+          target.dimensionsVerified = raw.dimensionsVerified;
+        }
+        if (Array.isArray(raw.suggestedQuestions)) {
+          target.suggestedQuestions = raw.suggestedQuestions;
+        }
+        if (Array.isArray(raw.aliases)) target.aliases = raw.aliases;
         target.contentHash = computeCanonicalHash({
           title: target.title,
           summary: target.summary,
@@ -508,13 +528,137 @@ export async function handleStaffAndAdminRoutes(
   if (method === "POST" && segments[1] === "uploads" && segments[3] === "finalize" && segments.length === 4) {
     const ticket = store.state.uploadTickets.find((t) => t.id === segments[2]);
     if (!ticket) return jsonErr("NOT_FOUND", "Không tìm thấy UploadTicket", requestId);
+    const auth = authorizeStaffForExhibition(ctx, ticket.exhibitionId, ["ADMIN", "EDITOR"]);
+    if (!auth.ok) return jsonErr(auth.code, auth.message, requestId);
+
+    const raw = (await parseJsonSafely(req)) as {
+      glbBase64?: string;
+      targetLevel?: Extract<RenditionLevel, "LOW" | "HIGH">;
+      assetVersionId?: string;
+      stableCode?: string;
+    } | null;
+
+    const targetLevel: Extract<RenditionLevel, "LOW" | "HIGH"> =
+      raw?.targetLevel === "HIGH" ? "HIGH" : "LOW";
+    const stableCode = raw?.stableCode?.trim() || "HV01";
+
+    let validationSummary: {
+      valid: boolean;
+      errors: string[];
+      nodeNames: string[];
+      extensionsUsed: string[];
+      bytes: number;
+      meshCount: number;
+      estimatedTriangles: number;
+    } | null = null;
+    let storedKey: string | null = null;
+    let storedBuf: Buffer | null = null;
+
+    if (raw?.glbBase64) {
+      const cleanedBase64 = raw.glbBase64.includes(",")
+        ? raw.glbBase64.split(",")[1] ?? ""
+        : raw.glbBase64;
+      const buf = Buffer.from(cleanedBase64, "base64");
+      const val = validateGlbBuffer(buf, targetLevel);
+      validationSummary = {
+        valid: val.valid,
+        errors: val.errors,
+        nodeNames: val.nodeNames,
+        extensionsUsed: val.extensionsUsed,
+        bytes: val.bytes,
+        meshCount: val.meshCount,
+        estimatedTriangles: val.estimatedTriangles,
+      };
+      if (!val.valid) {
+        await store.mutate((draft) => {
+          draft.jobs.push({
+            id: randomUUID(),
+            businessKey: `asset.validate:${ticket.id}`,
+            kind: "asset.poster",
+            state: "FAILED",
+            attempt: 1,
+            errorCode: val.errors.join(","),
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+          });
+        });
+        return jsonErr("VALIDATION_ERROR", `File GLB không đạt kiểm định: ${val.errors.join(", ")}`, requestId, {
+          fieldErrors: val.errors.map((reason) => ({ field: "glbBase64", reason })),
+        });
+      }
+      storedKey = `derived/upload-${ticket.id}-${targetLevel.toLowerCase()}.glb`;
+      storedBuf = buf;
+      await saveLocalAssetBuffer(storedKey, buf);
+    }
+
+    let resolvedAssetVersionId = raw?.assetVersionId || store.state.assetVersions[0]?.id || "";
     await store.mutate((draft) => {
       const t = draft.uploadTickets.find((x) => x.id === ticket.id)!;
       t.finalizedAt = new Date().toISOString();
+
+      if (storedBuf && storedKey && validationSummary) {
+        const existingAv = draft.assetVersions.find((a) => a.id === resolvedAssetVersionId);
+        let av = existingAv;
+        if (!av) {
+          resolvedAssetVersionId = randomUUID();
+          av = {
+            id: resolvedAssetVersionId,
+            assetId: randomUUID(),
+            exhibitionId: ticket.exhibitionId,
+            kind: ticket.kind,
+            masterKey: ticket.key,
+            masterHash: sha256Hex(storedBuf),
+            rightsId: ticket.rightsId,
+            scaleStatus: "VERIFIED_METRIC",
+            bounds: { min: [-0.5, 0, -0.5], max: [0.5, 1, 0.5] },
+            unitScale: 1,
+            status: "DRAFT",
+            metrics: {
+              triangleCount: validationSummary.estimatedTriangles,
+              drawCallsEstimate: Math.max(1, validationSummary.meshCount),
+              textureCount: 1,
+              maxTextureSize: 1024,
+            },
+            approvedExtensions: validationSummary.extensionsUsed,
+            renditions: [],
+          };
+          draft.assetVersions.push(av);
+        } else {
+          av.masterHash = sha256Hex(storedBuf);
+          av.metrics.triangleCount = validationSummary.estimatedTriangles;
+          av.metrics.drawCallsEstimate = Math.max(1, validationSummary.meshCount);
+          av.approvedExtensions = validationSummary.extensionsUsed;
+        }
+        const existingRend = av.renditions.find((r) => r.level === targetLevel);
+        if (existingRend) {
+          existingRend.immutableKey = storedKey;
+          existingRend.hash = sha256Hex(storedBuf);
+          existingRend.bytes = storedBuf.length;
+        } else {
+          av.renditions.push({
+            level: targetLevel,
+            immutableKey: storedKey,
+            hash: sha256Hex(storedBuf),
+            bytes: storedBuf.length,
+          });
+        }
+      }
     });
-    const av = store.state.assetVersions[0]!;
-    const posterRes = await processAssetPosterJob(store, av.id, "HV01");
-    return jsonOk({ finalized: true, posterRes }, requestId, 202);
+
+    const posterRes = resolvedAssetVersionId
+      ? await processAssetPosterJob(store, resolvedAssetVersionId, stableCode)
+      : null;
+    return jsonOk(
+      {
+        finalized: true,
+        assetVersionId: resolvedAssetVersionId,
+        immutableKey: storedKey,
+        validation: validationSummary,
+        posterRes,
+      },
+      requestId,
+      202,
+    );
   }
 
   // A78 GET /admin/rooms & A79 GET /admin/tours
@@ -539,6 +683,12 @@ export async function handleStaffAndAdminRoutes(
     const approvedArtIds = store.state.artifactRevisions
       .filter((r) => r.status === "APPROVED")
       .map((r) => r.id);
+    const approvedRoomIds = store.state.roomRevisions
+      .filter((r) => r.status === "APPROVED")
+      .map((r) => r.id);
+    const approvedTourIds = store.state.tours
+      .filter((t) => t.status === "APPROVED")
+      .map((t) => t.id);
     const newRel = {
       id: relId,
       exhibitionId: defaultExhId,
@@ -549,8 +699,8 @@ export async function handleStaffAndAdminRoutes(
       replacedAt: null,
       withdrawnAt: null,
       artifactRevisionIds: approvedArtIds,
-      roomRevisionIds: store.state.roomRevisions.map((r) => r.id),
-      tourRevisionIds: store.state.tours.map((t) => t.id),
+      roomRevisionIds: approvedRoomIds,
+      tourRevisionIds: approvedTourIds,
       knowledgeGenerationId: store.state.releases[0]?.knowledgeGenerationId ?? null,
     };
     await store.mutate((draft) => {

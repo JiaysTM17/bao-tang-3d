@@ -1,5 +1,10 @@
+import os from "node:os";
+import path from "node:path";
+import { rm } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
-import { MuseumStore } from "@bt3d/db";
+import { generateExhibitGlb } from "@bt3d/asset-tools";
+import { MuseumStore, createSeedMuseumData } from "@bt3d/db";
+import { sha256Hex } from "@bt3d/domain";
 import { dispatchApiV1 } from "../src/server/api-router.js";
 
 function makeReq(
@@ -215,5 +220,98 @@ describe("@bt3d/web /api/v1 router", () => {
       store,
     );
     expect(approveRes.status).toBe(201);
+  });
+
+  it("validates GLB upload buffer on finalize, rejects invalid GLB, and persists admin CRUD + shared store reload", async () => {
+    const tmpDir = path.join(os.tmpdir(), `bt3d-phase-a-${Date.now()}`);
+    const dbFile = path.join(tmpDir, "store.json");
+    process.env.BT3D_LOCAL_STORAGE_DIR = path.join(tmpDir, "storage");
+    try {
+      const storeA = new MuseumStore(createSeedMuseumData(), dbFile);
+      await storeA.persist();
+      const storeB = await MuseumStore.openLocal(dbFile);
+
+      const loginEd = await dispatchApiV1(
+        makeReq("/staff/sessions", {
+          method: "POST",
+          body: { email: "editor@baotang3d.vn", password: "Staff@Bt3d2026!" },
+        }),
+        ["staff", "sessions"],
+        storeA,
+      );
+      const edCookie = (loginEd.headers.get("set-cookie") ?? "").match(/bt3d_staff_session=([^;]+)/)?.[1] ?? "";
+      const exhId = storeA.state.exhibitions[0]!.id;
+      const rightsId = storeA.state.rights[0]!.id;
+
+      const glbBuf = generateExhibitGlb("HV01");
+      const ticketRes = await dispatchApiV1(
+        makeReq("/admin/uploads", {
+          method: "POST",
+          headers: { cookie: `bt3d_staff_session=${edCookie}` },
+          body: {
+            exhibitionId: exhId,
+            kind: "MODEL_3D",
+            mime: "model/gltf-binary",
+            bytes: glbBuf.length,
+            expectedHash: sha256Hex(glbBuf),
+            rightsId,
+          },
+        }),
+        ["admin", "uploads"],
+        storeA,
+      );
+      expect(ticketRes.status).toBe(201);
+      const ticketJson = (await ticketRes.json()) as { data: { id: string } };
+
+      // Invalid binary GLB should return 422 VALIDATION_ERROR
+      const badFinalize = await dispatchApiV1(
+        makeReq(`/admin/uploads/${ticketJson.data.id}/finalize`, {
+          method: "POST",
+          headers: { cookie: `bt3d_staff_session=${edCookie}` },
+          body: { glbBase64: Buffer.from("not-a-glb-file").toString("base64") },
+        }),
+        ["admin", "uploads", ticketJson.data.id, "finalize"],
+        storeA,
+      );
+      expect(badFinalize.status).toBe(422);
+
+      // Valid GLB finalize succeeds and writes local disk asset
+      const okFinalize = await dispatchApiV1(
+        makeReq(`/admin/uploads/${ticketJson.data.id}/finalize`, {
+          method: "POST",
+          headers: { cookie: `bt3d_staff_session=${edCookie}` },
+          body: {
+            glbBase64: glbBuf.toString("base64"),
+            targetLevel: "LOW",
+            stableCode: "HV01",
+          },
+        }),
+        ["admin", "uploads", ticketJson.data.id, "finalize"],
+        storeA,
+      );
+      expect(okFinalize.status).toBe(202);
+      const finJson = (await okFinalize.json()) as { data: { validation: { valid: boolean }; immutableKey: string } };
+      expect(finJson.data.validation.valid).toBe(true);
+      expect(finJson.data.immutableKey).toContain("upload-");
+
+      // Admin CRUD: create quiz & tour -> verify storeB sees them via reloadIfChanged
+      const tourRes = await dispatchApiV1(
+        makeReq("/admin/tours", {
+          method: "POST",
+          headers: { cookie: `bt3d_staff_session=${edCookie}` },
+          body: { title: "Tuyến Chuyên Đề Gốm", slug: "tuyen-gom-test" },
+        }),
+        ["admin", "tours"],
+        storeA,
+      );
+      expect(tourRes.status).toBe(201);
+
+      const reloaded = await storeB.reloadIfChanged();
+      expect(reloaded).toBe(true);
+      expect(storeB.state.tours.some((t) => t.slug === "tuyen-gom-test")).toBe(true);
+    } finally {
+      delete process.env.BT3D_LOCAL_STORAGE_DIR;
+      await rm(tmpDir, { recursive: true, force: true });
+    }
   });
 });

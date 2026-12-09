@@ -6,6 +6,7 @@ import {
   appendDeletionJournal,
   buildDeterministicEmbedding,
   normalizeVietnamese,
+  saveLocalAssetBuffer,
   type MuseumStore,
 } from "@bt3d/db";
 import { canAdmitAiBudget, sha256Hex } from "@bt3d/domain";
@@ -134,15 +135,24 @@ export async function processAssetPosterJob(
     zoneCode: art?.zoneCode ?? "K1",
   });
   const svgBuf = Buffer.from(svg, "utf8");
+  const posterKey = `derived/${stableCode.toLowerCase()}-poster.svg`;
+  if (validation.valid) {
+    await saveLocalAssetBuffer(posterKey, svgBuf);
+  }
 
   await store.mutate((draft) => {
     const av = draft.assetVersions.find((a) => a.id === assetVersionId);
     if (av) {
       av.metrics.triangleCount = validation.estimatedTriangles;
-      if (!av.renditions.some((r) => r.level === "POSTER")) {
+      const existingPoster = av.renditions.find((r) => r.level === "POSTER");
+      if (existingPoster) {
+        existingPoster.immutableKey = posterKey;
+        existingPoster.hash = sha256Hex(svgBuf);
+        existingPoster.bytes = svgBuf.length;
+      } else {
         av.renditions.push({
           level: "POSTER",
-          immutableKey: `derived/${stableCode.toLowerCase()}-poster.svg`,
+          immutableKey: posterKey,
           hash: sha256Hex(svgBuf),
           bytes: svgBuf.length,
         });
