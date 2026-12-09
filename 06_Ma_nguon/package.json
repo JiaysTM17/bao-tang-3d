@@ -16,8 +16,8 @@
     "test": "pnpm -r test",
     "db:generate": "pnpm --filter @bt3d/db generate",
     "db:seed": "pnpm --filter @bt3d/db seed",
-    "test:e2e": "playwright test --config=tests/e2e/playwright.config.ts",
-    "test:ai-eval": "pnpm --filter @bt3d/ai eval"
+    "test:e2e": "node tests/e2e/smoke-http.mjs",
+    "test:ai-eval": "pnpm --filter @bt3d/ai eval && pnpm exec tsx tests/ai-eval/benchmark-80.ts"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

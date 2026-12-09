@@ -1,0 +1,10 @@
+FROM node:24-alpine AS base
+RUN corepack enable pnpm
+WORKDIR /app
+
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml tsconfig.base.json ./
+COPY packages ./packages
+COPY apps/worker ./apps/worker
+
+RUN pnpm install --frozen-lockfile
+CMD ["pnpm", "--filter", "@bt3d/worker", "dev"]

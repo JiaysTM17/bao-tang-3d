@@ -1,0 +1,32 @@
+name: CI — Bảo Tàng 3D Monorepo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 06_Ma_nguon
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+          cache-dependency-path: 06_Ma_nguon/pnpm-lock.yaml
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck all packages
+        run: pnpm typecheck
+      - name: Run unit & integration tests
+        run: pnpm test
+      - name: Run 80-question AI eval benchmark
+        run: pnpm exec tsx tests/ai-eval/benchmark-80.ts
+      - name: Production build (@bt3d/web)
+        run: pnpm --filter @bt3d/web build
