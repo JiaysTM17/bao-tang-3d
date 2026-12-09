@@ -77,7 +77,7 @@ export function lexicalScore(query: string, normalizedDocText: string): number {
   const docSet = new Set(normalizedDocText.split(" "));
   let hits = 0;
   for (const t of qTokens) {
-    if (docSet.has(t) || normalizedDocText.includes(t)) hits++;
+    if (docSet.has(t)) hits++;
   }
   return hits / qTokens.length;
 }
