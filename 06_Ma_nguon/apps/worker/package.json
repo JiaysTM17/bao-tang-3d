@@ -1,0 +1,27 @@
+{
+  "name": "@bt3d/worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@bt3d/ai": "workspace:*",
+    "@bt3d/asset-tools": "workspace:*",
+    "@bt3d/contracts": "workspace:*",
+    "@bt3d/db": "workspace:*",
+    "@bt3d/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}
