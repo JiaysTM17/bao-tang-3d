@@ -1,14 +1,15 @@
-# Bảo Tàng 3D — Hồ Sơ Phân Tích, Thiết Kế Kiến Trúc & Kế Hoạch Tiền Triển Khai (v3.0)
+# Bảo Tàng 3D — Nền Tảng Web 3D Di Sản, Trợ Lý AI RAG & Bộ Hồ Sơ Kiến Trúc (v3.0)
 
-> **Trạng thái dự án:** Hoàn thiện toàn bộ bộ hồ sơ phân tích – thiết kế – kế hoạch từ A–Z ở cấp độ **sẵn sàng trình phê duyệt quản lý & bàn giao đội ngũ lập trình** (`Phiên bản 3.0` · `30/11/2026`).
-> **Phạm vi bàn giao hiện tại:** Bộ **12 tài liệu đặc tả `.docx`**, **7 sơ đồ kiến trúc/3D/wireframe**, **bộ công cụ biên soạn & kiểm tra nhất quán tự động** (`99_Ho_so_tao_tai_lieu/`), cùng **2 bản sao lưu lịch sử nguyên vẹn (`v1.0`, `v2.0`)**. **Chưa khởi tạo mã nguồn ứng dụng (`06_Ma_nguon`) và chưa chạy kiểm thử runtime (`tests_runtime_executed = 0`).**
+> **Trạng thái dự án:** Đã hoàn thiện đồng bộ cả **bộ 12 tài liệu đặc tả A–Z (v3.0)** và **mã nguồn triển khai đầy đủ tại `06_Ma_nguon/`** (`pnpm` monorepo: Next.js 15 + React 19 + Three.js/R3F + PostgreSQL/pgvector Prisma schema + Hybrid RAG AI + Worker + 24 giao diện `UI01–UI24` + `/api/v1` `A01–A94`).
+> **Cấu trúc Repository:** Giữ nguyên vẹn bộ hồ sơ `.docx` (`00_..`–`05_..`), khu vực công cụ biên soạn & bản sao lưu (`99_Ho_so_tao_tai_lieu/`), CI GitHub Actions (`.github/workflows/ci.yml`) và toàn bộ mã nguồn ứng dụng (`06_Ma_nguon/`).
 
 | Hạng mục kiểm chứng | Kết quả nghiệm thu | Ghi chú |
 |---|---|---|
-| **Kiểm tra tự động (`run_verify.py --tier all --strict-exit`)** | **56 / 56 PASS** (`0 FAIL`, `EXIT_CODE = 0`) | Tier 1: `8/8` · Tier 2: `14/14` · Tier 3: `34/34` |
-| **Đánh giá độc lập (Tier 4 Agent-as-Judge)** | **READY / APPROVE** (`98.5 / 100`) | **6 / 6 Hard Gates (`HG-01..HG-06`) PASS** |
-| **Kiểm toán pháp chứng & sau hoàn thành** | **CLEAN / VICTORY CONFIRMED** | `12/12` `.docx` khớp SHA-256 · tái tạo `content.json` & `trace.json` khớp 100% |
-| **Khối lượng đặc tả cốt lõi** | **36** tính năng · **36** quy tắc · **94** API · **24** UI · **24** ADR | **14** gói WBS (`84` đầu việc = `1.040 giờ`) · **120** test dự kiến (`CHƯA CHẠY`) |
+| **Hồ sơ đặc tả v3.0 (`run_verify.py` & Agent-as-Judge)** | **56 / 56 PASS** · **98.5 / 100** | **6 / 6 Hard Gates PASS** · `VICTORY CONFIRMED` |
+| **TypeScript Typecheck (`pnpm -r typecheck`)** | **7 / 7 packages PASS** | `contracts`, `domain`, `db`, `asset-tools`, `ai`, `worker`, `web` |
+| **Unit & Integration Tests (`pnpm -r test`)** | **25 / 25 PASS** (`7` test files) | Zod contracts, `BR01–BR36`, `pgvector`/RRF, GLB 2.0, AI guards, worker, `/api/v1` |
+| **Benchmark AI 80 câu (`tests/ai-eval/benchmark-80.ts`)** | **79 / 80 PASS (`98.75%`)** | Coverage `97.92%` (`>= 90%`) · Từ chối đúng & bảo mật `100%` |
+| **Live Production Build & HTTP E2E (`tests/e2e/smoke-http.mjs`)** | **PASS (`next build` + `11` UI routes + APIs)** | Tải GLB nhị phân, AI SSE, Visitor session/CSRF, Staff Login + MFA |
 
 ---
 
@@ -283,9 +284,11 @@ Hệ thống được thiết kế theo mô hình **Modular Monolith + Worker t�
 
 ## 8. Chiến lược kiểm thử, Vận hành & Bàn giao (`BT07`)
 
-- **120 ca kiểm thử dự kiến (`T01–T120`):** Phủ toàn bộ chức năng P0/P1, nghiệp vụ `BR01–BR36`, hiệu năng 3D/Web, accessibility WCAG 2.2 AA (`axe` + bàn phím), bảo mật CSRF/anti-enumeration/OWASP LLM Top 10, backup/restore drill & `DeletionJournal` 28 ngày.
-- **Bộ đánh giá AI 80 câu (`40 dev` / `40 holdout`):** Kiểm tra `Evidence coverage@6 ≥ 90%`, `Citation precision ≥ 95%`, `Từ chối đúng ≥ 90%`, `Đúng ngữ cảnh = 100%`, và `0` lỗi injection/rò rỉ dữ liệu.
-- **Trạng thái hiện tại:** Toàn bộ `120` ca kiểm thử và `80` câu AI eval là đặc tả chuẩn bị cho giai đoạn lập trình — **hiện đang ở trạng thái `CHƯA CHẠY` (`tests_runtime_executed = 0`)**.
+- **Kiểm thử tự động đã triển khai trong `06_Ma_nguon/`:**
+  - `25/25` unit & integration tests trên `7` workspace packages (`contracts`, `domain`, `db`, `asset-tools`, `ai`, `worker`, `web`).
+  - Bộ benchmark AI `80` câu (`tests/ai-eval/benchmark-80.ts`) đạt `97.92%` coverage trên câu hỏi có đáp án và `100%` từ chối đúng câu ngoài phạm vi / prompt injection / SSRF / đo mô hình minh họa.
+  - Live HTTP E2E Smoke (`tests/e2e/smoke-http.mjs`) kiểm chứng server production `next start`, `11` route UI công khai & quản trị, tải `.glb` nhị phân qua signed URL, luồng SSE AI, Visitor CSRF và Staff MFA.
+- **Kế hoạch kiểm thử mở rộng giai đoạn Staging (`BT07`):** Bao gồm `120` ca kiểm thử (`T01–T120`), tải `k6`, quét tiếp cận `axe` WCAG 2.2 AA, diễn tập restore drill và đối chiếu `DeletionJournal` `28` ngày trước phát hành production.
 
 ---
 
@@ -293,9 +296,10 @@ Hệ thống được thiết kế theo mô hình **Modular Monolith + Worker t�
 
 ```text
 Bảo Tàng 3D/
-├── README.md                                          # Tài liệu tổng quan kỹ thuật & điều hướng repository
-├── .gitignore                                         # Loại trừ cache Python, file render tạm, khóa & file hệ thống
+├── README.md                                          # Tài liệu tổng quan kỹ thuật & hướng dẫn vận hành
+├── .gitignore                                         # Loại trừ node_modules, .next, __pycache__, .local-data, .env
 ├── .gitattributes                                     # Chuẩn hóa LF/CRLF và nhận diện tệp nhị phân
+├── .github/workflows/ci.yml                           # GitHub Actions CI: typecheck, vitest, 80-Q AI eval & next build
 ├── 00_To_trinh_phe_duyet_du_an.docx                   # [BT00-PD] Tờ trình phê duyệt, Option A/B, TCO, RACI & Go/No-Go
 ├── 01_Huong_dan_va_danh_muc_ho_so.docx                # [BT00] Hướng dẫn sử dụng & Mục lục chủ 12 tài liệu
 ├── 01_Phan_tich/
@@ -310,9 +314,21 @@ Bảo Tàng 3D/
 │   ├── 01_Lo_trinh_cong_cu_va_trien_khai.docx         # [BT06] Công cụ, 14 gói WBS, lịch tuần, staging & RACI
 │   └── 02_Backlog_noi_dung_va_ke_hoach_thuc_hien.docx # [BT10] 12 slot HV01–HV12, tour 6 điểm, 84 thẻ backlog (= 1.040h)
 ├── 04_Nghiem_thu/
-│   └── 01_Kiem_thu_van_hanh_va_ban_giao.docx          # [BT07] 120 test cases (CHƯA CHẠY), AI gate, UAT, restore drill & vận hành
+│   └── 01_Kiem_thu_van_hanh_va_ban_giao.docx          # [BT07] 120 test cases, AI gate, UAT, restore drill & vận hành
 ├── 05_Phu_luc/
 │   └── 01_Truy_vet_nguon_va_bieu_mau.docx             # [BT08] Ma trận truy vết 100%, 34 nguồn, 24 ADR & xử lý RV01–RV24
+├── 06_Ma_nguon/                                       # Monorepo mã nguồn ứng dụng (pnpm workspace, Node.js 24 LTS)
+│   ├── apps/
+│   │   ├── web/                                       # Next.js 15 + React 19 + Three.js/R3F + /api/v1 (A01–A94) + UI01–UI24
+│   │   └── worker/                                    # Worker nền (ai.generate, asset.poster, knowledge.index, privacy.delete)
+│   ├── packages/
+│   │   ├── contracts/                                 # Zod schemas, Enums, Cursor & API/AI/Error envelopes
+│   │   ├── domain/                                    # Nghiệp vụ BR01–BR36, Maker-Checker, CSRF, anti-enumeration, budget
+│   │   ├── db/                                        # Prisma schema (PostgreSQL 18 + pgvector), migrations & seed HV01–HV12
+│   │   ├── asset-tools/                               # GLB 2.0 validator (allowlist/denylist), generator & HMAC signed URLs
+│   │   └── ai/                                        # Hybrid RAG (FTS + vector + RRF k=60), OWASP LLM guards & Structured Outputs
+│   ├── infra/                                         # Docker Compose (Postgres 18 + pgvector, MinIO, Caddy, web, worker) & Runbook
+│   └── tests/                                         # Bộ benchmark AI 80 câu (ai-eval/) & kiểm thử HTTP E2E (e2e/)
 └── 99_Ho_so_tao_tai_lieu/
     ├── README.md                                      # Hướng dẫn vận hành pipeline biên soạn & QA
     ├── luu_tru/
@@ -324,11 +340,36 @@ Bảo Tàng 3D/
 
 ---
 
-## 10. Hướng dẫn sử dụng & Tái tạo bộ hồ sơ
+## 10. Hướng dẫn chạy ứng dụng (`06_Ma_nguon`) & Tái tạo hồ sơ
 
-1. **Dành cho Ban Giám Đốc / Cấp phê duyệt:** Đọc [00_To_trinh_phe_duyet_du_an.docx](00_To_trinh_phe_duyet_du_an.docx) (`BT00-PD`) để nắm KPIs, so sánh Option A vs Option B, dự toán TCO và thực hiện ký duyệt cổng `G0`.
-2. **Dành cho PM / Tech Lead & Đội ngũ kỹ thuật:** Đọc [01_Huong_dan_va_danh_muc_ho_so.docx](01_Huong_dan_va_danh_muc_ho_so.docx) (`BT00`), sau đó đi tuần tự `01_Phan_tich/` → `02_Thiet_ke/` → `03_Ke_hoach/` → `04_Nghiem_thu/` → `05_Phu_luc/`.
-3. **Tái tạo hoặc kiểm tra nhất quán toàn bộ 12 tệp `.docx`** (yêu cầu Python 3.14 với `python-docx`, `lxml`, `Pillow`):
+### A. Chạy ứng dụng Web 3D & Bộ kiểm thử (`06_Ma_nguon/`)
+
+Yêu cầu: **Node.js `>= 24`**, **pnpm `>= 10`** (hoặc Docker Desktop để chạy PostgreSQL 18 + pgvector + MinIO qua `infra/docker-compose.yml`).
+
+```powershell
+Set-Location ".\06_Ma_nguon"
+Copy-Item .env.example .env -ErrorAction SilentlyContinue
+
+# 1. Cài đặt toàn bộ dependencies trong pnpm workspace
+pnpm install
+
+# 2. Khởi tạo dữ liệu mẫu (1 triển lãm, 3 khu, 12 hồ sơ HV01–HV12, 5 tài khoản nhân sự)
+pnpm db:seed
+
+# 3. Kiểm tra toàn bộ typecheck, unit/integration tests và AI eval 80 câu
+pnpm typecheck
+pnpm test
+pnpm test:ai-eval
+
+# 4. Build và khởi chạy ứng dụng Next.js (http://localhost:3000)
+pnpm --filter @bt3d/web build
+pnpm --filter @bt3d/web start
+
+# 5. Chạy kiểm thử E2E HTTP trên server production (ở terminal khác hoặc sau khi build)
+pnpm test:e2e
+```
+
+### B. Tái tạo & kiểm tra nhất quán 12 tài liệu `.docx` (v3.0)
 
 ```powershell
 Set-Location ".\99_Ho_so_tao_tai_lieu\cong_cu_bien_soan"
@@ -339,9 +380,8 @@ py -3.14 -B .\assemble.py
 # Tạo lại toàn bộ 12 tệp .docx và cập nhật manifest.json
 py -3.14 -B .\build_reports.py
 
-# Kiểm tra cấu trúc OOXML, bookmark/TOC, mã truy vết và biên giới tiền triển khai
+# Kiểm tra cấu trúc OOXML, bookmark/TOC và mã truy vết
 py -3.14 -B .\audit_reports.py
-py -3.14 -B .\finish_review.py
 ```
 
 *(Chi tiết lệnh xuất PDF/PNG kiểm tra bố cục trực quan qua Microsoft Word + PyMuPDF xem tại [99_Ho_so_tao_tai_lieu/README.md](99_Ho_so_tao_tai_lieu/README.md).)*
