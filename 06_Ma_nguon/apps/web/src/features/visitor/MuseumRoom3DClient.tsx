@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Html, OrbitControls } from "@react-three/drei";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { Compass, Eye, Layers } from "lucide-react";
 import { AiAssistantPanel } from "./AiAssistantPanel";
 import { SourceDrawer, type SourceCitationTarget } from "./SourceDrawer";
@@ -28,8 +30,102 @@ export interface RoomManifest {
     title: string;
     fidelityType: string;
     assetKind: string;
+    glbUrl?: string | null;
     transform: { position: [number, number, number] };
   }>;
+}
+
+function RoomArtifactMesh({
+  glbUrl,
+  assetKind,
+  positionY,
+}: {
+  glbUrl?: string | null;
+  assetKind: string;
+  positionY: number;
+}) {
+  const [scene, setScene] = useState<THREE.Group | null>(null);
+
+  useEffect(() => {
+    if (!glbUrl || assetKind !== "MODEL_3D") {
+      setScene(null);
+      return;
+    }
+    let mounted = true;
+    const loader = new GLTFLoader();
+    loader.load(
+      glbUrl,
+      (gltf) => {
+        if (mounted) setScene(gltf.scene);
+      },
+      undefined,
+      () => {
+        if (mounted) setScene(null);
+      },
+    );
+    return () => {
+      mounted = false;
+    };
+  }, [glbUrl, assetKind]);
+
+  if (scene) {
+    return <primitive object={scene} position={[0, positionY + 0.15, 0]} scale={[0.45, 0.45, 0.45]} />;
+  }
+
+  return (
+    <mesh position={[0, positionY + 0.35, 0]}>
+      {assetKind === "MODEL_3D" ? (
+        <dodecahedronGeometry args={[0.35, 0]} />
+      ) : (
+        <boxGeometry args={[0.6, 0.45, 0.08]} />
+      )}
+      <meshStandardMaterial
+        color={assetKind === "MODEL_3D" ? "#b9843b" : "#3a5a52"}
+        metalness={0.35}
+        roughness={0.35}
+      />
+    </mesh>
+  );
+}
+
+function SmoothWaypointCamera({
+  position,
+  target,
+}: {
+  position: [number, number, number];
+  target: [number, number, number];
+}) {
+  const { camera } = useThree();
+  const desiredPos = useRef(new THREE.Vector3(...position));
+  const lookTarget = useRef(new THREE.Vector3(...target));
+  const animating = useRef(false);
+
+  useEffect(() => {
+    desiredPos.current.set(...position);
+    lookTarget.current.set(...target);
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      camera.position.copy(desiredPos.current);
+      camera.lookAt(lookTarget.current);
+      animating.current = false;
+    } else {
+      animating.current = true;
+    }
+  }, [position, target, camera]);
+
+  useFrame((_state, delta) => {
+    if (!animating.current) return;
+    const step = Math.min(1, delta * 5);
+    camera.position.lerp(desiredPos.current, step);
+    camera.lookAt(lookTarget.current);
+    if (camera.position.distanceTo(desiredPos.current) < 0.04) {
+      animating.current = false;
+    }
+  });
+
+  return null;
 }
 
 function ProceduralRoomScene({
@@ -46,7 +142,7 @@ function ProceduralRoomScene({
 
   return (
     <group>
-      {/* Procedural room floor & back wall (<= 12 draw calls per BT03!) */}
+      {/* Procedural room floor & back wall */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
         <planeGeometry args={[20, 14]} />
         <meshStandardMaterial color="#e5dccb" roughness={0.85} />
@@ -66,18 +162,7 @@ function ProceduralRoomScene({
               <boxGeometry args={[1.1, 0.8, 1.1]} />
               <meshStandardMaterial color={selected ? "#9c6b30" : "#cfc4b2"} roughness={0.6} />
             </mesh>
-            <mesh position={[0, py + 0.35, 0]}>
-              {p.assetKind === "MODEL_3D" ? (
-                <dodecahedronGeometry args={[0.35, 0]} />
-              ) : (
-                <boxGeometry args={[0.6, 0.45, 0.08]} />
-              )}
-              <meshStandardMaterial
-                color={p.assetKind === "MODEL_3D" ? "#b9843b" : "#3a5a52"}
-                metalness={0.35}
-                roughness={0.35}
-              />
-            </mesh>
+            <RoomArtifactMesh glbUrl={p.glbUrl} assetKind={p.assetKind} positionY={py} />
             <Html position={[0, py + 0.95, 0]} center distanceFactor={8}>
               <button
                 type="button"
@@ -128,6 +213,23 @@ export function MuseumRoom3DClient({
     null;
 
   const activeWp = activeRoom.waypoints[activeWaypointIdx] ?? activeRoom.waypoints[0];
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      const targetTag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (targetTag === "input" || targetTag === "textarea" || targetTag === "select") return;
+      if (e.key === "ArrowLeft" && activeRoom.waypoints.length > 0) {
+        setActiveWaypointIdx((prev) => Math.max(0, prev - 1));
+      } else if (e.key === "ArrowRight" && activeRoom.waypoints.length > 0) {
+        setActiveWaypointIdx((prev) => Math.min(activeRoom.waypoints.length - 1, prev + 1));
+      } else if (/^[1-9]$/.test(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (idx < activeRoom.waypoints.length) setActiveWaypointIdx(idx);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeRoom.waypoints.length]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 space-y-6">
@@ -210,6 +312,10 @@ export function MuseumRoom3DClient({
               <Canvas camera={{ position: activeWp?.position ?? [0, 1.6, 7.2], fov: 45 }}>
                 <ambientLight intensity={0.9} />
                 <directionalLight position={[5, 8, 5]} intensity={1.2} />
+                <SmoothWaypointCamera
+                  position={activeWp?.position ?? [0, 1.6, 7.2]}
+                  target={activeWp?.target ?? [0, 1.1, 0]}
+                />
                 <ProceduralRoomScene
                   room={activeRoom}
                   activePlacementId={selectedPlacement?.id ?? null}

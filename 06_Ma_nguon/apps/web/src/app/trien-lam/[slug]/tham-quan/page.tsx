@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
+import { signAssetAccessToken } from "@bt3d/asset-tools";
 import { getMuseumStore } from "@bt3d/db";
 import { MuseumRoom3DClient, type RoomManifest } from "@/features/visitor/MuseumRoom3DClient";
 
 export const dynamic = "force-dynamic";
+const SIGNING_SECRET = process.env.ASSET_SIGNING_SECRET ?? "bt3d-dev-signing-secret";
 
 export default async function Exhibition3DVisitPage({
   params,
@@ -30,6 +32,17 @@ export default async function Exhibition3DVisitPage({
           const av = p.assetVersionId
             ? store.state.assetVersions.find((a) => a.id === p.assetVersionId)
             : undefined;
+          const glbUrl =
+            av && av.kind === "MODEL_3D"
+              ? `/api/v1/assets/file?token=${encodeURIComponent(
+                  signAssetAccessToken({
+                    assetVersionId: av.id,
+                    releaseId: rel.id,
+                    rendition: "LOW",
+                    secret: SIGNING_SECRET,
+                  }).token,
+                )}`
+              : null;
           return {
             id: p.id,
             artifactId: art.id,
@@ -38,6 +51,7 @@ export default async function Exhibition3DVisitPage({
             title: rev.title,
             fidelityType: rev.fidelityType,
             assetKind: av?.kind ?? "IMAGE",
+            glbUrl,
             transform: { position: p.transform.position },
           };
         });

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import type { AIResultPayload } from "@bt3d/contracts";
-import { AlertTriangle, BookOpen, Send, Sparkles, XCircle } from "lucide-react";
+import { AlertTriangle, BookOpen, Flag, Send, Sparkles, XCircle } from "lucide-react";
 import { visitorMutate } from "./visitor-client";
 import type { SourceCitationTarget } from "./SourceDrawer";
 
@@ -25,14 +26,36 @@ export function AiAssistantPanel({
 }) {
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
+  const [stageLabel, setStageLabel] = useState<string | null>(null);
   const [activeRequestId, setActiveRequestId] = useState<string | null>(null);
   const [result, setResult] = useState<AIResultPayload | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const esRef = useRef<EventSource | null>(null);
+
+  useEffect(() => {
+    return () => {
+      esRef.current?.close();
+    };
+  }, []);
+
+  async function fetchFinalResult(reqId: string) {
+    const res = await fetch(`/api/v1/ai/requests/${reqId}`);
+    const detail = (await res.json()) as { data?: AIResultPayload; error?: { message: string } };
+    if (detail.data) {
+      setResult(detail.data);
+    } else {
+      setErrorMsg(detail.error?.message ?? "Không thể đọc kết quả AI");
+    }
+    setStageLabel(null);
+    setLoading(false);
+  }
 
   async function submitQuestion(qText: string) {
     const trimmed = qText.trim();
     if (trimmed.length < 2) return;
+    esRef.current?.close();
     setLoading(true);
+    setStageLabel("QUEUED");
     setErrorMsg(null);
     setResult(null);
 
@@ -55,24 +78,50 @@ export function AiAssistantPanel({
 
     if (!createRes.ok || !createRes.data) {
       setErrorMsg(createRes.error?.message ?? "Không thể gửi câu hỏi tới Trợ lý AI");
+      setStageLabel(null);
       setLoading(false);
       return;
     }
 
-    setActiveRequestId(createRes.data.requestId);
-    const res = await fetch(`/api/v1/ai/requests/${createRes.data.requestId}`);
-    const detail = (await res.json()) as { data?: AIResultPayload; error?: { message: string } };
-    if (detail.data) {
-      setResult(detail.data);
-    } else {
-      setErrorMsg(detail.error?.message ?? "Không thể đọc kết quả AI");
+    const reqId = createRes.data.requestId;
+    setActiveRequestId(reqId);
+
+    if (typeof window !== "undefined" && "EventSource" in window) {
+      const es = new EventSource(`/api/v1/ai/requests/${reqId}/events`);
+      esRef.current = es;
+      let finished = false;
+      es.onmessage = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.data) as { state?: string };
+          if (parsed.state) {
+            setStageLabel(parsed.state);
+            if (["COMPLETED", "REFUSED", "FAILED", "CANCELLED"].includes(parsed.state)) {
+              finished = true;
+              es.close();
+              void fetchFinalResult(reqId);
+            }
+          }
+        } catch {
+          // Ignore malformed keepalive lines
+        }
+      };
+      es.onerror = () => {
+        es.close();
+        if (!finished) {
+          void fetchFinalResult(reqId);
+        }
+      };
+      return;
     }
-    setLoading(false);
+
+    await fetchFinalResult(reqId);
   }
 
   async function cancelRequest() {
+    esRef.current?.close();
     if (!activeRequestId) return;
     await visitorMutate(`/api/v1/ai/requests/${activeRequestId}/cancel`, "POST", {});
+    setStageLabel(null);
     setLoading(false);
   }
 
@@ -151,6 +200,12 @@ export function AiAssistantPanel({
         )}
       </form>
 
+      {loading && stageLabel && (
+        <div className="rounded-xl border border-heritage-stone bg-heritage-cream px-3.5 py-2 text-xs font-medium text-stone-700">
+          Luồng SSE AI đang xử lý: <strong>{stageLabel}</strong>...
+        </div>
+      )}
+
       {errorMsg && (
         <div className="rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-900">
           {errorMsg}
@@ -216,6 +271,16 @@ export function AiAssistantPanel({
               ))}
             </div>
           )}
+
+          <div className="pt-2 border-t border-heritage-stone/60 flex justify-end">
+            <Link
+              href={`/du-lieu-va-phan-hoi?category=AI_ERROR&label=${encodeURIComponent(`AI (${artifactTitle})`)}`}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-900 hover:underline"
+            >
+              <Flag className="h-3.5 w-3.5" />
+              <span>Báo sai câu trả lời AI này</span>
+            </Link>
+          </div>
         </div>
       )}
     </section>

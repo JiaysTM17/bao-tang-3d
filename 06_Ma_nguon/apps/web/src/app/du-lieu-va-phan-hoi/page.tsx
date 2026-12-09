@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ShieldAlert, Trash2, CheckCircle2, Search } from "lucide-react";
 import { visitorMutate } from "@/features/visitor/visitor-client";
 
 export default function PrivacyAndFeedbackPage() {
   const [category, setCategory] = useState<"SOURCE_ERROR" | "AI_ERROR" | "MODEL_3D_ERROR" | "TECHNICAL_ERROR">("SOURCE_ERROR");
+  const [artifactRevisionId, setArtifactRevisionId] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [consent, setConsent] = useState(false);
   const [receipt, setReceipt] = useState<{ feedbackId: string; receiptToken: string } | null>(null);
@@ -14,6 +15,22 @@ export default function PrivacyAndFeedbackPage() {
   const [lookupToken, setLookupToken] = useState("");
   const [lookupResult, setLookupResult] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const cat = sp.get("category");
+    if (cat === "SOURCE_ERROR" || cat === "AI_ERROR" || cat === "MODEL_3D_ERROR" || cat === "TECHNICAL_ERROR") {
+      setCategory(cat);
+    }
+    const revId = sp.get("artifactRevisionId");
+    if (revId) setArtifactRevisionId(revId);
+    const label = sp.get("label");
+    if (label && !text) {
+      setText(`[${label}] `);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function submitFeedback(e: React.FormEvent) {
     e.preventDefault();
@@ -27,6 +44,7 @@ export default function PrivacyAndFeedbackPage() {
       "POST",
       {
         exhibitionId,
+        artifactRevisionId: artifactRevisionId ?? undefined,
         category,
         text,
         consentEvidence: consent,

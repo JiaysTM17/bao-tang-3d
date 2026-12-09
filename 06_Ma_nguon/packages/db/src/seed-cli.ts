@@ -1,8 +1,11 @@
 import { createSeedMuseumData } from "./seed-data.js";
-import { MuseumStore, resolveLocalDbPath } from "./store.js";
+import { MuseumStore, getDefaultLocalDbPath } from "./store.js";
+import path from "node:path";
 
 async function main() {
-  const target = resolveLocalDbPath();
+  const target = process.env.BT3D_LOCAL_DB_PATH
+    ? path.resolve(process.env.BT3D_LOCAL_DB_PATH)
+    : getDefaultLocalDbPath();
   const data = createSeedMuseumData();
   const store = new MuseumStore(data, target);
   await store.persist();

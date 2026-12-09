@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Bookmark, BookOpen, Box, Maximize2, Scale, X } from "lucide-react";
+import { Bookmark, BookOpen, Box, Flag, Globe, Maximize2, Scale, X } from "lucide-react";
 import { AiAssistantPanel } from "./AiAssistantPanel";
 import { ArtifactViewer3D, type ViewerHotspot } from "./ArtifactViewer3D";
+import { AudioNarrationBar } from "./AudioNarrationBar";
 import { SourceDrawer, type SourceCitationTarget } from "./SourceDrawer";
 import { toggleSaveArtifact } from "./visitor-client";
 
@@ -24,6 +25,9 @@ export interface ArtifactDetailPayload {
     dimensionsVerified: boolean;
     suggestedQuestions: string[];
   };
+  locale: "vi" | "en";
+  hasEnTranslation: boolean;
+  narrationScript: string;
   claims: Array<{
     id: string;
     claimKey: string;
@@ -92,6 +96,27 @@ export function ArtifactDetailClient({ detail }: { detail: ArtifactDetailPayload
         </div>
 
         <div className="flex flex-wrap gap-2">
+          {detail.hasEnTranslation && (
+            <div className="inline-flex rounded-xl border border-heritage-stone bg-white p-1 min-h-[44px] items-center">
+              <Globe className="h-3.5 w-3.5 text-heritage-bronze mx-1.5" />
+              <Link
+                href={`/hien-vat/${detail.artifact.slug}`}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
+                  detail.locale === "vi" ? "bg-heritage-jade text-white" : "text-stone-700"
+                }`}
+              >
+                VI
+              </Link>
+              <Link
+                href={`/hien-vat/${detail.artifact.slug}?locale=en`}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
+                  detail.locale === "en" ? "bg-heritage-jade text-white" : "text-stone-700"
+                }`}
+              >
+                EN
+              </Link>
+            </div>
+          )}
           <button
             type="button"
             onClick={handleSave}
@@ -106,6 +131,13 @@ export function ArtifactDetailClient({ detail }: { detail: ArtifactDetailPayload
           >
             <Scale className="h-4 w-4 text-heritage-jade" />
             <span>So sánh</span>
+          </Link>
+          <Link
+            href={`/du-lieu-va-phan-hoi?category=SOURCE_ERROR&artifactRevisionId=${encodeURIComponent(detail.revision.id)}&label=${encodeURIComponent(`${detail.artifact.stableCode} — ${detail.revision.title}`)}`}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-sm font-medium text-amber-950 hover:bg-amber-100 min-h-[44px]"
+          >
+            <Flag className="h-4 w-4" />
+            <span>Báo sai hiện vật</span>
           </Link>
           {has3D && (
             <button
@@ -143,6 +175,7 @@ export function ArtifactDetailClient({ detail }: { detail: ArtifactDetailPayload
 
           <section className="rounded-2xl border border-heritage-stone bg-white p-6 space-y-4">
             <h2 className="text-lg font-semibold">Hồ sơ thuyết minh & Xuất xứ</h2>
+            <AudioNarrationBar scriptText={detail.narrationScript} locale={detail.locale} />
             <p className="text-sm leading-relaxed text-stone-800">{detail.revision.body}</p>
 
             {detail.revision.assumptions && (

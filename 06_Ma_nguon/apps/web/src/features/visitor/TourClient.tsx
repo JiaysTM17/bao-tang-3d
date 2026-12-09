@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Pause, Play } from "lucide-react";
+import { AudioNarrationBar } from "./AudioNarrationBar";
 
 export interface TourData {
   id: string;
@@ -27,6 +28,20 @@ export function TourClient({ tour }: { tour: TourData }) {
 
   const step = tour.steps[idx]!;
   const progress = Math.round(((idx + 1) / tour.steps.length) * 100);
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      const targetTag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (targetTag === "input" || targetTag === "textarea" || targetTag === "select") return;
+      if (e.key === "ArrowLeft") {
+        setIdx((i) => Math.max(0, i - 1));
+      } else if (e.key === "ArrowRight") {
+        setIdx((i) => Math.min(tour.steps.length - 1, i + 1));
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [tour.steps.length]);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 space-y-6">
@@ -68,6 +83,7 @@ export function TourClient({ tour }: { tour: TourData }) {
         </div>
 
         <h2 className="text-xl font-serif font-bold">{step.artifactTitle}</h2>
+        <AudioNarrationBar scriptText={step.scriptText} label={`Thuyết minh Điểm ${step.stepNo}`} />
         <div className="rounded-xl bg-heritage-cream border border-heritage-stone p-4 text-sm leading-relaxed">
           {step.scriptText}
         </div>

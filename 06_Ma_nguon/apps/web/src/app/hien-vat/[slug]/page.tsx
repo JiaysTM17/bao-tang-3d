@@ -9,10 +9,13 @@ const SIGNING_SECRET = process.env.ASSET_SIGNING_SECRET ?? "bt3d-dev-signing-sec
 
 export default async function ArtifactDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ locale?: string }>;
 }) {
-  const { slug } = await params;
+  const [{ slug }, sp] = await Promise.all([params, searchParams]);
+  const locale = sp.locale === "en" ? "en" : "vi";
   const store = await getMuseumStore();
   const rel = store.state.releases.find((r) => r.id === store.state.exhibitions[0]?.activeReleaseId);
   if (!rel) notFound();
@@ -26,6 +29,13 @@ export default async function ArtifactDetailPage({
     (r) => r.artifactId === artifact.id && rel.artifactRevisionIds.includes(r.id),
   );
   if (!rev) notFound();
+
+  const translationEn = store.state.translations.find(
+    (t) =>
+      t.targetLocale === "en" &&
+      (t.baseRevisionId === rev.id || t.subjectId === artifact.id),
+  );
+  const useEn = locale === "en" && Boolean(translationEn);
 
   const claims = store.state.claims
     .filter((c) => c.artifactRevisionId === rev.id)
@@ -46,6 +56,17 @@ export default async function ArtifactDetailPage({
     ? store.state.hotspotSets.find((s) => s.assetVersionId === av.id && s.status === "APPROVED")
     : undefined;
 
+  const linkedAudio = av
+    ? store.state.audios.find((au) => au.assetVersionId === av.id && au.locale === (useEn ? "en" : "vi")) ??
+      store.state.audios.find((au) => au.assetVersionId === av.id)
+    : undefined;
+  const linkedScript = linkedAudio
+    ? store.state.scripts.find((sc) => sc.id === linkedAudio.scriptRevisionId)
+    : undefined;
+  const narrationScript = useEn
+    ? `${translationEn!.title}. ${translationEn!.summary} ${translationEn!.body}`
+    : linkedScript?.text ?? `${rev.title}. ${rev.summary} ${rev.body}`;
+
   const posterUrl = av
     ? `/api/v1/assets/file?token=${encodeURIComponent(
         signAssetAccessToken({
@@ -63,8 +84,14 @@ export default async function ArtifactDetailPage({
         artifact,
         revision: {
           ...rev,
+          title: useEn ? translationEn!.title : rev.title,
+          summary: useEn ? translationEn!.summary : rev.summary,
+          body: useEn ? translationEn!.body : rev.body,
           periodFormatted: formatHistoricalPeriod(rev),
         },
+        locale: useEn ? "en" : "vi",
+        hasEnTranslation: Boolean(translationEn),
+        narrationScript,
         claims,
         asset: av
           ? {
@@ -76,7 +103,7 @@ export default async function ArtifactDetailPage({
                 id: h.id,
                 nodePath: h.nodePath,
                 localPosition: h.localPosition,
-                label: h.labels.vi,
+                label: useEn ? h.labels.en : h.labels.vi,
               })),
             }
           : null,

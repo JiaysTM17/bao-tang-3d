@@ -37,21 +37,18 @@ export async function GET(req: Request) {
   const art = artRev ? store.state.artifacts.find((a) => a.id === artRev.artifactId) : undefined;
   const stableCode = art?.stableCode ?? "HV01";
 
-  const matchedRendition = av.renditions.find((r) => r.level === verified.rendition);
-
   if (verified.rendition === "POSTER") {
-    const storedPoster = matchedRendition
-      ? await readLocalAssetBuffer(matchedRendition.immutableKey)
-      : null;
-    const svg = storedPoster
-      ? storedPoster.toString("utf8")
-      : renderExhibitPosterSvg({
-          stableCode,
-          title: artRev?.title ?? stableCode,
-          periodLabel: artRev?.periodLabel ?? "Bảo Tàng 3D",
-          fidelityType: artRev?.fidelityType ?? "ILLUSTRATION",
-          zoneCode: art?.zoneCode ?? "K1",
-        });
+    const posterRend = av.renditions.find((r) => r.level === "POSTER");
+    const diskPoster = posterRend ? await readLocalAssetBuffer(posterRend.immutableKey) : null;
+    const svg =
+      diskPoster?.toString("utf8") ??
+      renderExhibitPosterSvg({
+        stableCode,
+        title: artRev?.title ?? stableCode,
+        periodLabel: artRev?.periodLabel ?? "Bảo Tàng 3D",
+        fidelityType: artRev?.fidelityType ?? "ILLUSTRATION",
+        zoneCode: art?.zoneCode ?? "K1",
+      });
     return new NextResponse(svg, {
       status: 200,
       headers: {
@@ -62,11 +59,9 @@ export async function GET(req: Request) {
   }
 
   if (verified.rendition === "LOW" || verified.rendition === "HIGH") {
-    const fallbackLow = av.renditions.find((r) => r.level === "LOW");
-    const storedGlb =
-      (matchedRendition ? await readLocalAssetBuffer(matchedRendition.immutableKey) : null) ??
-      (fallbackLow ? await readLocalAssetBuffer(fallbackLow.immutableKey) : null);
-    const glb = storedGlb ?? generateExhibitGlb(stableCode);
+    const matchedRend = av.renditions.find((r) => r.level === verified.rendition);
+    const diskGlb = matchedRend ? await readLocalAssetBuffer(matchedRend.immutableKey) : null;
+    const glb = diskGlb ?? generateExhibitGlb(stableCode);
     return new NextResponse(new Uint8Array(glb), {
       status: 200,
       headers: {

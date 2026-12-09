@@ -1,15 +1,33 @@
+import { existsSync } from "node:fs";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-export const DEFAULT_LOCAL_STORAGE_DIR = fileURLToPath(
-  new URL("../../../.local-data/storage", import.meta.url),
-);
+/**
+ * Finds the monorepo root (`06_Ma_nguon`) so Next.js web, Node worker, and CLI seed
+ * always share the exact same `.local-data` folder regardless of `process.cwd()`.
+ */
+export function findMonorepoRoot(startDir: string = process.cwd()): string {
+  let current = path.resolve(startDir);
+  for (let i = 0; i < 6; i += 1) {
+    if (existsSync(path.join(current, "pnpm-workspace.yaml"))) {
+      return current;
+    }
+    const nested = path.join(current, "06_Ma_nguon");
+    if (existsSync(path.join(nested, "pnpm-workspace.yaml"))) {
+      return nested;
+    }
+    const parent = path.dirname(current);
+    if (parent === current) break;
+    current = parent;
+  }
+  return path.resolve(startDir);
+}
 
 export function resolveLocalStorageRoot(): string {
-  return process.env.BT3D_LOCAL_STORAGE_DIR
-    ? path.resolve(process.env.BT3D_LOCAL_STORAGE_DIR)
-    : DEFAULT_LOCAL_STORAGE_DIR;
+  if (process.env.BT3D_LOCAL_STORAGE_DIR) {
+    return path.resolve(process.env.BT3D_LOCAL_STORAGE_DIR);
+  }
+  return path.join(findMonorepoRoot(), ".local-data", "storage");
 }
 
 function safeResolveAssetPath(immutableKey: string): string {
