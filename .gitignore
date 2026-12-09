@@ -18,6 +18,7 @@ playwright-report/
 
 # Local runtime state & databases
 06_Ma_nguon/.local-data/
+**/.local-data/
 *.sqlite
 *.db
 

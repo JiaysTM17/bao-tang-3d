@@ -1,0 +1,1024 @@
+// ==============================================================================
+// Bảo Tàng 3D — PostgreSQL 18 + pgvector + Better Auth Prisma Schema (BT04)
+// Covers all 40 logical & physical data groups.
+// ==============================================================================
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector, unaccent, pg_trgm]
+}
+
+enum Locale {
+  vi
+  en
+}
+
+enum FidelityType {
+  SCAN
+  RECONSTRUCTION
+  ILLUSTRATION
+}
+
+enum ScaleStatus {
+  VERIFIED_METRIC
+  ILLUSTRATIVE
+}
+
+enum SubjectKind {
+  ARTIFACT
+  SOURCE
+  ROOM
+  TOUR
+  HOTSPOT_SET
+  AUDIO
+  QUIZ
+  TRANSLATION
+}
+
+enum RevisionStatus {
+  DRAFT
+  IN_REVIEW
+  CHANGES_REQUESTED
+  APPROVED
+  WITHDRAWN
+}
+
+enum ReleaseState {
+  DRAFT
+  READY
+  PUBLISHED
+  REPLACED
+  WITHDRAWN
+}
+
+enum RenditionLevel {
+  LOW
+  HIGH
+  POSTER
+  AUDIO
+}
+
+enum StaffRole {
+  ADMIN
+  EDITOR
+  REVIEWER
+  PUBLISHER
+  OPERATOR
+}
+
+enum ReviewDecision {
+  APPROVE
+  REQUEST_CHANGES
+}
+
+enum ClaimStance {
+  SUPPORTING
+  DISPUTED
+}
+
+enum RightsPurpose {
+  display
+  distribute
+  modify
+  embed
+  sendToProvider
+  audio
+}
+
+enum QuestionType {
+  SINGLE
+  MULTI
+}
+
+enum ScoringMode {
+  EXACT_SET
+}
+
+enum AIRequestState {
+  QUEUED
+  RETRIEVING
+  GENERATING
+  VERIFYING
+  COMPLETED
+  REFUSED
+  CANCELLED
+  FAILED
+}
+
+// ------------------------------------------------------------------------------
+// 1. Identity & Better Auth Prisma Adapter + Domain RoleAssignment
+// ------------------------------------------------------------------------------
+
+model User {
+  id               String           @id @default(uuid()) @db.Uuid
+  email            String           @unique
+  emailVerified    Boolean          @default(false)
+  name             String
+  image            String?
+  twoFactorEnabled Boolean          @default(false)
+  disabledAt       DateTime?        @db.Timestamptz(6)
+  createdAt        DateTime         @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime         @updatedAt @db.Timestamptz(6)
+  accounts         Account[]
+  sessions         Session[]
+  twoFactors       TwoFactor[]
+  roleAssignments  RoleAssignment[]
+}
+
+model Account {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @db.Uuid
+  accountId    String
+  providerId   String
+  password     String?
+  accessToken  String?
+  refreshToken String?
+  expiresAt    DateTime? @db.Timestamptz(6)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime  @updatedAt @db.Timestamptz(6)
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, accountId])
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  token     String   @unique
+  expiresAt DateTime @db.Timestamptz(6)
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Verification {
+  id         String   @id @default(uuid()) @db.Uuid
+  identifier String
+  value      String
+  expiresAt  DateTime @db.Timestamptz(6)
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model TwoFactor {
+  id          String @id @default(uuid()) @db.Uuid
+  userId      String @db.Uuid
+  secret      String
+  backupCodes String
+  user        User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model RoleAssignment {
+  id           String      @id @default(uuid()) @db.Uuid
+  userId       String      @db.Uuid
+  exhibitionId String?     @db.Uuid
+  role         StaffRole
+  active       Boolean     @default(true)
+  createdAt    DateTime    @default(now()) @db.Timestamptz(6)
+  user         User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  exhibition   Exhibition? @relation(fields: [exhibitionId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, exhibitionId, role])
+  @@index([userId, exhibitionId, active])
+}
+
+model StaffInvitation {
+  id           String     @id @default(uuid()) @db.Uuid
+  tokenHash    String     @unique @db.Char(64)
+  email        String
+  exhibitionId String?    @db.Uuid
+  role         StaffRole
+  expiresAt    DateTime   @db.Timestamptz(6)
+  usedAt       DateTime?  @db.Timestamptz(6)
+  createdAt    DateTime   @default(now()) @db.Timestamptz(6)
+}
+
+// ------------------------------------------------------------------------------
+// 2. Catalog, Rooms, Spatial Placements, CameraPresets & Waypoints
+// ------------------------------------------------------------------------------
+
+model Exhibition {
+  id              String           @id @default(uuid()) @db.Uuid
+  slug            String           @unique
+  title           String
+  description     String
+  activeReleaseId String?          @db.Uuid
+  contentEpoch    BigInt           @default(1)
+  rowVersion      Int              @default(1)
+  createdAt       DateTime         @default(now()) @db.Timestamptz(6)
+  updatedAt       DateTime         @updatedAt @db.Timestamptz(6)
+  artifacts       Artifact[]
+  rooms           Room[]
+  assets          Asset[]
+  releases        Release[]
+  tours           Tour[]
+  roleAssignments RoleAssignment[]
+  feedbacks       Feedback[]
+}
+
+model Artifact {
+  id           String             @id @default(uuid()) @db.Uuid
+  exhibitionId String             @db.Uuid
+  stableCode   String
+  slug         String
+  archivedAt   DateTime?          @db.Timestamptz(6)
+  createdAt    DateTime           @default(now()) @db.Timestamptz(6)
+  exhibition   Exhibition         @relation(fields: [exhibitionId], references: [id], onDelete: Restrict)
+  revisions    ArtifactRevision[]
+
+  @@unique([exhibitionId, stableCode])
+  @@unique([exhibitionId, slug])
+}
+
+model ArtifactRevision {
+  id                 String             @id @default(uuid()) @db.Uuid
+  artifactId         String             @db.Uuid
+  revisionNo         Int
+  locale             Locale             @default(vi)
+  title              String
+  summary            String
+  body               String
+  periodLabel        String
+  startYear          Int?
+  endYear            Int?
+  calendarConvention String             @default("astronomical")
+  uncertainty        String?
+  fidelityType       FidelityType
+  assumptions        String?
+  repository         String?
+  collectionCode     String?
+  credit             String?
+  suggestedQuestions Json               @default("[]")
+  dimensionsNote     String?
+  dimensionsVerified Boolean            @default(false)
+  status             RevisionStatus     @default(DRAFT)
+  contentHash        String             @db.Char(64)
+  rowVersion         Int                @default(1)
+  authorId           String             @db.Uuid
+  createdAt          DateTime           @default(now()) @db.Timestamptz(6)
+  artifact           Artifact           @relation(fields: [artifactId], references: [id], onDelete: Restrict)
+  materials          ArtifactMaterial[]
+  aliases            Alias[]
+  claims             ClaimEvidence[]
+  assets             RevisionAsset[]
+  placements         ScenePlacement[]
+  releaseLinks       ReleaseArtifact[]
+
+  @@unique([artifactId, locale, revisionNo])
+}
+
+model Material {
+  id        String             @id @default(uuid()) @db.Uuid
+  code      String             @unique
+  labelVi   String
+  labelEn   String
+  artifacts ArtifactMaterial[]
+}
+
+model ArtifactMaterial {
+  artifactRevisionId String           @db.Uuid
+  materialId         String           @db.Uuid
+  artifactRevision   ArtifactRevision @relation(fields: [artifactRevisionId], references: [id], onDelete: Cascade)
+  material           Material         @relation(fields: [materialId], references: [id], onDelete: Restrict)
+
+  @@id([artifactRevisionId, materialId])
+}
+
+model Alias {
+  id                 String           @id @default(uuid()) @db.Uuid
+  artifactRevisionId String           @db.Uuid
+  locale             Locale           @default(vi)
+  alias              String
+  normalizedAlias    String
+  artifactRevision   ArtifactRevision @relation(fields: [artifactRevisionId], references: [id], onDelete: Cascade)
+
+  @@index([normalizedAlias, locale])
+}
+
+model Room {
+  id           String         @id @default(uuid()) @db.Uuid
+  exhibitionId String         @db.Uuid
+  stableCode   String
+  exhibition   Exhibition     @relation(fields: [exhibitionId], references: [id], onDelete: Restrict)
+  revisions    RoomRevision[]
+
+  @@unique([exhibitionId, stableCode])
+}
+
+model RoomRevision {
+  id                 String           @id @default(uuid()) @db.Uuid
+  roomId             String           @db.Uuid
+  revisionNo         Int
+  locale             Locale           @default(vi)
+  title              String
+  description        String
+  bounds             Json
+  waypointRevisionId String?          @db.Uuid
+  status             RevisionStatus   @default(DRAFT)
+  contentHash        String           @db.Char(64)
+  rowVersion         Int              @default(1)
+  room               Room             @relation(fields: [roomId], references: [id], onDelete: Restrict)
+  placements         ScenePlacement[]
+  cameraPresets      CameraPreset[]
+  waypoints          Waypoint[]
+  releaseLinks       ReleaseRoom[]
+
+  @@unique([roomId, locale, revisionNo])
+}
+
+model CameraPreset {
+  id             String           @id @default(uuid()) @db.Uuid
+  roomRevisionId String?          @db.Uuid
+  assetVersionId String?          @db.Uuid
+  name           String
+  position       Json
+  target         Json
+  fov            Float            @default(45)
+  limits         Json
+  roomRevision   RoomRevision?    @relation(fields: [roomRevisionId], references: [id], onDelete: Cascade)
+  assetVersion   AssetVersion?    @relation(fields: [assetVersionId], references: [id], onDelete: Cascade)
+  placements     ScenePlacement[]
+  tourSteps      TourStep[]
+}
+
+model ScenePlacement {
+  id                 String           @id @default(uuid()) @db.Uuid
+  roomRevisionId     String           @db.Uuid
+  artifactRevisionId String           @db.Uuid
+  assetVersionId     String?          @db.Uuid
+  cameraPresetId     String?          @db.Uuid
+  transform          Json
+  order              Int
+  roomRevision       RoomRevision     @relation(fields: [roomRevisionId], references: [id], onDelete: Cascade)
+  artifactRevision   ArtifactRevision @relation(fields: [artifactRevisionId], references: [id], onDelete: Restrict)
+  assetVersion       AssetVersion?    @relation(fields: [assetVersionId], references: [id], onDelete: Restrict)
+  cameraPreset       CameraPreset?    @relation(fields: [cameraPresetId], references: [id], onDelete: Restrict)
+
+  @@unique([roomRevisionId, order])
+}
+
+model Waypoint {
+  id             String       @id @default(uuid()) @db.Uuid
+  roomRevisionId String       @db.Uuid
+  code           String
+  label          String
+  position       Json
+  target         Json
+  adjacencyIds   Json         @default("[]")
+  order          Int
+  roomRevision   RoomRevision @relation(fields: [roomRevisionId], references: [id], onDelete: Cascade)
+
+  @@unique([roomRevisionId, code])
+}
+
+// ------------------------------------------------------------------------------
+// 3. Sources, ClaimEvidence & Rights
+// ------------------------------------------------------------------------------
+
+model Source {
+  id           String           @id @default(uuid()) @db.Uuid
+  ownerOrg     String
+  canonicalUrl String?
+  revisions    SourceRevision[]
+}
+
+model SourceRevision {
+  id            String           @id @default(uuid()) @db.Uuid
+  sourceId      String           @db.Uuid
+  revisionNo    Int
+  title         String
+  rawPrivateKey String?
+  approvedText  String
+  locatorMap    Json
+  contentHash   String           @db.Char(64)
+  status        RevisionStatus   @default(DRAFT)
+  capturedAt    DateTime         @default(now()) @db.Timestamptz(6)
+  source        Source           @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  claims        ClaimEvidence[]
+  chunks        KnowledgeChunk[]
+
+  @@unique([sourceId, revisionNo])
+}
+
+model ClaimEvidence {
+  id                 String           @id @default(uuid()) @db.Uuid
+  artifactRevisionId String           @db.Uuid
+  claimKey           String
+  claimText          String
+  sourceRevisionId   String           @db.Uuid
+  locatorId          String
+  stance             ClaimStance      @default(SUPPORTING)
+  artifactRevision   ArtifactRevision @relation(fields: [artifactRevisionId], references: [id], onDelete: Cascade)
+  sourceRevision     SourceRevision   @relation(fields: [sourceRevisionId], references: [id], onDelete: Restrict)
+}
+
+model RightsRecord {
+  id          String         @id @default(uuid()) @db.Uuid
+  subjectType SubjectKind
+  subjectId   String         @db.Uuid
+  evidenceKey String
+  reviewerId  String?        @db.Uuid
+  reviewDueAt DateTime?      @db.Timestamptz(6)
+  status      RevisionStatus @default(DRAFT)
+  rowVersion  Int            @default(1)
+  grants      RightsGrant[]
+  assets      AssetVersion[]
+
+  @@index([reviewDueAt, status])
+}
+
+model RightsGrant {
+  id             String        @id @default(uuid()) @db.Uuid
+  rightsRecordId String        @db.Uuid
+  purpose        RightsPurpose
+  allowed        Boolean       @default(false)
+  validFrom      DateTime?     @db.Timestamptz(6)
+  validUntil     DateTime?     @db.Timestamptz(6)
+  rightsRecord   RightsRecord  @relation(fields: [rightsRecordId], references: [id], onDelete: Cascade)
+
+  @@unique([rightsRecordId, purpose])
+}
+
+// ------------------------------------------------------------------------------
+// 4. Assets, Renditions & Hotspots
+// ------------------------------------------------------------------------------
+
+model UploadTicket {
+  id           String    @id @default(uuid()) @db.Uuid
+  uploaderId   String    @db.Uuid
+  key          String    @unique
+  expectedBytes BigInt
+  expectedHash String    @db.Char(64)
+  mime         String
+  expiresAt    DateTime  @db.Timestamptz(6)
+  finalizedAt  DateTime? @db.Timestamptz(6)
+}
+
+model Asset {
+  id           String         @id @default(uuid()) @db.Uuid
+  exhibitionId String         @db.Uuid
+  kind         String
+  exhibition   Exhibition     @relation(fields: [exhibitionId], references: [id], onDelete: Restrict)
+  versions     AssetVersion[]
+}
+
+model AssetVersion {
+  id                 String               @id @default(uuid()) @db.Uuid
+  assetId            String               @db.Uuid
+  masterKey          String
+  masterHash         String               @db.Char(64)
+  rightsId           String               @db.Uuid
+  scaleStatus        ScaleStatus          @default(ILLUSTRATIVE)
+  bounds             Json
+  unitScale          Decimal              @default(1.0) @db.Decimal(12, 6)
+  status             RevisionStatus       @default(DRAFT)
+  metrics            Json
+  approvedExtensions Json                 @default("[]")
+  asset              Asset                @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  rights             RightsRecord         @relation(fields: [rightsId], references: [id], onDelete: Restrict)
+  renditions         AssetRendition[]
+  revisionLinks      RevisionAsset[]
+  hotspotSets        HotspotSetRevision[]
+  cameraPresets      CameraPreset[]
+  placements         ScenePlacement[]
+}
+
+model AssetRendition {
+  id             String         @id @default(uuid()) @db.Uuid
+  assetVersionId String         @db.Uuid
+  level          RenditionLevel
+  immutableKey   String         @unique
+  hash           String         @db.Char(64)
+  bytes          BigInt
+  textureStats   Json
+  assetVersion   AssetVersion   @relation(fields: [assetVersionId], references: [id], onDelete: Cascade)
+
+  @@unique([assetVersionId, level])
+}
+
+model RevisionAsset {
+  artifactRevisionId String           @db.Uuid
+  assetVersionId     String           @db.Uuid
+  purpose            String
+  order              Int              @default(0)
+  artifactRevision   ArtifactRevision @relation(fields: [artifactRevisionId], references: [id], onDelete: Cascade)
+  assetVersion       AssetVersion     @relation(fields: [assetVersionId], references: [id], onDelete: Restrict)
+
+  @@id([artifactRevisionId, assetVersionId, purpose])
+}
+
+model HotspotSetRevision {
+  id             String         @id @default(uuid()) @db.Uuid
+  assetVersionId String         @db.Uuid
+  contentHash    String         @db.Char(64)
+  status         RevisionStatus @default(DRAFT)
+  rowVersion     Int            @default(1)
+  assetVersion   AssetVersion   @relation(fields: [assetVersionId], references: [id], onDelete: Restrict)
+  hotspots       Hotspot[]
+}
+
+model Hotspot {
+  id                  String                 @id @default(uuid()) @db.Uuid
+  setId               String                 @db.Uuid
+  nodePath            String
+  localPosition       Json
+  normal              Json
+  imageAssetVersionId String?                @db.Uuid
+  sourceRefs          Json                   @default("[]")
+  set                 HotspotSetRevision     @relation(fields: [setId], references: [id], onDelete: Cascade)
+  labels              HotspotLabelRevision[]
+  lodMaps             HotspotLodMap[]
+}
+
+model HotspotLabelRevision {
+  id               String   @id @default(uuid()) @db.Uuid
+  hotspotId        String   @db.Uuid
+  locale           Locale   @default(vi)
+  revisionNo       Int
+  title            String
+  text             String
+  sourceRevisionId String?  @db.Uuid
+  hotspot          Hotspot  @relation(fields: [hotspotId], references: [id], onDelete: Cascade)
+
+  @@unique([hotspotId, locale, revisionNo])
+}
+
+model HotspotLodMap {
+  id            String         @id @default(uuid()) @db.Uuid
+  hotspotId     String         @db.Uuid
+  level         RenditionLevel
+  nodePath      String
+  localPosition Json
+  hotspot       Hotspot        @relation(fields: [hotspotId], references: [id], onDelete: Cascade)
+}
+
+// ------------------------------------------------------------------------------
+// 5. Maker-Checker Reviews, Releases, Outbox & Jobs
+// ------------------------------------------------------------------------------
+
+model Review {
+  id                String         @id @default(uuid()) @db.Uuid
+  subjectKind       SubjectKind
+  subjectRevisionId String         @db.Uuid
+  reviewedHash      String         @db.Char(64)
+  actorId           String         @db.Uuid
+  decision          ReviewDecision
+  notes             String
+  selfReview        Boolean        @default(false)
+  createdAt         DateTime       @default(now()) @db.Timestamptz(6)
+}
+
+model Release {
+  id               String             @id @default(uuid()) @db.Uuid
+  exhibitionId     String             @db.Uuid
+  releaseNo        Int
+  state            ReleaseState       @default(DRAFT)
+  manifestHash     String             @db.Char(64)
+  publishedAt      DateTime?          @db.Timestamptz(6)
+  replacedAt       DateTime?          @db.Timestamptz(6)
+  withdrawnAt      DateTime?          @db.Timestamptz(6)
+  exhibition       Exhibition         @relation(fields: [exhibitionId], references: [id], onDelete: Restrict)
+  artifacts        ReleaseArtifact[]
+  rooms            ReleaseRoom[]
+  tours            ReleaseTour[]
+  knowledge        ReleaseKnowledge[]
+
+  @@unique([exhibitionId, releaseNo])
+}
+
+model ReleaseArtifact {
+  releaseId          String           @db.Uuid
+  artifactRevisionId String           @db.Uuid
+  locale             Locale
+  release            Release          @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+  artifactRevision   ArtifactRevision @relation(fields: [artifactRevisionId], references: [id], onDelete: Restrict)
+
+  @@id([releaseId, artifactRevisionId, locale])
+}
+
+model ReleaseRoom {
+  releaseId      String       @db.Uuid
+  roomRevisionId String       @db.Uuid
+  locale         Locale
+  release        Release      @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+  roomRevision   RoomRevision @relation(fields: [roomRevisionId], references: [id], onDelete: Restrict)
+
+  @@id([releaseId, roomRevisionId, locale])
+}
+
+model ReleaseTour {
+  releaseId      String       @db.Uuid
+  tourRevisionId String       @db.Uuid
+  locale         Locale
+  release        Release      @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+  tourRevision   TourRevision @relation(fields: [tourRevisionId], references: [id], onDelete: Restrict)
+
+  @@id([releaseId, tourRevisionId, locale])
+}
+
+model ReleaseKnowledge {
+  releaseId             String              @db.Uuid
+  knowledgeGenerationId String              @db.Uuid
+  locale                Locale
+  release               Release             @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+  generation            KnowledgeGeneration @relation(fields: [knowledgeGenerationId], references: [id], onDelete: Restrict)
+
+  @@id([releaseId, knowledgeGenerationId, locale])
+}
+
+model OutboxEvent {
+  id               String    @id @default(uuid()) @db.Uuid
+  aggregateId      String    @db.Uuid
+  aggregateVersion Int
+  type             String
+  payloadRef       Json
+  sentAt           DateTime? @db.Timestamptz(6)
+  createdAt        DateTime  @default(now()) @db.Timestamptz(6)
+}
+
+model JobRecord {
+  id             String    @id @default(uuid()) @db.Uuid
+  businessKey    String    @unique
+  kind           String
+  state          String
+  leaseOwner     String?
+  leaseUntil     DateTime? @db.Timestamptz(6)
+  attempt        Int       @default(0)
+  fencingVersion Int       @default(1)
+  errorCode      String?
+  createdAt      DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime  @updatedAt @db.Timestamptz(6)
+}
+
+// ------------------------------------------------------------------------------
+// 6. Knowledge, Visitor Sessions, AI Requests & Budget Accounting
+// ------------------------------------------------------------------------------
+
+model KnowledgeGeneration {
+  id             String             @id @default(uuid()) @db.Uuid
+  releaseDraftId String             @db.Uuid
+  locale         Locale             @default(vi)
+  embeddingModel String
+  dimensions     Int                @default(1536)
+  chunkerVersion String
+  sourceSetHash  String             @db.Char(64)
+  state          String
+  chunks         KnowledgeChunk[]
+  releaseLinks   ReleaseKnowledge[]
+}
+
+model KnowledgeChunk {
+  id               String                       @id @default(uuid()) @db.Uuid
+  generationId     String                       @db.Uuid
+  sourceRevisionId String                       @db.Uuid
+  locatorId        String
+  text             String
+  embedding        Unsupported("vector(1536)")?
+  generation       KnowledgeGeneration          @relation(fields: [generationId], references: [id], onDelete: Cascade)
+  sourceRevision   SourceRevision               @relation(fields: [sourceRevisionId], references: [id], onDelete: Restrict)
+  scopes           ChunkScope[]
+
+  @@index([generationId, sourceRevisionId])
+}
+
+model ChunkScope {
+  chunkId            String         @db.Uuid
+  artifactRevisionId String?        @db.Uuid
+  chunk              KnowledgeChunk @relation(fields: [chunkId], references: [id], onDelete: Cascade)
+
+  @@id([chunkId])
+}
+
+model VisitorSession {
+  id            String        @id @default(uuid()) @db.Uuid
+  tokenHash     String        @unique @db.Char(64)
+  noticeVersion String
+  createdAt     DateTime      @default(now()) @db.Timestamptz(6)
+  expiresAt     DateTime      @db.Timestamptz(6)
+  deletedAt     DateTime?     @db.Timestamptz(6)
+  aiRequests    AIRequest[]
+  quizAttempts  QuizAttempt[]
+}
+
+model AIRequest {
+  id               String          @id @default(uuid()) @db.Uuid
+  visitorSessionId String          @db.Uuid
+  idempotencyKey   String
+  payloadHash      String          @db.Char(64)
+  questionText     String
+  context          Json
+  acceptedEpoch    BigInt
+  state            AIRequestState  @default(QUEUED)
+  refusalReason    String?
+  rowVersion       Int             @default(1)
+  expiresAt        DateTime        @db.Timestamptz(6)
+  createdAt        DateTime        @default(now()) @db.Timestamptz(6)
+  visitorSession   VisitorSession  @relation(fields: [visitorSessionId], references: [id], onDelete: Cascade)
+  blocks           AnswerBlock[]
+  attempts         ProviderAttempt[]
+
+  @@unique([visitorSessionId, idempotencyKey])
+}
+
+model AnswerBlock {
+  id        String     @id @default(uuid()) @db.Uuid
+  requestId String     @db.Uuid
+  blockNo   Int
+  text      String
+  request   AIRequest  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  citations Citation[]
+}
+
+model Citation {
+  id               String      @id @default(uuid()) @db.Uuid
+  blockId          String      @db.Uuid
+  chunkId          String      @db.Uuid
+  sourceRevisionId String      @db.Uuid
+  locatorSnapshot  String
+  block            AnswerBlock @relation(fields: [blockId], references: [id], onDelete: Cascade)
+}
+
+model ProviderAttempt {
+  id                String             @id @default(uuid()) @db.Uuid
+  requestId         String?            @db.Uuid
+  attemptNo         Int
+  kind              String
+  providerRequestId String?
+  modelSnapshot     String
+  tokenUsage        Json
+  status            String
+  request           AIRequest?         @relation(fields: [requestId], references: [id], onDelete: SetNull)
+  reservation       BudgetReservation?
+
+  @@unique([requestId, kind, attemptNo])
+}
+
+model PriceVersion {
+  id          String   @id @default(uuid()) @db.Uuid
+  model       String
+  currency    String   @default("USD")
+  inputRate   Decimal  @db.Decimal(18, 8)
+  outputRate  Decimal  @db.Decimal(18, 8)
+  effectiveAt DateTime @db.Timestamptz(6)
+}
+
+model BudgetPeriod {
+  id         String         @id @default(uuid()) @db.Uuid
+  periodKey  String         @unique
+  cap        Decimal        @db.Decimal(18, 8)
+  currency   String         @default("USD")
+  rowVersion Int            @default(1)
+  ledgers    BudgetLedger[]
+}
+
+model BudgetReservation {
+  id         String          @id @default(uuid()) @db.Uuid
+  attemptId  String          @unique @db.Uuid
+  maximumUsd Decimal         @db.Decimal(18, 8)
+  actualUsd  Decimal?        @db.Decimal(18, 8)
+  state      String
+  attempt    ProviderAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+}
+
+model BudgetLedger {
+  id        String       @id @default(uuid()) @db.Uuid
+  periodId  String       @db.Uuid
+  entryType String
+  amountUsd Decimal      @db.Decimal(18, 8)
+  reason    String
+  createdAt DateTime     @default(now()) @db.Timestamptz(6)
+  period    BudgetPeriod @relation(fields: [periodId], references: [id], onDelete: Restrict)
+}
+
+// ------------------------------------------------------------------------------
+// 7. Tours, Audio, Quizzes & Translations
+// ------------------------------------------------------------------------------
+
+model Tour {
+  id           String         @id @default(uuid()) @db.Uuid
+  exhibitionId String         @db.Uuid
+  slug         String         @unique
+  exhibition   Exhibition     @relation(fields: [exhibitionId], references: [id], onDelete: Restrict)
+  revisions    TourRevision[]
+}
+
+model TourRevision {
+  id                       String        @id @default(uuid()) @db.Uuid
+  tourId                   String        @db.Uuid
+  revisionNo               Int
+  locale                   Locale        @default(vi)
+  title                    String
+  learningObjective        String
+  estimatedDurationSeconds Int
+  contentHash              String        @db.Char(64)
+  status                   RevisionStatus @default(DRAFT)
+  rowVersion               Int           @default(1)
+  tour                     Tour          @relation(fields: [tourId], references: [id], onDelete: Restrict)
+  steps                    TourStep[]
+  releaseLinks             ReleaseTour[]
+
+  @@unique([tourId, locale, revisionNo])
+}
+
+model TourStep {
+  id                 String       @id @default(uuid()) @db.Uuid
+  tourRevisionId     String       @db.Uuid
+  stepNo             Int
+  artifactRevisionId String       @db.Uuid
+  cameraPresetId     String?      @db.Uuid
+  scriptRevisionId   String?      @db.Uuid
+  tourRevision       TourRevision @relation(fields: [tourRevisionId], references: [id], onDelete: Cascade)
+  cameraPreset       CameraPreset? @relation(fields: [cameraPresetId], references: [id], onDelete: Restrict)
+
+  @@unique([tourRevisionId, stepNo])
+}
+
+model ScriptRevision {
+  id         String          @id @default(uuid()) @db.Uuid
+  locale     Locale          @default(vi)
+  text       String
+  sourceRefs Json            @default("[]")
+  status     RevisionStatus  @default(DRAFT)
+  audios     AudioRevision[]
+}
+
+model AudioRevision {
+  id               String         @id @default(uuid()) @db.Uuid
+  scriptRevisionId String         @db.Uuid
+  assetVersionId   String         @db.Uuid
+  voiceRightsId    String         @db.Uuid
+  status           RevisionStatus @default(DRAFT)
+  rowVersion       Int            @default(1)
+  script           ScriptRevision @relation(fields: [scriptRevisionId], references: [id], onDelete: Restrict)
+}
+
+model QuizRevision {
+  id           String         @id @default(uuid()) @db.Uuid
+  exhibitionId String         @db.Uuid
+  locale       Locale         @default(vi)
+  title        String
+  contentHash  String         @db.Char(64)
+  status       RevisionStatus @default(DRAFT)
+  rowVersion   Int            @default(1)
+  questions    Question[]
+  attempts     QuizAttempt[]
+}
+
+model Question {
+  id             String       @id @default(uuid()) @db.Uuid
+  quizRevisionId String       @db.Uuid
+  prompt         String
+  questionType   QuestionType
+  scoringMode    ScoringMode  @default(EXACT_SET)
+  explanation    String
+  sourceRefs     Json         @default("[]")
+  quizRevision   QuizRevision @relation(fields: [quizRevisionId], references: [id], onDelete: Cascade)
+  options        Option[]
+}
+
+model Option {
+  id         String   @id @default(uuid()) @db.Uuid
+  questionId String   @db.Uuid
+  text       String
+  isCorrect  Boolean  @default(false)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+}
+
+model QuizAttempt {
+  id               String         @id @default(uuid()) @db.Uuid
+  visitorSessionId String         @db.Uuid
+  quizRevisionId   String         @db.Uuid
+  idempotencyKey   String
+  scorePercent     Int
+  createdAt        DateTime       @default(now()) @db.Timestamptz(6)
+  visitorSession   VisitorSession @relation(fields: [visitorSessionId], references: [id], onDelete: Cascade)
+  quizRevision     QuizRevision   @relation(fields: [quizRevisionId], references: [id], onDelete: Restrict)
+  answers          QuizAnswer[]
+
+  @@unique([visitorSessionId, quizRevisionId, idempotencyKey])
+}
+
+model QuizAnswer {
+  id                String      @id @default(uuid()) @db.Uuid
+  attemptId         String      @db.Uuid
+  questionId        String      @db.Uuid
+  selectedOptionIds Json
+  attempt           QuizAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+}
+
+model TranslationRevision {
+  id               String         @id @default(uuid()) @db.Uuid
+  subjectKind      SubjectKind
+  subjectId        String         @db.Uuid
+  baseRevisionId   String         @db.Uuid
+  baseContentHash  String         @db.Char(64)
+  targetLocale     Locale         @default(en)
+  title            String
+  summary          String
+  body             String
+  translatedFields Json           @default("{}")
+  status           RevisionStatus @default(DRAFT)
+  rowVersion       Int            @default(1)
+}
+
+// ------------------------------------------------------------------------------
+// 8. Feedback, Privacy DeletionJournal, Analytics, Audit & RateLimitBucket
+// ------------------------------------------------------------------------------
+
+model Feedback {
+  id             String             @id @default(uuid()) @db.Uuid
+  sessionId      String?            @db.Uuid
+  receiptHash    String             @unique @db.Char(64)
+  exhibitionId   String             @db.Uuid
+  context        Json
+  category       String
+  severity       String             @default("S2")
+  text           String
+  state          String             @default("OPEN")
+  assigneeId     String?            @db.Uuid
+  fixRevisionId  String?            @db.Uuid
+  resolvedAt     DateTime?          @db.Timestamptz(6)
+  createdAt      DateTime           @default(now()) @db.Timestamptz(6)
+  exhibition     Exhibition         @relation(fields: [exhibitionId], references: [id], onDelete: Restrict)
+  evidences      FeedbackEvidence[]
+}
+
+model FeedbackEvidence {
+  id               String   @id @default(uuid()) @db.Uuid
+  feedbackId       String   @db.Uuid
+  consentFlag      Boolean  @default(false)
+  selectedExcerpts Json     @default("[]")
+  feedback         Feedback @relation(fields: [feedbackId], references: [id], onDelete: Cascade)
+}
+
+model DeletionRequest {
+  id               String    @id @default(uuid()) @db.Uuid
+  subjectTokenHash String    @db.Char(64)
+  requestedAt      DateTime  @default(now()) @db.Timestamptz(6)
+  state            String
+  completedAt      DateTime? @db.Timestamptz(6)
+  tombstone        Json
+}
+
+model DeletionJournal {
+  id         String   @id @default(uuid()) @db.Uuid
+  journalKey String   @unique
+  sha256     String   @db.Char(64)
+  expiresAt  DateTime @db.Timestamptz(6)
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model AnalyticsEvent {
+  id                String   @id @default(uuid()) @db.Uuid
+  dedupeId          String   @unique
+  sessionPseudonym  String
+  event             String
+  releaseId         String   @db.Uuid
+  createdAt         DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model DailyAggregate {
+  day          DateTime @db.Date
+  exhibitionId String   @db.Uuid
+  event        String
+  count        Int      @default(0)
+
+  @@id([day, exhibitionId, event])
+}
+
+model AuditEvent {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @db.Uuid
+  action     String
+  entityRef  String
+  beforeHash String?
+  afterHash  String?
+  reason     String?
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model BackupManifest {
+  id           String   @id @default(uuid()) @db.Uuid
+  dbPoint      String
+  objectHashes Json
+  restoreCheck String
+  createdAt    DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model RateLimitBucket {
+  id            String   @id @default(uuid()) @db.Uuid
+  scopeKey      String
+  windowStart   DateTime @db.Timestamptz(6)
+  windowSeconds Int
+  count         Int      @default(1)
+  expiresAt     DateTime @db.Timestamptz(6)
+
+  @@unique([scopeKey, windowStart, windowSeconds])
+}
