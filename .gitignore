@@ -5,6 +5,22 @@ __pycache__/
 .venv/
 venv/
 
+# Node.js / pnpm / Next.js / Turbo artifacts
+node_modules/
+.next/
+.turbo/
+dist/
+out/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# Local runtime state & databases
+06_Ma_nguon/.local-data/
+*.sqlite
+*.db
+
 # Temporary QA render outputs (heavy PDF/PNG artifacts regenerated on demand)
 99_Ho_so_tao_tai_lieu/rendered/
 99_Ho_so_tao_tai_lieu/render_attempt/
@@ -22,7 +38,7 @@ Desktop.ini
 .env.*
 !.env.example
 
-# IDE & temporary probe outputs
+# IDE & logs
 .vscode/
 .idea/
 *.log

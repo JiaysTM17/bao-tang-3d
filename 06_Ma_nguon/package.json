@@ -1,0 +1,28 @@
+{
+  "name": "bao-tang-3d-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bảo Tàng 3D — Fullstack Web 3D Museum, Grounded Hybrid RAG AI & Maker-Checker CMS",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @bt3d/web dev",
+    "dev:worker": "pnpm --filter @bt3d/worker dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:generate": "pnpm --filter @bt3d/db generate",
+    "db:seed": "pnpm --filter @bt3d/db seed",
+    "test:e2e": "playwright test --config=tests/e2e/playwright.config.ts",
+    "test:ai-eval": "pnpm --filter @bt3d/ai eval"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}
