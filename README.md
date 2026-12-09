@@ -7,9 +7,9 @@
 |---|---|---|
 | **Hồ sơ đặc tả v3.0 (`run_verify.py` & Agent-as-Judge)** | **56 / 56 PASS** · **98.5 / 100** | **6 / 6 Hard Gates PASS** · `VICTORY CONFIRMED` |
 | **TypeScript Typecheck (`pnpm -r typecheck`)** | **7 / 7 packages PASS** | `contracts`, `domain`, `db`, `asset-tools`, `ai`, `worker`, `web` |
-| **Unit & Integration Tests (`pnpm -r test`)** | **25 / 25 PASS** (`7` test files) | Zod contracts, `BR01–BR36`, `pgvector`/RRF, GLB 2.0, AI guards, worker, `/api/v1` |
+| **Unit & Integration Tests (`pnpm -r test`)** | **26 / 26 PASS** (`7` test files) | Zod contracts, `BR01–BR36`, `pgvector`/RRF, GLB 2.0, AI guards, worker, `/api/v1` |
 | **Benchmark AI 80 câu (`tests/ai-eval/benchmark-80.ts`)** | **79 / 80 PASS (`98.75%`)** | Coverage `97.92%` (`>= 90%`) · Từ chối đúng & bảo mật `100%` |
-| **Live Production Build & HTTP E2E (`tests/e2e/smoke-http.mjs`)** | **PASS (`next build` + `11` UI routes + APIs)** | Tải GLB nhị phân, AI SSE, Visitor session/CSRF, Staff Login + MFA |
+| **Live Production Build & HTTP E2E (`tests/e2e/smoke-http.mjs`)** | **PASS (`next build` + `21` UI routes + APIs)** | Tải GLB/SVG, kiểm định upload `.glb`, AI SSE, Visitor CSRF/Receipt, Staff MFA & Invite |
 
 ---
 
@@ -285,9 +285,9 @@ Hệ thống được thiết kế theo mô hình **Modular Monolith + Worker t�
 ## 8. Chiến lược kiểm thử, Vận hành & Bàn giao (`BT07`)
 
 - **Kiểm thử tự động đã triển khai trong `06_Ma_nguon/`:**
-  - `25/25` unit & integration tests trên `7` workspace packages (`contracts`, `domain`, `db`, `asset-tools`, `ai`, `worker`, `web`).
+  - `26/26` unit & integration tests trên `7` workspace packages (`contracts`, `domain`, `db`, `asset-tools`, `ai`, `worker`, `web`).
   - Bộ benchmark AI `80` câu (`tests/ai-eval/benchmark-80.ts`) đạt `97.92%` coverage trên câu hỏi có đáp án và `100%` từ chối đúng câu ngoài phạm vi / prompt injection / SSRF / đo mô hình minh họa.
-  - Live HTTP E2E Smoke (`tests/e2e/smoke-http.mjs`) kiểm chứng server production `next start`, `11` route UI công khai & quản trị, tải `.glb` nhị phân qua signed URL, luồng SSE AI, Visitor CSRF và Staff MFA.
+  - Live HTTP E2E Smoke (`tests/e2e/smoke-http.mjs`) kiểm chứng server production `next start`, `21` route UI công khai & quản trị, tải `.glb`/`.svg` qua signed URL, upload & kiểm định `.glb` thật, luồng SSE AI, Visitor CSRF + `receiptToken`, Staff MFA & lời mời nhân sự (`A54 → A19`).
 - **Kế hoạch kiểm thử mở rộng giai đoạn Staging (`BT07`):** Bao gồm `120` ca kiểm thử (`T01–T120`), tải `k6`, quét tiếp cận `axe` WCAG 2.2 AA, diễn tập restore drill và đối chiếu `DeletionJournal` `28` ngày trước phát hành production.
 
 ---
@@ -348,26 +348,31 @@ Yêu cầu: **Node.js `>= 24`**, **pnpm `>= 10`** (hoặc Docker Desktop để c
 
 ```powershell
 Set-Location ".\06_Ma_nguon"
+
+# Cách 1 (Khuyên dùng): Khởi chạy nhanh toàn bộ Web (localhost:3000) + Worker chỉ với 1 lệnh
+.\start_localhost.ps1
+
+# Hoặc chạy từng bước thủ công:
 Copy-Item .env.example .env -ErrorAction SilentlyContinue
-
-# 1. Cài đặt toàn bộ dependencies trong pnpm workspace
 pnpm install
-
-# 2. Khởi tạo dữ liệu mẫu (1 triển lãm, 3 khu, 12 hồ sơ HV01–HV12, 5 tài khoản nhân sự)
 pnpm db:seed
 
-# 3. Kiểm tra toàn bộ typecheck, unit/integration tests và AI eval 80 câu
+# Kiểm tra toàn bộ typecheck, unit/integration tests và AI eval 80 câu
 pnpm typecheck
 pnpm test
 pnpm test:ai-eval
 
-# 4. Build và khởi chạy ứng dụng Next.js (http://localhost:3000)
+# Build và chạy server production / kiểm thử E2E 21 route & fullstack API
 pnpm --filter @bt3d/web build
-pnpm --filter @bt3d/web start
-
-# 5. Chạy kiểm thử E2E HTTP trên server production (ở terminal khác hoặc sau khi build)
 pnpm test:e2e
 ```
+
+**Tài khoản thử nghiệm Seed trên Localhost (`/nhan-su/dang-nhap`, MFA chung: `123456`):**
+- `admin@baotang3d.vn` / `Admin@Bt3d2026!` (`ADMIN`)
+- `editor@baotang3d.vn` / `Staff@Bt3d2026!` (`EDITOR`)
+- `reviewer@baotang3d.vn` / `Staff@Bt3d2026!` (`REVIEWER`)
+- `publisher@baotang3d.vn` / `Staff@Bt3d2026!` (`PUBLISHER`)
+- `operator@baotang3d.vn` / `Staff@Bt3d2026!` (`OPERATOR`)
 
 ### B. Tái tạo & kiểm tra nhất quán 12 tài liệu `.docx` (v3.0)
 
