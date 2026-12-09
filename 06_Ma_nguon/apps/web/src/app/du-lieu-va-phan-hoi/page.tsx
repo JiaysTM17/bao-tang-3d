@@ -44,7 +44,7 @@ export default function PrivacyAndFeedbackPage() {
       "POST",
       {
         exhibitionId,
-        artifactRevisionId: artifactRevisionId ?? undefined,
+        context: artifactRevisionId ? { artifactRevisionId } : {},
         category,
         text,
         consentEvidence: consent,
